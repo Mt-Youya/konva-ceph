@@ -1,0 +1,44 @@
+{
+  "name": "konva-ceph",
+  "private": true,
+  "keywords": [
+    "OHIF",
+    "canvas",
+    "cephalometric measurement",
+    "konva",
+    "react-konva",
+    "stomatology"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @ceph/web dev",
+    "build": "pnpm --filter @ceph/web build",
+    "build:dev": "pnpm --filter @ceph/web build:dev",
+    "build:pro": "pnpm --filter @ceph/web build:pro",
+    "build:all": "pnpm -r --filter './packages/*' --filter './apps/*' build",
+    "preview": "pnpm --filter @ceph/web preview",
+    "preview:dev": "pnpm --filter @ceph/web preview:dev",
+    "preview:pro": "pnpm --filter @ceph/web preview:pro",
+    "typecheck": "pnpm -r --filter './packages/*' --filter './apps/*' typecheck",
+    "test": "vitest run",
+    "fmt": "oxfmt --write .",
+    "fmt:check": "oxfmt --check apps packages scripts",
+    "lint": "oxlint --fix",
+    "pre-commit": "oxfmt --write . && oxlint --fix"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "tailwindcss": "^4.3.5",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

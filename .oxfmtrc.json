@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "singleQuote": false,
+  "jsxSingleQuote": false,
+  "quoteProps": "as-needed",
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "objectWrap": "preserve",
+  "endOfLine": "lf",
+  "insertFinalNewline": true,
+  "proseWrap": "preserve",
+  "embeddedLanguageFormatting": "auto",
+  "sortImports": {
+    "groups": [
+      "builtin",
+      "external",
+      ["internal", "subpath"],
+      ["parent", "sibling", "index"],
+      ["style", "side_effect", "side_effect_style"],
+      "unknown"
+    ],
+    "internalPattern": ["@ceph/", "@/", "~/"],
+    "newlinesBetween": true,
+    "order": "asc",
+    "ignoreCase": true,
+    "sortSideEffects": true,
+    "partitionByNewline": false
+  },
+  "sortPackageJson": {
+    "sortScripts": false
+  },
+  "jsdoc": false,
+  "ignorePatterns": ["**/*.md", "**/routeTree.gen.ts", "**/dist/**", ".scratch/**"]
+}

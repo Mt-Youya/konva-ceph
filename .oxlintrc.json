@@ -1,0 +1,50 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react"],
+  "jsPlugins": ["./scripts/oxlint-plugin-arrow-to-function.mjs"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn",
+    "restriction": "off",
+    "pedantic": "off",
+    "style": "off",
+    "nursery": "off"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true
+  },
+  "options": {
+    "reportUnusedDisableDirectives": "warn"
+  },
+  "ignorePatterns": ["node_modules", "dist", "coverage", "*.d.ts", "**/routeTree.gen.ts", ".scratch/**"],
+  "rules": {
+    "no-console": "off",
+    "no-debugger": "error",
+    "typescript/no-extraneous-class": ["warn", { "allowWithDecorator": true }],
+    "sort-imports": ["error", { "ignoreDeclarationSort": true, "ignoreMemberSort": false, "ignoreCase": true }],
+    "arrow-body-style": ["warn", "as-needed"],
+    "object-shorthand": "warn",
+    "prefer-template": "warn",
+    "prefer-object-spread": "warn",
+    "prefer-const": "warn",
+    "no-var": "error",
+    "unicorn/prefer-node-protocol": "warn",
+    "import/no-duplicates": "warn",
+    "import/newline-after-import": "error",
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css", "@testing-library/jest-dom/vitest"] }],
+    "no-underscore-dangle": "warn",
+    "typescript/consistent-type-imports": ["warn", { "prefer": "type-imports", "fixStyle": "separate-type-imports" }],
+    "local/prefer-function-declaration": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-no-constructed-context-values": "off",
+    "react/no-unstable-nested-components": ["warn", { "allowAsProps": true }],
+    "react/set-state-in-effect": "warn",
+    "react/refs": "warn",
+    "react/purity": "warn",
+    "react/immutability": "warn",
+    "react/exhaustive-deps": "warn"
+  }
+}

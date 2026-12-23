@@ -1,0 +1,44 @@
+{
+  "name": "@ceph/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build --mode production",
+    "build:dev": "vite build --mode development",
+    "build:pro": "vite build --mode production",
+    "preview:dev": "vite build --mode development && vite preview --host",
+    "preview:pro": "vite build --mode production && vite preview --host",
+    "preview": "vite preview --open",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ceph/algorithms": "workspace:*",
+    "@ceph/canvas-kit": "workspace:*",
+    "@ceph/shared": "workspace:*",
+    "@ceph/ui": "workspace:*",
+    "@tanstack/react-router": "catalog:",
+    "axios": "^1.22.0",
+    "jszip": "^3.10.2",
+    "konva": "catalog:",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-konva": "^19.3.2",
+    "react-konva-utils": "^2.1.1",
+    "use-image": "^1.1.4",
+    "web-vitals": "^6.2.3",
+    "zustand": "catalog:"
+  },
+  "devDependencies": {
+    "@rolldown/plugin-babel": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "babel-plugin-react-compiler": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
