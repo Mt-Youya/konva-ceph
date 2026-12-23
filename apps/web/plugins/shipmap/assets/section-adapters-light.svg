@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="104" viewBox="0 0 840 104" role="img" aria-label="Bundler Adapters">
+  <rect width="840" height="104" rx="2" fill="#f6efe3"/>
+  <text x="32" y="68" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" letter-spacing="-0.4" fill="#241b12">Bundler Adapters</text>
+  <text x="808" y="66" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#746352">8 Bundlers · 1 Core Engine</text>
+  <rect x="32" y="88" width="776" height="1" fill="#d9cbb5"/>
+</svg>

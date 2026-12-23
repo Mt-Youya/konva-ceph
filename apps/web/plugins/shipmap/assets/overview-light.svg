@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" role="img" aria-label="shipmap overview">
+  <rect width="840" height="196" rx="2" fill="#fffbf3"/>
+  <rect x="0.5" y="0.5" width="839" height="195" rx="2" fill="none" stroke="#d9cbb5" stroke-opacity="0.7"/>
+  <text x="32" y="62" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="800" letter-spacing="-1" fill="#241b12">8</text>
+  <text x="32" y="84" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#4e3f30">Bundlers</text>
+  <text x="32" y="102" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#746352">Vite · Rollup · esbuild · Rspack · Farm · Bun</text>
+  <rect x="214" y="28" width="1" height="78" fill="#d9cbb5" opacity="0.7"/>
+  <text x="230" y="62" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="800" letter-spacing="-1" fill="#241b12">6</text>
+  <text x="230" y="84" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#4e3f30">CDN Presets</text>
+  <text x="230" y="102" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#746352">esm.sh · cdnjs · unpkg · jsdelivr</text>
+  <rect x="412" y="28" width="1" height="78" fill="#d9cbb5" opacity="0.7"/>
+  <text x="428" y="62" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="800" letter-spacing="-1" fill="#241b12">0</text>
+  <text x="428" y="84" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#4e3f30">Runtime Deps</text>
+  <text x="428" y="102" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#746352">Node.js built-ins only · No peer types</text>
+  <rect x="610" y="28" width="1" height="78" fill="#d9cbb5" opacity="0.7"/>
+  <text x="626" y="62" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="800" letter-spacing="-1" fill="#241b12">100%</text>
+  <text x="626" y="84" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#4e3f30">Import Map Spec</text>
+  <text x="626" y="102" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#746352">imports · scopes · integrity · preload</text>
+  <rect x="32" y="122" width="776" height="1" fill="#d9cbb5" opacity="0.6"/>
+  <rect x="32" y="138" width="290" height="8" rx="1.5" fill="#b5652d"/>
+  <rect x="325" y="138" width="186" height="8" rx="1.5" fill="#2f5d62"/>
+  <rect x="514" y="138" width="132" height="8" rx="1.5" fill="#3a7d5e"/>
+  <rect x="649" y="138" width="90" height="8" rx="1.5" fill="#d49a5a"/>
+  <rect x="742" y="138" width="66" height="8" rx="1.5" fill="#b83d30"/>
+  <g transform="translate(32 166)"><rect width="8" height="8" rx="1.5" fill="#b5652d"/><text x="14" y="8" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#746352">Adapters 38%</text></g>
+  <g transform="translate(188 166)"><rect width="8" height="8" rx="1.5" fill="#2f5d62"/><text x="14" y="8" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#746352">Core Resolver 24%</text></g>
+  <g transform="translate(344 166)"><rect width="8" height="8" rx="1.5" fill="#3a7d5e"/><text x="14" y="8" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#746352">CDN Presets 17%</text></g>
+  <g transform="translate(500 166)"><rect width="8" height="8" rx="1.5" fill="#d49a5a"/><text x="14" y="8" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#746352">HTML Inject 12%</text></g>
+  <g transform="translate(656 166)"><rect width="8" height="8" rx="1.5" fill="#b83d30"/><text x="14" y="8" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#746352">Unit Tests 9%</text></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="76" viewBox="0 0 840 76" role="img" aria-label="shipmap footer">
+  <rect width="840" height="76" rx="2" fill="#f6efe3"/>
+  <rect x="32" y="1" width="776" height="1" fill="#d9cbb5"/>
+  <text x="32" y="45" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#241b12">shipmap</text>
+  <text x="104" y="45" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#746352">— Universal CDN Import Map Plugin for JS Bundlers</text>
+  <text x="808" y="45" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#746352">Zero-Dep  ·  ESM Import Map</text>
+</svg>

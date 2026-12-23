@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="316" viewBox="0 0 840 316" role="img" aria-label="shipmap — Universal CDN Import Map plugin for JS bundlers">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes drawRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      .rule { transform-origin: 32px 0; animation: drawRule 0.7s cubic-bezier(.2,0,0,1) 0.15s both; }
+      .fade { animation: fadeIn 0.55s ease-out 0.35s both; }
+    }
+  </style>
+  <defs>
+    <clipPath id="hero-clip"><rect width="840" height="316" rx="2"/></clipPath>
+  </defs>
+  <rect width="840" height="316" rx="2" fill="#f6efe3"/>
+  <g clip-path="url(#hero-clip)">
+    <text x="500" y="255" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="200" font-weight="800" letter-spacing="-8" fill="#e3d5c0" opacity="0.72">MAP</text>
+    <g fill="#b5652d" opacity="0.28">
+      <circle cx="776" cy="40" r="2"/><circle cx="792" cy="40" r="2"/><circle cx="808" cy="40" r="2"/>
+      <circle cx="776" cy="56" r="2"/><circle cx="792" cy="56" r="2"/><circle cx="808" cy="56" r="2"/>
+    </g>
+  </g>
+  <text x="32" y="46" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="0.06em" fill="#746352">SHIPMAP  ·  ZERO-DEP</text>
+  <text x="758" y="46" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="0.06em" fill="#746352">ESM IMPORT MAP  ·  8 BUNDLERS</text>
+
+  <text x="32" y="156" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="76" font-weight="800" letter-spacing="-2.8" fill="#241b12">shipmap</text>
+  <circle cx="352" cy="147" r="6.5" fill="#b5652d"/>
+
+  <rect class="rule" x="32" y="186" width="776" height="1" fill="#d9cbb5"/>
+
+  <g class="fade">
+    <text x="32" y="224" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="600" fill="#4e3f30">Universal CDN Import Map Plugin for JS Bundlers</text>
+    <text x="32" y="256" font-family="'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#746352">Lockfile-Pinned Versions  /  6 CDN Presets  /  8 Bundlers  /  Zero Runtime Deps</text>
+    <rect x="32" y="280" width="84" height="4" rx="2" fill="#b5652d"/>
+    <rect x="122" y="280" width="44" height="4" rx="2" fill="#2f5d62"/>
+  </g>
+</svg>

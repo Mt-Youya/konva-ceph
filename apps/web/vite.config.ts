@@ -6,22 +6,42 @@ import tailwindcss from "@tailwindcss/vite"
 import react, { reactCompilerPreset } from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
-import { cdnImportMap } from "./plugins/vite-plugin-cdn-importmap.ts"
+import { shipmap } from "./plugins/shipmap/index.ts"
 
 const modelExts = new Set([".gltf", ".glb", ".obj", "mtl", ".fbx", ".stl", ".vtp", ".vtk", ".ply", ".xyz"])
 const cssExts = new Set([".css", ".less", ".scss", "sass", ".stylus"])
 
 const cdnPackages = [
-  { name: "react", subpaths: ["jsx-runtime", "jsx-dev-runtime"] },
+  { name: "react", subpaths: ["jsx-runtime", "jsx-dev-runtime", "compiler-runtime"] },
   { name: "react-dom", subpaths: ["client"] },
-  { name: "zustand" },
-  { name: "konva" },
+  { name: "zustand", query: "?external=react,react-dom" },
+  { name: "konva", mapSubpathPrefix: true },
+  { name: "react-konva", query: "?external=react,react-dom,konva" },
+  { name: "react-konva-utils", query: "?external=react,react-dom,konva,react-konva" },
+  { name: "use-image", query: "?external=react" },
   { name: "axios" },
   { name: "jszip" },
-  { name: "@tanstack/react-router" },
+  { name: "@tanstack/react-router", query: "?external=react,react-dom" },
+  {
+    name: "@base-ui/react",
+    resolveFrom: "../../packages/ui",
+    query: "?external=react,react-dom",
+    subpaths: [
+      "alert-dialog",
+      "avatar",
+      "button",
+      "dialog",
+      "menu",
+      "progress",
+      "select",
+      "separator",
+      "slider",
+      "toast",
+      "tooltip",
+    ],
+  },
+  { name: "lucide-react", resolveFrom: "../../packages/ui", query: "?external=react" },
 ]
-
-const REACT_PEER_EXTERNALS = new Set(["zustand", "@tanstack/react-router"])
 
 export default defineConfig({
   plugins: [
@@ -30,10 +50,9 @@ export default defineConfig({
       presets: [reactCompilerPreset()],
     }),
     react(),
-    cdnImportMap({
+    shipmap.vite({
       packages: cdnPackages,
       cdnBase: "https://esm.sh",
-      resolveQuery: (pkg) => (REACT_PEER_EXTERNALS.has(pkg.name) ? "?external=react,react-dom" : ""),
       preload: true,
     }),
   ],
@@ -54,6 +73,15 @@ export default defineConfig({
       output: {
         chunkFileNames: "assets/js/[name]-[hash].js",
         entryFileNames: "assets/js/[name].[hash].js",
+        codeSplitting: {
+          groups: [
+            {
+              name: "algorithms",
+              test: /packages[/\\]algorithms[/\\]/,
+              priority: 10,
+            },
+          ],
+        },
         assetFileNames: (chunkInfo) => {
           const ext = extname(chunkInfo.name ?? "")
 

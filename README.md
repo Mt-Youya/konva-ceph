@@ -381,14 +381,21 @@ sequenceDiagram
   3. 自动在 `dist/index.html` 的 `<head>` 顶部注入 `<script type="importmap">` 与 `<link rel="modulepreload">`。
   4. 对依赖 React 的库（`zustand`、`@tanstack/react-router`）自动附加 `?external=react,react-dom`，确保浏览器端共享唯一 React 实例。
 
-当前外置的 7 个公共库（默认 `https://esm.sh`）：
-- `react`（含 `react/jsx-runtime`、`react/jsx-dev-runtime`）
-- `react-dom`（含 `react-dom/client`）
+当前外置的 12 个公共库（默认 `https://esm.sh`，仅 `vite build` 生效，`vite dev` 使用本地 `node_modules`）：
+- `react`（含 `jsx-runtime`、`jsx-dev-runtime`、`compiler-runtime`）
+- `react-dom`（含 `client`）
 - `zustand`（`?external=react,react-dom`）
 - `konva`
+- `react-konva`（`?external=react,react-dom,konva`）
+- `react-konva-utils`（`?external=react,react-dom,konva,react-konva`）
+- `use-image`（`?external=react`）
 - `axios`
 - `jszip`
 - `@tanstack/react-router`（`?external=react,react-dom`）
+- `@base-ui/react`（含 11 个实际使用的子路径，`?external=react,react-dom`）
+- `lucide-react`（`?external=react`）
+
+> 将 `react-konva`、`react-konva-utils`、`use-image`、`react/compiler-runtime`、`@base-ui/react`、`lucide-react`、`@tanstack/react-router` 与 `zustand` 一并外置并声明 `?external=...`，彻底避免了 CJS `require("react")` 报错与 `Konva` 多实例冲突。
 
 ---
 
