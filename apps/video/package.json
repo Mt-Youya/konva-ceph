@@ -22,6 +22,7 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "@types/react": "catalog:",
+    "node-edge-tts": "^1.2.12",
     "typescript": "catalog:"
   }
 }

@@ -9,39 +9,44 @@ interface UseNarrationOptions {
   readonly speed: number
 }
 
+const VOICEOVER_BASE_URL = "/audio/voiceover"
+
 /**
- * Synchronizes optional browser Web Speech API Chinese narration to the active storyboard cue.
- * Safely degrades to a no-op when `speechSynthesis` is unavailable.
+ * Plays pre-generated neural voiceover MP3 clips synchronized to the active storyboard cue.
  */
 export function useNarration({ enabled, isPlaying, cue, speed }: UseNarrationOptions) {
-  const lastCueIdRef = useRef<string | null>(null)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const clampedSpeed = Math.max(0.5, Math.min(2.5, speed))
 
   useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return
-    const synth = window.speechSynthesis
+    const audio = new Audio(`${VOICEOVER_BASE_URL}/${cue.id}.mp3`)
+    audio.preload = "auto"
+    audioRef.current = audio
 
+    return () => {
+      audio.pause()
+      audio.src = ""
+      if (audioRef.current === audio) {
+        audioRef.current = null
+      }
+    }
+  }, [cue.id])
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.playbackRate = clampedSpeed
+  }, [clampedSpeed, cue.id])
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
     if (!enabled || !isPlaying) {
-      synth.cancel()
-      lastCueIdRef.current = null
+      audio.pause()
       return
     }
-
-    if (lastCueIdRef.current === cue.id) return
-    lastCueIdRef.current = cue.id
-
-    synth.cancel()
-    const utterance = new SpeechSynthesisUtterance(cue.text)
-    utterance.lang = "zh-CN"
-    utterance.rate = Math.max(0.7, Math.min(2, speed))
-    synth.speak(utterance)
-  }, [cue.id, cue.text, enabled, isPlaying, speed])
-
-  useEffect(
-    () => () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel()
-      }
-    },
-    [],
-  )
+    void audio.play().catch(() => {
+      // Autoplay policies or missing assets degrade silently.
+    })
+  }, [cue.id, enabled, isPlaying])
 }

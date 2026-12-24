@@ -1,0 +1,476 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "default",
+  "outputFormat": "audio-24khz-48kbitrate-mono-mp3",
+  "clips": [
+    {
+      "id": "c1-1",
+      "chapterId": "opening",
+      "startSec": 0,
+      "endSec": 9,
+      "file": "c1-1.mp3"
+    },
+    {
+      "id": "c1-2",
+      "chapterId": "opening",
+      "startSec": 9,
+      "endSec": 18,
+      "file": "c1-2.mp3"
+    },
+    {
+      "id": "c1-3",
+      "chapterId": "opening",
+      "startSec": 18,
+      "endSec": 27,
+      "file": "c1-3.mp3"
+    },
+    {
+      "id": "c1-4",
+      "chapterId": "opening",
+      "startSec": 27,
+      "endSec": 36,
+      "file": "c1-4.mp3"
+    },
+    {
+      "id": "c1-5",
+      "chapterId": "opening",
+      "startSec": 36,
+      "endSec": 46,
+      "file": "c1-5.mp3"
+    },
+    {
+      "id": "c1-6",
+      "chapterId": "opening",
+      "startSec": 46,
+      "endSec": 56,
+      "file": "c1-6.mp3"
+    },
+    {
+      "id": "c1-7",
+      "chapterId": "opening",
+      "startSec": 56,
+      "endSec": 65,
+      "file": "c1-7.mp3"
+    },
+    {
+      "id": "c1-8",
+      "chapterId": "opening",
+      "startSec": 65,
+      "endSec": 75,
+      "file": "c1-8.mp3"
+    },
+    {
+      "id": "c2-1",
+      "chapterId": "calibration",
+      "startSec": 75,
+      "endSec": 84,
+      "file": "c2-1.mp3"
+    },
+    {
+      "id": "c2-2",
+      "chapterId": "calibration",
+      "startSec": 84,
+      "endSec": 94,
+      "file": "c2-2.mp3"
+    },
+    {
+      "id": "c2-3",
+      "chapterId": "calibration",
+      "startSec": 94,
+      "endSec": 104,
+      "file": "c2-3.mp3"
+    },
+    {
+      "id": "c2-4",
+      "chapterId": "calibration",
+      "startSec": 104,
+      "endSec": 114,
+      "file": "c2-4.mp3"
+    },
+    {
+      "id": "c2-5",
+      "chapterId": "calibration",
+      "startSec": 114,
+      "endSec": 124,
+      "file": "c2-5.mp3"
+    },
+    {
+      "id": "c2-6",
+      "chapterId": "calibration",
+      "startSec": 124,
+      "endSec": 135,
+      "file": "c2-6.mp3"
+    },
+    {
+      "id": "c2-7",
+      "chapterId": "calibration",
+      "startSec": 135,
+      "endSec": 145,
+      "file": "c2-7.mp3"
+    },
+    {
+      "id": "c2-8",
+      "chapterId": "calibration",
+      "startSec": 145,
+      "endSec": 155,
+      "file": "c2-8.mp3"
+    },
+    {
+      "id": "c3-1",
+      "chapterId": "planes",
+      "startSec": 155,
+      "endSec": 164,
+      "file": "c3-1.mp3"
+    },
+    {
+      "id": "c3-2",
+      "chapterId": "planes",
+      "startSec": 164,
+      "endSec": 173,
+      "file": "c3-2.mp3"
+    },
+    {
+      "id": "c3-3",
+      "chapterId": "planes",
+      "startSec": 173,
+      "endSec": 183,
+      "file": "c3-3.mp3"
+    },
+    {
+      "id": "c3-4",
+      "chapterId": "planes",
+      "startSec": 183,
+      "endSec": 192,
+      "file": "c3-4.mp3"
+    },
+    {
+      "id": "c3-5",
+      "chapterId": "planes",
+      "startSec": 192,
+      "endSec": 202,
+      "file": "c3-5.mp3"
+    },
+    {
+      "id": "c3-6",
+      "chapterId": "planes",
+      "startSec": 202,
+      "endSec": 212,
+      "file": "c3-6.mp3"
+    },
+    {
+      "id": "c3-7",
+      "chapterId": "planes",
+      "startSec": 212,
+      "endSec": 222,
+      "file": "c3-7.mp3"
+    },
+    {
+      "id": "c3-8",
+      "chapterId": "planes",
+      "startSec": 222,
+      "endSec": 233,
+      "file": "c3-8.mp3"
+    },
+    {
+      "id": "c3-9",
+      "chapterId": "planes",
+      "startSec": 233,
+      "endSec": 245,
+      "file": "c3-9.mp3"
+    },
+    {
+      "id": "c4-1",
+      "chapterId": "primitives",
+      "startSec": 245,
+      "endSec": 254,
+      "file": "c4-1.mp3"
+    },
+    {
+      "id": "c4-2",
+      "chapterId": "primitives",
+      "startSec": 254,
+      "endSec": 265,
+      "file": "c4-2.mp3"
+    },
+    {
+      "id": "c4-3",
+      "chapterId": "primitives",
+      "startSec": 265,
+      "endSec": 276,
+      "file": "c4-3.mp3"
+    },
+    {
+      "id": "c4-4",
+      "chapterId": "primitives",
+      "startSec": 276,
+      "endSec": 286,
+      "file": "c4-4.mp3"
+    },
+    {
+      "id": "c4-5",
+      "chapterId": "primitives",
+      "startSec": 286,
+      "endSec": 296,
+      "file": "c4-5.mp3"
+    },
+    {
+      "id": "c4-6",
+      "chapterId": "primitives",
+      "startSec": 296,
+      "endSec": 306,
+      "file": "c4-6.mp3"
+    },
+    {
+      "id": "c4-7",
+      "chapterId": "primitives",
+      "startSec": 306,
+      "endSec": 317,
+      "file": "c4-7.mp3"
+    },
+    {
+      "id": "c4-8",
+      "chapterId": "primitives",
+      "startSec": 317,
+      "endSec": 328,
+      "file": "c4-8.mp3"
+    },
+    {
+      "id": "c4-9",
+      "chapterId": "primitives",
+      "startSec": 328,
+      "endSec": 340,
+      "file": "c4-9.mp3"
+    },
+    {
+      "id": "c4-10",
+      "chapterId": "primitives",
+      "startSec": 340,
+      "endSec": 355,
+      "file": "c4-10.mp3"
+    },
+    {
+      "id": "c5-1",
+      "chapterId": "dag-engine",
+      "startSec": 355,
+      "endSec": 364,
+      "file": "c5-1.mp3"
+    },
+    {
+      "id": "c5-2",
+      "chapterId": "dag-engine",
+      "startSec": 364,
+      "endSec": 374,
+      "file": "c5-2.mp3"
+    },
+    {
+      "id": "c5-3",
+      "chapterId": "dag-engine",
+      "startSec": 374,
+      "endSec": 384,
+      "file": "c5-3.mp3"
+    },
+    {
+      "id": "c5-4",
+      "chapterId": "dag-engine",
+      "startSec": 384,
+      "endSec": 394,
+      "file": "c5-4.mp3"
+    },
+    {
+      "id": "c5-5",
+      "chapterId": "dag-engine",
+      "startSec": 394,
+      "endSec": 405,
+      "file": "c5-5.mp3"
+    },
+    {
+      "id": "c5-6",
+      "chapterId": "dag-engine",
+      "startSec": 405,
+      "endSec": 415,
+      "file": "c5-6.mp3"
+    },
+    {
+      "id": "c5-7",
+      "chapterId": "dag-engine",
+      "startSec": 415,
+      "endSec": 425,
+      "file": "c5-7.mp3"
+    },
+    {
+      "id": "c5-8",
+      "chapterId": "dag-engine",
+      "startSec": 425,
+      "endSec": 435,
+      "file": "c5-8.mp3"
+    },
+    {
+      "id": "c5-9",
+      "chapterId": "dag-engine",
+      "startSec": 435,
+      "endSec": 445,
+      "file": "c5-9.mp3"
+    },
+    {
+      "id": "c6-1",
+      "chapterId": "orientation",
+      "startSec": 445,
+      "endSec": 455,
+      "file": "c6-1.mp3"
+    },
+    {
+      "id": "c6-2",
+      "chapterId": "orientation",
+      "startSec": 455,
+      "endSec": 465,
+      "file": "c6-2.mp3"
+    },
+    {
+      "id": "c6-3",
+      "chapterId": "orientation",
+      "startSec": 465,
+      "endSec": 475,
+      "file": "c6-3.mp3"
+    },
+    {
+      "id": "c6-4",
+      "chapterId": "orientation",
+      "startSec": 475,
+      "endSec": 486,
+      "file": "c6-4.mp3"
+    },
+    {
+      "id": "c6-5",
+      "chapterId": "orientation",
+      "startSec": 486,
+      "endSec": 497,
+      "file": "c6-5.mp3"
+    },
+    {
+      "id": "c6-6",
+      "chapterId": "orientation",
+      "startSec": 497,
+      "endSec": 508,
+      "file": "c6-6.mp3"
+    },
+    {
+      "id": "c6-7",
+      "chapterId": "orientation",
+      "startSec": 508,
+      "endSec": 519,
+      "file": "c6-7.mp3"
+    },
+    {
+      "id": "c6-8",
+      "chapterId": "orientation",
+      "startSec": 519,
+      "endSec": 530,
+      "file": "c6-8.mp3"
+    },
+    {
+      "id": "c7-1",
+      "chapterId": "protocols",
+      "startSec": 530,
+      "endSec": 540,
+      "file": "c7-1.mp3"
+    },
+    {
+      "id": "c7-2",
+      "chapterId": "protocols",
+      "startSec": 540,
+      "endSec": 550,
+      "file": "c7-2.mp3"
+    },
+    {
+      "id": "c7-3",
+      "chapterId": "protocols",
+      "startSec": 550,
+      "endSec": 560,
+      "file": "c7-3.mp3"
+    },
+    {
+      "id": "c7-4",
+      "chapterId": "protocols",
+      "startSec": 560,
+      "endSec": 571,
+      "file": "c7-4.mp3"
+    },
+    {
+      "id": "c7-5",
+      "chapterId": "protocols",
+      "startSec": 571,
+      "endSec": 582,
+      "file": "c7-5.mp3"
+    },
+    {
+      "id": "c7-6",
+      "chapterId": "protocols",
+      "startSec": 582,
+      "endSec": 593,
+      "file": "c7-6.mp3"
+    },
+    {
+      "id": "c7-7",
+      "chapterId": "protocols",
+      "startSec": 593,
+      "endSec": 604,
+      "file": "c7-7.mp3"
+    },
+    {
+      "id": "c7-8",
+      "chapterId": "protocols",
+      "startSec": 604,
+      "endSec": 615,
+      "file": "c7-8.mp3"
+    },
+    {
+      "id": "c8-1",
+      "chapterId": "finale",
+      "startSec": 615,
+      "endSec": 625,
+      "file": "c8-1.mp3"
+    },
+    {
+      "id": "c8-2",
+      "chapterId": "finale",
+      "startSec": 625,
+      "endSec": 635,
+      "file": "c8-2.mp3"
+    },
+    {
+      "id": "c8-3",
+      "chapterId": "finale",
+      "startSec": 635,
+      "endSec": 645,
+      "file": "c8-3.mp3"
+    },
+    {
+      "id": "c8-4",
+      "chapterId": "finale",
+      "startSec": 645,
+      "endSec": 656,
+      "file": "c8-4.mp3"
+    },
+    {
+      "id": "c8-5",
+      "chapterId": "finale",
+      "startSec": 656,
+      "endSec": 668,
+      "file": "c8-5.mp3"
+    },
+    {
+      "id": "c8-6",
+      "chapterId": "finale",
+      "startSec": 668,
+      "endSec": 679,
+      "file": "c8-6.mp3"
+    },
+    {
+      "id": "c8-7",
+      "chapterId": "finale",
+      "startSec": 679,
+      "endSec": 690,
+      "file": "c8-7.mp3"
+    }
+  ]
+}
