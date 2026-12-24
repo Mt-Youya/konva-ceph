@@ -1,3 +1,10 @@
+export interface Point2D {
+  readonly x: number
+  readonly y: number
+}
+
+export type IPoint = Point2D
+
 /**
  * Global floating-point tolerance for 2D computational geometry comparisons.
  */

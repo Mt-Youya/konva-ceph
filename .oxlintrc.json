@@ -19,7 +19,16 @@
   "options": {
     "reportUnusedDisableDirectives": "warn"
   },
-  "ignorePatterns": ["node_modules", "dist", "coverage", "*.d.ts", "**/routeTree.gen.ts", ".scratch/**"],
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    "coverage",
+    "*.d.ts",
+    "**/routeTree.gen.ts",
+    ".scratch/**",
+    ".agents/*",
+    ".claude/*"
+  ],
   "rules": {
     "no-console": "off",
     "no-debugger": "error",

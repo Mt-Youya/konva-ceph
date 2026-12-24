@@ -1,17 +1,15 @@
 import JSZip from "jszip"
 
 import type { IPointItem } from "@/stores/types"
-import { algosTableData, ANALYSIS_METHODS, evaluateMetricStatus, formatMetricValue } from "@ceph/algorithms"
-import type { AllMethodsEvaluation } from "@ceph/algorithms"
+import { defaultCephEngine } from "@ceph/algorithms"
+import type { AnalysisSnapshot } from "@ceph/algorithms"
 import { arrayToCsvSheets } from "@ceph/shared/utils/array2Csv"
 import { dataURLtoBlob } from "@ceph/shared/utils/base64ToBlob"
 import randomUUID from "@ceph/shared/utils/randomUUID"
 
 export interface ExportCephZipOptions {
   pointList: readonly IPointItem[]
-  calcAlgorithmsMap: AllMethodsEvaluation | null
-  unitLength: number
-  rulerScaling: number
+  snapshot: AnalysisSnapshot | null
   imgUrl: string
   imgType: string
 }
@@ -76,33 +74,22 @@ function triggerBlobDownload(blob: Blob, filename: string) {
  * Exports all 13 clinical analysis CSV sheets, N-origin landmark coordinates CSV,
  * original X-ray image, and landmark-annotated X-ray image as a single ZIP archive.
  */
-export async function exportCephZip({
-  pointList,
-  calcAlgorithmsMap,
-  unitLength,
-  rulerScaling,
-  imgUrl,
-  imgType,
-}: ExportCephZipOptions): Promise<void> {
+export async function exportCephZip({ pointList, snapshot, imgUrl, imgType }: ExportCephZipOptions): Promise<void> {
   const markedImageBase64 = await renderLandmarkOverlayBase64(imgUrl, pointList)
   const zip = new JSZip()
 
-  const sheets = ANALYSIS_METHODS.map(({ id, exportLabel }) => {
-    const methodValues = calcAlgorithmsMap?.[id]
-    const table = algosTableData[id].map((item) => {
-      const value = formatMetricValue(methodValues?.[item.name], item.name, rulerScaling, unitLength)
-      const status = evaluateMetricStatus(value, item.standard_value, item.standard_deviation)
-      const desc = item.tips?.[status] ?? ""
-      return {
-        测量项目: item.measure_name,
-        标准值: item.standard_value,
-        标准差: item.standard_deviation,
-        测量值: value,
-        测量结果描述: desc,
-      }
-    })
-    return { name: exportLabel, table }
-  })
+  const sheets = snapshot
+    ? defaultCephEngine.getAllMethodReports(snapshot).map((report) => ({
+        name: report.exportLabel,
+        table: report.rows.map((row) => ({
+          测量项目: row.label,
+          标准值: row.norm ? row.norm.mean : "-",
+          标准差: row.norm ? row.norm.sd : "-",
+          测量值: row.value,
+          测量结果描述: row.interpretation,
+        })),
+      }))
+    : []
 
   const originN = pointList.find((p) => p.name === "N")?.gps ?? [0, 0]
   const coordinateTable = pointList.map((p, index) => ({

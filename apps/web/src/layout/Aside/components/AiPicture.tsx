@@ -4,17 +4,9 @@ import { Circle, Image, Layer, Stage, Text } from "react-konva"
 import useImage from "use-image"
 
 import { useSelectionStore } from "@/stores"
+import { defaultCephEngine, isLandmarkId } from "@ceph/algorithms"
 
-import constants from "../data/constMap.json"
-
-type PointData = {
-  key: string
-  name: string
-  text: string
-  pos: number[]
-}
-
-const pointConstants: Record<string, PointData> = { ...constants }
+const landmarkCatalog = defaultCephEngine.getLandmarkCatalog()
 const IMG_SCALE = 440 / 600
 
 function AiPicture() {
@@ -22,12 +14,10 @@ function AiPicture() {
   const selectPointKey = useSelectionStore((s) => s.selectPointKey)
   const stageRef = useRef<Konva.Stage | null>(null)
 
-  const pointData =
-    selectPointKey && selectPointKey !== "ruler1" && selectPointKey !== "ruler2"
-      ? (pointConstants[selectPointKey] ?? null)
-      : null
-  const pointX = pointData ? pointData.pos[0] * IMG_SCALE : 0
-  const pointY = pointData ? pointData.pos[1] * IMG_SCALE : 0
+  const pointData = selectPointKey && isLandmarkId(selectPointKey) ? landmarkCatalog[selectPointKey] : null
+  const illustrationPos = pointData?.illustrationPos ?? null
+  const pointX = illustrationPos ? illustrationPos[0] * IMG_SCALE : 0
+  const pointY = illustrationPos ? illustrationPos[1] * IMG_SCALE : 0
 
   useEffect(() => {
     const stage = stageRef.current
@@ -45,15 +35,19 @@ function AiPicture() {
         <Stage ref={stageRef} width={440} height={440}>
           <Layer>
             <Image image={image} width={440} height={440} />
-            <Circle x={pointX} y={pointY} radius={3} fill="red" />
-            <Text x={pointX - 20} y={pointY - 20} text={pointData?.key} fill="#f00" fontSize={14} />
+            {pointData && illustrationPos && (
+              <>
+                <Circle x={pointX} y={pointY} radius={3} fill="red" />
+                <Text x={pointX - 20} y={pointY - 20} text={pointData.symbol} fill="#f00" fontSize={14} />
+              </>
+            )}
           </Layer>
         </Stage>
       </div>
 
       <div className="my-2.5 flex flex-col gap-2.5 text-left">
         <p>{pointData?.name}</p>
-        <p>{pointData?.text}</p>
+        <p>{pointData?.description}</p>
       </div>
     </div>
   )

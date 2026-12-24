@@ -7,4 +7,4 @@ export type { CephDataActions, CephDataState, CephDataStore } from "./ceph-data"
 export { useSelectionStore } from "./selection"
 export type { SelectionActions, SelectionState, SelectionStore } from "./selection"
 
-export type { AlgorithmEvaluationMap, IAlgorithmWay, IPointItem, ITableData } from "./types"
+export type { IAlgorithmWay, IPointItem, ITableData } from "./types"

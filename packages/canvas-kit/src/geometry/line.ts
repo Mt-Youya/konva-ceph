@@ -1,6 +1,5 @@
-import type { IPoint } from "@ceph/shared/types"
-
 import { EPSILON } from "./constants"
+import type { Point2D } from "./constants"
 
 const { abs, sqrt } = Math
 
@@ -13,7 +12,7 @@ export interface LineEquation {
 /**
  * Standard form line equation Ax + By + C = 0 passing through Pa and Pb.
  */
-export function toLineEquation(pa: IPoint, pb: IPoint): LineEquation {
+export function toLineEquation(pa: Point2D, pb: Point2D): LineEquation {
   const A = pb.y - pa.y
   const B = pa.x - pb.x
   const C = pb.x * pa.y - pa.x * pb.y
@@ -24,7 +23,7 @@ export function toLineEquation(pa: IPoint, pb: IPoint): LineEquation {
  * Perpendicular distance from point P to line (Pa, Pb).
  * Falls back to Euclidean distance to Pa if Pa and Pb coincide.
  */
-export function distancePointToLine(p: IPoint, pa: IPoint, pb: IPoint): number {
+export function distancePointToLine(p: Point2D, pa: Point2D, pb: Point2D): number {
   const dx = pb.x - pa.x
   const dy = pb.y - pa.y
   const denom = sqrt(dy * dy + dx * dx)
@@ -42,7 +41,7 @@ export function distancePointToLine(p: IPoint, pa: IPoint, pb: IPoint): number {
  * Orthogonal projection (foot of the perpendicular) of point P onto line (Pa, Pb).
  * Returns Pa if Pa and Pb coincide.
  */
-export function projectPointOntoLine(p: IPoint, pa: IPoint, pb: IPoint): IPoint {
+export function projectPointOntoLine(p: Point2D, pa: Point2D, pb: Point2D): Point2D {
   const { A, B, C } = toLineEquation(pa, pb)
   const denom = A * A + B * B
   if (denom < EPSILON) {
@@ -58,7 +57,7 @@ export function projectPointOntoLine(p: IPoint, pa: IPoint, pb: IPoint): IPoint 
 /**
  * Slope of line (Pa, Pb). Returns `null` for vertical lines (|dx| < EPSILON), 0 for horizontal lines.
  */
-export function lineSlope(pa: IPoint, pb: IPoint): number | null {
+export function lineSlope(pa: Point2D, pb: Point2D): number | null {
   const dx = pb.x - pa.x
   if (abs(dx) < EPSILON) return null
 
@@ -72,7 +71,7 @@ export function lineSlope(pa: IPoint, pb: IPoint): number | null {
  * Exception-free intersection of lines (p1, p2) and (p3, p4) using Cramer's rule.
  * Returns `null` when lines are parallel or degenerate (|det| < EPSILON).
  */
-export function lineIntersection(p1: IPoint, p2: IPoint, p3: IPoint, p4: IPoint): IPoint | null {
+export function lineIntersection(p1: Point2D, p2: Point2D, p3: Point2D, p4: Point2D): Point2D | null {
   const l1 = toLineEquation(p1, p2)
   const l2 = toLineEquation(p3, p4)
   const det = l1.A * l2.B - l2.A * l1.B

@@ -1,0 +1,957 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
+    }
+    .ch5-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 30% 48%, #28101c 0%, #070b14 70%);
+    }
+    .ch5-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ch5-z1 {
+      z-index: 1;
+    }
+    .ch5-z3 {
+      z-index: 3;
+    }
+
+    .ch5-header {
+      position: absolute;
+      top: 108px;
+      left: 192px;
+      width: 1536px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(251, 113, 133, 0.34);
+      padding-bottom: 12px;
+    }
+    .ch5-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(251, 113, 133, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.48);
+      color: #fda4af;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ch5-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch5-progress-wrap {
+      width: 300px;
+      text-align: right;
+    }
+    .ch5-progress-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .ch5-progress-track {
+      width: 300px;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .ch5-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #fb7185;
+      border-radius: 999px;
+    }
+
+    .ch5-left-card {
+      position: absolute;
+      top: 202px;
+      left: 192px;
+      width: 756px;
+      height: 636px;
+      border-radius: 18px;
+      background: #0b1324;
+      border: 1px solid rgba(251, 113, 133, 0.34);
+      overflow: hidden;
+    }
+    .ch5-card-tag {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fda4af;
+      background: rgba(7, 11, 20, 0.88);
+      border: 1px solid rgba(251, 113, 133, 0.38);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .ch5-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+
+    .ch5-right-panel {
+      position: absolute;
+      top: 202px;
+      left: 980px;
+      width: 748px;
+      height: 636px;
+    }
+    .ch5-panel-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ch5-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fb7185;
+      margin-bottom: 8px;
+    }
+    .ch5-heading {
+      font-size: 25px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .ch5-desc {
+      font-size: 16px;
+      color: #cbd5e1;
+      line-height: 1.58;
+    }
+    .ch5-dedup-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .ch5-dedup-box {
+      background: #131e33;
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .ch5-dedup-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fda4af;
+      margin-bottom: 4px;
+    }
+    .ch5-dedup-lbl {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .ch5-shield-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .ch5-shield-item {
+      background: #131e33;
+      border-left: 4px solid #fb7185;
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+    .ch5-shield-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fda4af;
+      margin-bottom: 4px;
+    }
+    .ch5-shield-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .ch5-diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .ch5-diff-table th {
+      text-align: left;
+      font-size: 13px;
+      color: #94a3b8;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .ch5-diff-table td {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      padding: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .ch5-hot {
+      color: #fda4af;
+    }
+    .ch5-calm {
+      color: #6ee7b7;
+    }
+    .ch5-outcome-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ch5-outcome-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #131e33;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    .ch5-outcome-kind {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+    .ch5-outcome-row.err .ch5-outcome-kind {
+      color: #fda4af;
+    }
+    .ch5-outcome-row.ok .ch5-outcome-kind {
+      color: #6ee7b7;
+    }
+    .ch5-outcome-msg {
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .ch5-footer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="ch5-dag" data-width="1920" data-height="1080">
+    <div class="ch5-bg" data-layout-ignore>
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <pattern id="ch5-grid-pat" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#ch5-grid-pat)" />
+      </svg>
+    </div>
+
+    <div id="ch5-stage" class="clip ch5-layer ch5-z1" data-start="0" data-duration="90">
+      <div id="ch5-header-inner" class="ch5-header">
+        <div>
+          <span class="ch5-kicker">CH 05 / 08 · graph/{compiler,evaluator}.ts</span>
+          <h1 class="ch5-title">核心引擎：125 节点编译型 DAG 与增量多米诺</h1>
+        </div>
+        <div class="ch5-progress-wrap">
+          <div class="ch5-progress-label">05:55 — 07:25 · COMPILED DAG</div>
+          <div class="ch5-progress-track">
+            <div id="ch5-progress-fill" class="ch5-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ch5-left-wrap" class="ch5-left-card">
+        <svg id="ch5-svg" viewBox="0 0 756 636" width="756" height="636" aria-hidden="true">
+          <defs>
+            <pattern id="ch5-svg-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.8" opacity="0.55" />
+            </pattern>
+          </defs>
+          <rect width="756" height="636" fill="url(#ch5-svg-grid)" />
+
+          <!-- Column Headers -->
+          <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#94a3b8">
+            <text x="58" y="88">L0 LANDMARKS</text>
+            <text x="275" y="88">L1 CANONICAL</text>
+            <text x="520" y="88">L2 DERIVED</text>
+          </g>
+
+          <!-- DAG Edges -->
+          <g fill="none" stroke-linecap="round" data-layout-allow-occlusion>
+            <!-- Hot branch from A -->
+            <path
+              id="ch5-e-a-sna"
+              class="ch5-draw"
+              pathLength="100"
+              d="M 170 180 C 222 180, 222 150, 273 150"
+              stroke="#fb7185"
+              stroke-width="3.2"
+            />
+            <path
+              id="ch5-e-a-ptma"
+              class="ch5-draw"
+              pathLength="100"
+              d="M 170 180 C 222 180, 222 245, 273 245"
+              stroke="#fb7185"
+              stroke-width="3.2"
+            />
+            <path
+              id="ch5-e-a-wits"
+              class="ch5-draw"
+              pathLength="100"
+              d="M 170 180 C 222 180, 222 340, 273 340"
+              stroke="#fb7185"
+              stroke-width="3.2"
+            />
+            <path
+              id="ch5-e-sna-anb"
+              class="ch5-draw"
+              pathLength="100"
+              d="M 437 150 C 480 150, 480 198, 523 198"
+              stroke="#fb7185"
+              stroke-width="3.2"
+            />
+
+            <!-- Calm / untouched branches -->
+            <path
+              id="ch5-e-b-snb"
+              class="ch5-draw"
+              pathLength="100"
+              d="M 170 290 C 222 290, 222 245, 273 340"
+              stroke="#38bdf8"
+              stroke-width="2.2"
+              opacity="0.6"
+            />
+            <path
+              id="ch5-e-s-sn"
+              class="ch5-draw"
+              pathLength="100"
+              d="M 170 410 C 222 410, 222 445, 273 445"
+              stroke="#34d399"
+              stroke-width="2.4"
+              opacity="0.7"
+            />
+            <path
+              id="ch5-e-u1-u1l1"
+              class="ch5-draw"
+              pathLength="100"
+              d="M 170 520 C 222 520, 222 540, 273 540"
+              stroke="#34d399"
+              stroke-width="2.4"
+              opacity="0.7"
+            />
+            <path
+              id="ch5-e-snb-anb"
+              class="ch5-draw"
+              pathLength="100"
+              d="M 437 340 C 480 340, 480 212, 523 212"
+              stroke="#38bdf8"
+              stroke-width="2.2"
+              opacity="0.6"
+            />
+            <path
+              id="ch5-e-sn-ratio"
+              class="ch5-draw"
+              pathLength="100"
+              d="M 437 445 C 480 445, 480 445, 523 445"
+              stroke="#34d399"
+              stroke-width="2.4"
+              opacity="0.7"
+            />
+          </g>
+
+          <!-- DAG Nodes: Landmarks -->
+          <g id="ch5-n-A">
+            <rect x="36" y="152" width="132" height="56" rx="12" fill="#2a121d" stroke="#fb7185" stroke-width="2.4" />
+            <text
+              x="102"
+              y="177"
+              text-anchor="middle"
+              fill="#fda4af"
+              font-family="JetBrains Mono, monospace"
+              font-size="16"
+              font-weight="800"
+            >
+              pt("A")
+            </text>
+            <text
+              x="102"
+              y="197"
+              text-anchor="middle"
+              fill="#f8fafc"
+              font-family="JetBrains Mono, monospace"
+              font-size="12"
+            >
+              DRAG +18px
+            </text>
+          </g>
+          <g id="ch5-n-B">
+            <rect x="36" y="262" width="132" height="56" rx="12" fill="#131e33" stroke="#38bdf8" stroke-width="1.8" />
+            <text
+              x="102"
+              y="295"
+              text-anchor="middle"
+              fill="#e2e8f0"
+              font-family="JetBrains Mono, monospace"
+              font-size="16"
+              font-weight="700"
+            >
+              pt("B")
+            </text>
+          </g>
+          <g id="ch5-n-S">
+            <rect x="36" y="382" width="132" height="56" rx="12" fill="#102521" stroke="#34d399" stroke-width="1.8" />
+            <text
+              x="102"
+              y="415"
+              text-anchor="middle"
+              fill="#6ee7b7"
+              font-family="JetBrains Mono, monospace"
+              font-size="15"
+              font-weight="700"
+            >
+              pt("S,N")
+            </text>
+          </g>
+          <g id="ch5-n-U1">
+            <rect x="36" y="492" width="132" height="56" rx="12" fill="#102521" stroke="#34d399" stroke-width="1.8" />
+            <text
+              x="102"
+              y="525"
+              text-anchor="middle"
+              fill="#6ee7b7"
+              font-family="JetBrains Mono, monospace"
+              font-size="15"
+              font-weight="700"
+            >
+              pt("U1,L1")
+            </text>
+          </g>
+
+          <!-- DAG Nodes: Canonical Metrics -->
+          <g id="ch5-n-sna">
+            <rect x="275" y="122" width="160" height="56" rx="12" fill="#2a121d" stroke="#fb7185" stroke-width="2.2" />
+            <text
+              x="355"
+              y="146"
+              text-anchor="middle"
+              fill="#fda4af"
+              font-family="JetBrains Mono, monospace"
+              font-size="16"
+              font-weight="800"
+            >
+              skeletal.sna
+            </text>
+            <text
+              id="ch5-svg-sna"
+              x="355"
+              y="166"
+              text-anchor="middle"
+              fill="#f8fafc"
+              font-family="JetBrains Mono, monospace"
+              font-size="13"
+            >
+              80.43° → 86.82°
+            </text>
+          </g>
+          <g id="ch5-n-ptma">
+            <rect x="275" y="217" width="160" height="56" rx="12" fill="#2a121d" stroke="#fb7185" stroke-width="2.2" />
+            <text
+              x="355"
+              y="241"
+              text-anchor="middle"
+              fill="#fda4af"
+              font-family="JetBrains Mono, monospace"
+              font-size="16"
+              font-weight="800"
+            >
+              skeletal.ptm_a
+            </text>
+            <text
+              id="ch5-svg-ptma"
+              x="355"
+              y="261"
+              text-anchor="middle"
+              fill="#f8fafc"
+              font-family="JetBrains Mono, monospace"
+              font-size="13"
+            >
+              35.72 → 40.81 mm
+            </text>
+          </g>
+          <g id="ch5-n-wits">
+            <rect x="275" y="312" width="160" height="56" rx="12" fill="#2a121d" stroke="#fb7185" stroke-width="2.2" />
+            <text
+              x="355"
+              y="336"
+              text-anchor="middle"
+              fill="#fda4af"
+              font-family="JetBrains Mono, monospace"
+              font-size="16"
+              font-weight="800"
+            >
+              skeletal.wits
+            </text>
+            <text
+              id="ch5-svg-wits"
+              x="355"
+              y="356"
+              text-anchor="middle"
+              fill="#f8fafc"
+              font-family="JetBrains Mono, monospace"
+              font-size="13"
+            >
+              -0.66 → 4.43 mm
+            </text>
+          </g>
+          <g id="ch5-n-sn">
+            <rect x="275" y="417" width="160" height="56" rx="12" fill="#102521" stroke="#34d399" stroke-width="1.8" />
+            <text
+              x="355"
+              y="441"
+              text-anchor="middle"
+              fill="#6ee7b7"
+              font-family="JetBrains Mono, monospace"
+              font-size="16"
+              font-weight="700"
+            >
+              skeletal.s_n
+            </text>
+            <text
+              x="355"
+              y="461"
+              text-anchor="middle"
+              fill="#cbd5e1"
+              font-family="JetBrains Mono, monospace"
+              font-size="12"
+            >
+              REF REUSED · 55.53
+            </text>
+          </g>
+          <g id="ch5-n-u1l1">
+            <rect x="275" y="512" width="160" height="56" rx="12" fill="#102521" stroke="#34d399" stroke-width="1.8" />
+            <text
+              x="355"
+              y="536"
+              text-anchor="middle"
+              fill="#6ee7b7"
+              font-family="JetBrains Mono, monospace"
+              font-size="16"
+              font-weight="700"
+            >
+              dental.u1_l1
+            </text>
+            <text
+              x="355"
+              y="556"
+              text-anchor="middle"
+              fill="#cbd5e1"
+              font-family="JetBrains Mono, monospace"
+              font-size="12"
+            >
+              REF REUSED · 123.48
+            </text>
+          </g>
+
+          <!-- DAG Nodes: Derived -->
+          <g id="ch5-n-anb">
+            <rect x="525" y="170" width="182" height="68" rx="12" fill="#2a121d" stroke="#fb7185" stroke-width="2.6" />
+            <text
+              x="616"
+              y="198"
+              text-anchor="middle"
+              fill="#fda4af"
+              font-family="JetBrains Mono, monospace"
+              font-size="17"
+              font-weight="800"
+            >
+              skeletal.anb
+            </text>
+            <text
+              id="ch5-svg-anb"
+              x="616"
+              y="220"
+              text-anchor="middle"
+              fill="#f8fafc"
+              font-family="JetBrains Mono, monospace"
+              font-size="14"
+            >
+              0.18° → 6.57°
+            </text>
+          </g>
+          <g id="ch5-n-ratio">
+            <rect x="525" y="415" width="182" height="60" rx="12" fill="#102521" stroke="#34d399" stroke-width="1.8" />
+            <text
+              x="616"
+              y="441"
+              text-anchor="middle"
+              fill="#6ee7b7"
+              font-family="JetBrains Mono, monospace"
+              font-size="15"
+              font-weight="700"
+            >
+              105 UNTOUCHED
+            </text>
+            <text
+              x="616"
+              y="461"
+              text-anchor="middle"
+              fill="#cbd5e1"
+              font-family="JetBrains Mono, monospace"
+              font-size="12"
+            >
+              O(|affected|) = 20 / 125
+            </text>
+          </g>
+
+          <!-- Animated Domino Pulse Dot -->
+          <circle id="ch5-pulse-1" cx="155" cy="180" r="8" fill="#fb7185" stroke="#f8fafc" stroke-width="2" />
+          <circle id="ch5-pulse-2" cx="435" cy="150" r="8" fill="#fbbf24" stroke="#f8fafc" stroke-width="2" />
+        </svg>
+        <div class="ch5-card-tag">125-NODE TOPOLOGICAL DAG · INCREMENTAL ENGINE</div>
+      </div>
+    </div>
+
+    <!-- Beat 1 (0..20s): 200 -> 125 Deduplication -->
+    <div id="ch5-beat1" class="clip ch5-layer ch5-z3" data-start="0" data-duration="20">
+      <div id="ch5-beat1-inner" class="ch5-right-panel">
+        <div class="ch5-panel-card">
+          <div>
+            <div class="ch5-eyebrow">STEP 01 · 跨学派语义去重</div>
+            <h2 class="ch5-heading">200 条表格行去重收敛为 125 个规范节点</h2>
+            <p class="ch5-desc">
+              SNA、SNB、ANB、U1-L1 等明星指标被 5–8 个学派重复引用。引擎将所有测量按几何语义沉淀进单一
+              catalog，公共节点只算一次，全量计算立减 37.5%。
+            </p>
+            <div class="ch5-dedup-row">
+              <div id="ch5-d1" class="ch5-dedup-box">
+                <div id="ch5-cnt-skel" class="ch5-dedup-val">72</div>
+                <div class="ch5-dedup-lbl">骨性 Skeletal</div>
+              </div>
+              <div id="ch5-d2" class="ch5-dedup-box">
+                <div id="ch5-cnt-dent" class="ch5-dedup-val">23</div>
+                <div class="ch5-dedup-lbl">牙性 Dental</div>
+              </div>
+              <div id="ch5-d3" class="ch5-dedup-box">
+                <div id="ch5-cnt-soft" class="ch5-dedup-val">30</div>
+                <div class="ch5-dedup-lbl">软组织 Soft</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch5-footer">200 PROTOCOL ROWS → 125 CANONICAL DAG NODES (−37.5% WORK)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2 (20..40s): Kahn Topological Sort + Firewall -->
+    <div id="ch5-beat2" class="clip ch5-layer ch5-z3" data-start="20" data-duration="20">
+      <div id="ch5-beat2-inner" class="ch5-right-panel">
+        <div class="ch5-panel-card">
+          <div>
+            <div class="ch5-eyebrow">STEP 02 · 启动期编译防火墙</div>
+            <h2 class="ch5-heading">Kahn 拓扑排序 + 环依赖与悬空引用零容忍</h2>
+            <div class="ch5-shield-list">
+              <div id="ch5-sh-1" class="ch5-shield-item">
+                <div class="ch5-shield-title">1. Kahn Topological Order</div>
+                <div class="ch5-shield-desc">
+                  自动保证多层派生（如标志点 → AFH / PFH → PFH/AFH 比值）严格按依赖先后求值。
+                </div>
+              </div>
+              <div id="ch5-sh-2" class="ch5-shield-item">
+                <div class="ch5-shield-title">2. GraphCompilationError 环检测</div>
+                <div class="ch5-shield-desc">
+                  若出现 A 依赖 B 且 B 依赖 A 的死循环，或引用不存在的 metricId，启动瞬间即刻阻断。
+                </div>
+              </div>
+              <div id="ch5-sh-3" class="ch5-shield-item">
+                <div class="ch5-shield-title">3. 58 标志点反向邻接表</div>
+                <div class="ch5-shield-desc">
+                  启动期预建 landmarkDependents Map，拖动任意单点瞬间锁定受影响拓扑子集。
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ch5-footer">compileMeasurementGraph(CANONICAL_METRICS) · FAIL FAST AT BOOT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3 (40..60s): Drag A +18px Domino Live Diff -->
+    <div id="ch5-beat3" class="clip ch5-layer ch5-z3" data-start="40" data-duration="20">
+      <div id="ch5-beat3-inner" class="ch5-right-panel">
+        <div class="ch5-panel-card">
+          <div>
+            <div class="ch5-eyebrow">STEP 03 · 拖动 A 点 (+18px) 增量多米诺实测</div>
+            <h2 class="ch5-heading">仅重算 20 个受影响节点，105 个节点引用零拷贝复用</h2>
+            <table class="ch5-diff-table">
+              <thead>
+                <tr>
+                  <th>指标</th>
+                  <th>移动前</th>
+                  <th>A +18px 后</th>
+                  <th>引擎动作</th>
+                </tr>
+              </thead>
+              <tbody id="ch5-diff-tbody"></tbody>
+            </table>
+          </div>
+          <div class="ch5-footer">STRUCTURAL SHARING · 60FPS REACT DRAG WITHOUT TABLE THRASH</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 4 (60..90s): 5 Structured MetricOutcome Kinds -->
+    <div id="ch5-beat4" class="clip ch5-layer ch5-z3" data-start="60" data-duration="30">
+      <div id="ch5-beat4-inner" class="ch5-right-panel">
+        <div class="ch5-panel-card">
+          <div>
+            <div class="ch5-eyebrow">STEP 04 · 告别信息黑洞 “-”</div>
+            <h2 class="ch5-heading">五种结构化 MetricOutcome，异常全链路可解释</h2>
+            <div class="ch5-outcome-list">
+              <div id="ch5-o1" class="ch5-outcome-row ok">
+                <span class="ch5-outcome-kind">ok</span>
+                <span class="ch5-outcome-msg">正常求值，保留全精度浮点 + Overlay</span>
+              </div>
+              <div id="ch5-o2" class="ch5-outcome-row err">
+                <span class="ch5-outcome-kind">missing-landmarks</span>
+                <span id="ch5-missing-msg" class="ch5-outcome-msg">移走 A/B 时 ANB 聚合提示：“缺少标志点: A, B”</span>
+              </div>
+              <div id="ch5-o3" class="ch5-outcome-row">
+                <span class="ch5-outcome-kind">uncalibrated</span>
+                <span class="ch5-outcome-msg">未标定时仅拦截 mm 指标，角度与百分比照常输出</span>
+              </div>
+              <div id="ch5-o4" class="ch5-outcome-row">
+                <span class="ch5-outcome-kind">degenerate</span>
+                <span class="ch5-outcome-msg">两线平行或零向量退化，拒绝吐出 NaN / Infinity</span>
+              </div>
+              <div id="ch5-o5" class="ch5-outcome-row">
+                <span class="ch5-outcome-kind">unimplemented</span>
+                <span class="ch5-outcome-msg">医学口径待确认项显式声明，绝不胡乱猜测公式</span>
+              </div>
+            </div>
+          </div>
+          <div class="ch5-footer">DICOM SR INSPIRED · EVERY EMPTY CELL EXPLAINS EXACTLY WHY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    ;(function () {
+      const DATA = window.CEPH_EXPLAINER_DATA
+
+      if (DATA) {
+        const d = DATA.dag
+        const cS = document.getElementById("ch5-cnt-skel")
+        const cD = document.getElementById("ch5-cnt-dent")
+        const cT = document.getElementById("ch5-cnt-soft")
+        if (cS) cS.textContent = String(d.skeletalCount)
+        if (cD) cD.textContent = String(d.dentalCount)
+        if (cT) cT.textContent = String(d.softTissueCount)
+
+        const sSna = document.getElementById("ch5-svg-sna")
+        const sPtm = document.getElementById("ch5-svg-ptma")
+        const sWits = document.getElementById("ch5-svg-wits")
+        const sAnb = document.getElementById("ch5-svg-anb")
+        if (sSna) sSna.textContent = d.beforeMoveA.sna + "° → " + d.afterMoveA.sna + "°"
+        if (sPtm) sPtm.textContent = d.beforeMoveA.ptmA + " → " + d.afterMoveA.ptmA + " mm"
+        if (sWits) sWits.textContent = d.beforeMoveA.wits + " → " + d.afterMoveA.wits + " mm"
+        if (sAnb) sAnb.textContent = d.beforeMoveA.anb + "° → " + d.afterMoveA.anb + "°"
+
+        const missMsg = document.getElementById("ch5-missing-msg")
+        if (missMsg) missMsg.textContent = "移走 A/B 时 ANB 精准提示：“" + d.missingABOutcome.interpretation + "”"
+
+        const tbody = document.getElementById("ch5-diff-tbody")
+        if (tbody) {
+          const rows = [
+            { name: "SNA", before: d.beforeMoveA.sna + "°", after: d.afterMoveA.sna + "°", action: "重算", hot: true },
+            {
+              name: "ANB (derived)",
+              before: d.beforeMoveA.anb + "°",
+              after: d.afterMoveA.anb + "°",
+              action: "级联重算",
+              hot: true,
+            },
+            {
+              name: "Ptm-A",
+              before: d.beforeMoveA.ptmA + " mm",
+              after: d.afterMoveA.ptmA + " mm",
+              action: "重算",
+              hot: true,
+            },
+            {
+              name: "Wits",
+              before: d.beforeMoveA.wits + " mm",
+              after: d.afterMoveA.wits + " mm",
+              action: "重算",
+              hot: true,
+            },
+            {
+              name: "S-N",
+              before: d.beforeMoveA.snLength + " mm",
+              after: d.afterMoveA.snLength + " mm",
+              action: "引用复用 === true",
+              hot: false,
+            },
+            {
+              name: "U1-L1",
+              before: d.beforeMoveA.u1L1 + "°",
+              after: d.afterMoveA.u1L1 + "°",
+              action: "引用复用 === true",
+              hot: false,
+            },
+          ]
+          rows.forEach((r, idx) => {
+            const tr = document.createElement("tr")
+            tr.id = "ch5-df-r" + idx
+            const cls = r.hot ? "ch5-hot" : "ch5-calm"
+            tr.innerHTML =
+              "<td>" +
+              r.name +
+              "</td><td>" +
+              r.before +
+              "</td><td class='" +
+              cls +
+              "'>" +
+              r.after +
+              "</td><td class='" +
+              cls +
+              "'>" +
+              r.action +
+              "</td>"
+            tbody.appendChild(tr)
+          })
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true })
+
+      tl.fromTo(
+        "#ch5-progress-fill",
+        { scaleX: 0, transformOrigin: "0% 50%" },
+        { scaleX: 1, duration: 89.5, ease: "none" },
+        0,
+      )
+      tl.fromTo(
+        "#ch5-header-inner",
+        { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        0.1,
+      )
+      tl.fromTo(
+        "#ch5-left-wrap",
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" },
+        0.2,
+      )
+
+      // Draw DAG edges progressively
+      const edges = [
+        "#ch5-e-a-sna",
+        "#ch5-e-a-ptma",
+        "#ch5-e-a-wits",
+        "#ch5-e-b-snb",
+        "#ch5-e-s-sn",
+        "#ch5-e-u1-u1l1",
+        "#ch5-e-sna-anb",
+        "#ch5-e-snb-anb",
+        "#ch5-e-sn-ratio",
+      ]
+      edges.forEach((sel, idx) => {
+        tl.to(sel, { strokeDashoffset: 0, autoRound: false, duration: 1.8, ease: "power2.out" }, 2.0 + idx * 1.6)
+      })
+
+      // Continuous domino pulses across DAG (finite repeats ending cleanly before 90s)
+      tl.fromTo(
+        "#ch5-pulse-1",
+        { attr: { cx: 170, cy: 180 }, opacity: 0.95 },
+        { attr: { cx: 273, cy: 150 }, opacity: 0.95, duration: 2.2, ease: "power2.inOut", repeat: 37, yoyo: true },
+        3.5,
+      )
+      tl.fromTo(
+        "#ch5-pulse-2",
+        { attr: { cx: 437, cy: 150 }, opacity: 0.95 },
+        { attr: { cx: 523, cy: 198 }, opacity: 0.95, duration: 2.2, ease: "power2.inOut", repeat: 37, yoyo: true },
+        4.6,
+      )
+
+      // Beat 1 (0..20s)
+      tl.fromTo("#ch5-beat1-inner", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3)
+      ;["#ch5-d1", "#ch5-d2", "#ch5-d3"].forEach((sel, idx) => {
+        tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.0 + idx * 2.5)
+      })
+      tl.to("#ch5-beat1-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 19.5)
+
+      // Beat 2 (20..40s)
+      tl.fromTo(
+        "#ch5-beat2-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        20.1,
+      )
+      ;["#ch5-sh-1", "#ch5-sh-2", "#ch5-sh-3"].forEach((sel, idx) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, x: 16 },
+          { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" },
+          22.0 + idx * 4.5,
+        )
+      })
+      tl.to("#ch5-beat2-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 39.5)
+
+      // Beat 3 (40..60s)
+      tl.fromTo(
+        "#ch5-beat3-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        40.1,
+      )
+      for (let i = 0; i < 6; i += 1) {
+        tl.fromTo(
+          "#ch5-df-r" + i,
+          { opacity: 0, x: 14 },
+          { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" },
+          41.8 + i * 2.2,
+        )
+      }
+      tl.to("#ch5-beat3-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 59.5)
+
+      // Beat 4 (60..90s)
+      tl.fromTo(
+        "#ch5-beat4-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        60.1,
+      )
+      ;["#ch5-o1", "#ch5-o2", "#ch5-o3", "#ch5-o4", "#ch5-o5"].forEach((sel, idx) => {
+        tl.fromTo(sel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 62.5 + idx * 4.2)
+      })
+
+      window.__timelines = window.__timelines || {}
+      window.__timelines["ch5-dag"] = tl
+    })()
+  </script>
+</template>

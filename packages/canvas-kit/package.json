@@ -11,9 +11,6 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit"
   },
-  "dependencies": {
-    "@ceph/shared": "workspace:*"
-  },
   "devDependencies": {
     "@types/node": "catalog:",
     "typescript": "catalog:"

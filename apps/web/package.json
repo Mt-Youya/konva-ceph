@@ -16,6 +16,7 @@
   "dependencies": {
     "@ceph/algorithms": "workspace:*",
     "@ceph/canvas-kit": "workspace:*",
+    "@ceph/explainer": "workspace:*",
     "@ceph/shared": "workspace:*",
     "@ceph/ui": "workspace:*",
     "@tanstack/react-router": "catalog:",

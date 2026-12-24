@@ -51,30 +51,32 @@
 │   │   └── src/
 │   │       ├── types/               # IPoint、FileType、konvaEvents、KonvaElement、is
 │   │       └── utils/               # randomUUID、base64ToBlob、image2File、url2File、array2Csv
-│   ├── canvas-kit/                  # @ceph/canvas-kit —— 仅依赖 @ceph/shared
+│   ├── canvas-kit/                  # @ceph/canvas-kit —— 零内部依赖纯 2D 计算几何内核（无 DOM / 无 Konva）
 │   │   └── src/geometry/
-│   │       ├── constants.ts         # EPSILON、degToRad、radToDeg、roundTo
-│   │       ├── vector.ts            # midpoint、distance、measureAngle、叉积与射线位置分类
+│   │       ├── constants.ts         # Point2D、EPSILON、degToRad、radToDeg、roundTo
+│   │       ├── vector.ts            # midpoint、distanceBetweenPoints、vectorAngleDeg、叉积与射线位置分类
 │   │       ├── line.ts              # 直线方程、无异常 lineIntersection、垂足、垂距、斜率
 │   │       ├── transform.ts         # 2D 旋转、createFrameRotator 参考系预计算
 │   │       ├── utils.ts             # 统一导出入口
-│   │       └── utils.test.ts        # 19 条几何单测
+│   │       └── utils.test.ts        # 17 条几何单测
 │   ├── ui/                          # @ceph/ui —— shadcn Base UI + Tailwind CSS v4
 │   │   ├── components.json
 │   │   └── src/
 │   │       ├── base/                # 12 个 @base-ui/react 无头原语封装
 │   │       ├── lib/utils.ts         # cn()
 │   │       └── styles/globals.css   # @theme inline 语义色 Token
-│   └── algorithms/                  # @ceph/algorithms —— 依赖 @ceph/shared + @ceph/canvas-kit
+│   └── algorithms/                  # @ceph/algorithms —— 仅依赖 @ceph/canvas-kit（纯无头 ESM，四层编译型 DAG）
 │       └── src/
-│           ├── types.ts             # MethodId、FormulaId、MetricSpec、AllMethodsEvaluation
-│           ├── engine.ts            # computeRulerScaling、evaluateAllMethods、evaluateByLandmark、formatMetricValue、evaluateMetricStatus
-│           ├── constants/planes.ts  # ANATOMICAL_PLANES 标准解剖平面定义
-│           ├── formulas/            # angle.ts / distance.ts / rate.ts 纯函数公式注册表
-│           ├── methods/             # base-metrics.ts + registry.ts（13 个学派声明式配置）
-│           ├── table-data/          # 13 个学派 JSON 标准值表 + pointBoundaryDesc.json
-│           ├── index.ts             # 统一引擎与元数据导出
-│           └── algorithms.test.ts   # 11 条算法回归与边界单测
+│           ├── types/               # primitives、calibration、geometry-ast、measurement、protocol
+│           ├── landmarks/           # catalog.json（58 标志点字典）+ catalog.ts（LandmarkId 强类型派生与校验）
+│           ├── calibration/         # index.ts（单一物理标定源 mmPerPx + measureDistanceMm）
+│           ├── geometry/            # planes.ts（构造点/解剖平面/参考系 AST）+ primitives.ts（8 个正交测量原语 + Overlay）
+│           ├── catalog/             # skeletal / dental / soft-tissue（125 项去重规范测量目录）
+│           ├── graph/               # compiler.ts（拓扑排序/环检测/反向索引）+ evaluator.ts（增量求值 + O(N) 重标定）
+│           ├── protocols/           # built-in/（13 个自包含临床协议）+ registry.ts（启动完整性校验 + 可插拔常模）
+│           ├── engine.ts            # createAnalysisEngine / defaultCephEngine 深模块门面
+│           ├── index.ts             # 精简统一导出入口
+│           └── __fixtures__/        # 包内自持样例夹具与黄金基线
 └── apps/
     └── web/                         # @ceph/web —— 应用装配壳层
         ├── vite.config.ts           # Tailwind v4 + React Compiler + CDN Import Map 插件
@@ -113,8 +115,6 @@ flowchart LR
   algorithms["@ceph/algorithms"]
   web["@ceph/web"]
 
-  shared --> canvasKit
-  shared --> algorithms
   canvasKit --> algorithms
   shared --> web
   canvasKit --> web
@@ -230,18 +230,23 @@ sequenceDiagram
 
 ## 6. 头影测量算法引擎 (`@ceph/algorithms`)
 
-### 6.1 声明式公式注册表与学派隔离架构
+### 6.1 四层领域本体 + 编译型 DAG 深模块架构
 
-已将原有 6 层类继承树与 UI 层编排重构为**无状态纯函数公式注册表 + 声明式学派配置 + 统一计算引擎**：
+`@ceph/algorithms` 为零 DOM / 零 Konva 依赖的纯无头 ESM 计算引擎，采用 **四层领域建模 + 预编译有向无环图（DAG）+ 深模块门面**：
 
-- **`constants/planes.ts` (`ANATOMICAL_PLANES`)**：按正畸头影测量学规范定义常用解剖平面（`FH`、`SN`、`OP`、`MP`、`PP`、`EP` 等 21 组）。
-- **`formulas/` (`angle.ts` / `distance.ts` / `rate.ts`)**：25 个纯函数几何公式，统一使用 `midpoint` 与 `createFrameRotator` 预计算三角函数，无 `try/catch` 异常控制流。
-- **`methods/base-metrics.ts` + `methods/registry.ts`**：13 个临床分析法按各自 `table-data/*.json` 声明独立指标集（支持派生指标如 `ANB&deg = SNA&deg - SNB&deg`），彻底消除跨学派同名指标（如 `FH-MP&deg`、`S-Go/N-Me&rate`）互相覆盖的问题。
-- **`engine.ts`**：
-  - `computeRulerScaling(points, unitLength)`：基于 `ruler1`–`ruler2` 欧氏距离计算 `mm/px`。
-  - `evaluateAllMethods(points, rulerScaling)`：独立计算全部 13 个学派结果（`Record<MethodId, Record<string, number | "-">>`）。
-  - `evaluateByLandmark(points, landmarkName, rulerScaling, previous)`：按标志点反向依赖增量重算受影响指标（含下游派生指标 `ANB&deg`）。
-  - `formatMetricValue` / `evaluateMetricStatus`：统一 `AsideTable` 与 `exportCephZip` 的展示缩放（仅 `&mm` 乘比例尺）与异常判定口径。
+- **Layer 1 · 解剖本体与物理标定（`landmarks/` + `calibration/`）**：
+  - `landmarks/catalog.json` + `catalog.ts`：58 个解剖与标尺标志点的单一数据源，自动派生 `LandmarkId` 联合类型并在加载期校验分组与示意图坐标。
+  - `calibration/index.ts`：以单一 `ResolvedCalibration.mmPerPx` 作为全局物理换算源（支持 `"ruler"` / `"fallback"` / `"direct"` 三种模式），彻底消除标尺刻度与拖拽双重缩放漂移。
+- **Layer 2 · 构造几何 AST 与编译型 DAG（`geometry/` + `catalog/` + `graph/`）**：
+  - `geometry/planes.ts`：将构造点（`midpoint` / `intersection` / `projection` / `rotated`）、标准解剖平面（显式区分 `MP_GO1_ME` / `MP_GO_ME` / `MP_GO_GN`、`OP`、`HP`）和参考坐标系建模为一等表达式，支持左右朝向侧位片自动镜像归一化及画布 `MetricOverlay` 几何输出。
+  - `geometry/primitives.ts`：将原 25 个重叠公式收敛为 8 个正交测量原语 + 结构化 `MetricOutcome`（区分 `ok` / `missing-landmarks` / `uncalibrated` / `degenerate` / `unimplemented`）。
+  - `catalog/`：跨 13 个学派去重后的 **125 项规范测量目录**（骨性 72 / 牙性 23 / 软组织 30）。
+  - `graph/compiler.ts` + `evaluator.ts`：启动期执行环检测、引用校验与拓扑排序，预编译标志点反向邻接索引，实现 `O(|affected|)` 增量拖拽求值与 `O(N)` 标尺重缩放。
+- **Layer 3 · 自包含临床协议与可插拔常模（`protocols/`）**：
+  - `protocols/built-in/`：13 个临床学派各自独立声明指标映射、分组、标准均值 ± SD 与临床解读，彻底消除跨学派隐式继承覆盖。
+  - `protocols/registry.ts`：注册期强校验无重复键、无未知 `metricId`、无非法标准差，并支持运行时扩展自定义分析协议与多人群常模（`NormativeSetSpec`）。
+- **深模块门面（`engine.ts`）**：
+  - `createAnalysisEngine()` / `defaultCephEngine` 统一对外暴露 `evaluate`、`updateLandmark`、`updateCalibration`、`getMethodReport`、`getAllMethodReports`、`measureDistanceMm`、`registerProtocol`、`registerNormSet`、`listMethods`、`getLandmarkCatalog`。
 
 ### 6.3 全部公式计算规则详解
 

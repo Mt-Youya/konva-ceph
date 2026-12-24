@@ -1,0 +1,797 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
+    }
+    .ch1-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 32% 48%, #12213a 0%, #070b14 70%);
+    }
+    .ch1-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ch1-z1 {
+      z-index: 1;
+    }
+    .ch1-z2 {
+      z-index: 2;
+    }
+    .ch1-z3 {
+      z-index: 3;
+    }
+
+    .ch1-header {
+      position: absolute;
+      top: 108px;
+      left: 192px;
+      width: 1536px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      padding-bottom: 12px;
+    }
+    .ch1-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ch1-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+    .ch1-progress-wrap {
+      width: 300px;
+      text-align: right;
+    }
+    .ch1-progress-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .ch1-progress-track {
+      width: 300px;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .ch1-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #38bdf8;
+      border-radius: 999px;
+    }
+
+    .ch1-skull-card {
+      position: absolute;
+      top: 202px;
+      left: 192px;
+      width: 756px;
+      height: 636px;
+      border-radius: 18px;
+      background: #0b1324;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      overflow: hidden;
+    }
+    .ch1-card-tag {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .ch1-counter-tag {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .ch1-contour-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+
+    .ch1-right-panel {
+      position: absolute;
+      top: 202px;
+      left: 980px;
+      width: 748px;
+      height: 636px;
+    }
+    .ch1-panel-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ch1-beat-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .ch1-beat-heading {
+      font-size: 26px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .ch1-beat-desc {
+      font-size: 17px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .ch1-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .ch1-stat-box {
+      background: #131e33;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .ch1-stat-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .ch1-stat-label {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .ch1-group-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ch1-group-item {
+      background: #131e33;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border-left: 4px solid #38bdf8;
+    }
+    .ch1-group-item.skeletal {
+      border-left-color: #e8e2d5;
+    }
+    .ch1-group-item.dental {
+      border-left-color: #60a5fa;
+    }
+    .ch1-group-item.soft {
+      border-left-color: #fb7185;
+    }
+    .ch1-group-item.calib {
+      border-left-color: #34d399;
+    }
+    .ch1-group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .ch1-group-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .ch1-group-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch1-group-sub {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .ch1-class-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .ch1-class-card {
+      background: #131e33;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .ch1-class-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+    .ch1-class-body {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .ch1-pipe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .ch1-pipe-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #131e33;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .ch1-pipe-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ch1-pipe-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: #070b14;
+      background: #38bdf8;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .ch1-pipe-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .ch1-pipe-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #7dd3fc;
+    }
+    .ch1-footer-note {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="ch1-opening" data-width="1920" data-height="1080">
+    <div class="ch1-bg" data-layout-ignore>
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <pattern id="ch1-grid-pat" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#ch1-grid-pat)" />
+      </svg>
+    </div>
+
+    <!-- Persistent Chapter Frame + Left Radiographic Skull Stage (0..75s) -->
+    <div id="ch1-stage" class="clip ch1-layer ch1-z1" data-start="0" data-duration="75">
+      <div id="ch1-header-inner" class="ch1-header">
+        <div>
+          <span class="ch1-kicker">CH 01 / 08 · landmarks/catalog.json</span>
+          <h1 class="ch1-title">为什么医生需要“几何尺子”？</h1>
+        </div>
+        <div class="ch1-progress-wrap">
+          <div class="ch1-progress-label">00:00 — 01:15 · 58 LANDMARKS</div>
+          <div class="ch1-progress-track">
+            <div id="ch1-progress-fill" class="ch1-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ch1-skull-wrap" class="ch1-skull-card">
+        <svg id="ch1-skull-svg" viewBox="240 155 510 515" width="756" height="636" aria-hidden="true">
+          <defs>
+            <pattern id="ch1-svg-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.6" />
+            </pattern>
+          </defs>
+          <rect x="240" y="155" width="510" height="515" fill="url(#ch1-svg-grid)" data-layout-ignore />
+          <line
+            id="ch1-scanline"
+            x1="250"
+            y1="165"
+            x2="740"
+            y2="165"
+            stroke="#38bdf8"
+            stroke-width="1.5"
+            opacity="0.45"
+            data-layout-allow-occlusion
+          />
+          <g
+            id="ch1-contours"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            data-layout-allow-occlusion
+          ></g>
+          <g id="ch1-golden-rays" fill="none" data-layout-allow-occlusion></g>
+          <g id="ch1-landmarks"></g>
+          <g id="ch1-golden-rings"></g>
+        </svg>
+        <div class="ch1-card-tag">LATERAL CEPHALOGRAM · REAL SAMPLE</div>
+        <div id="ch1-landmark-counter" class="ch1-counter-tag">LANDMARKS: 0 / 58</div>
+      </div>
+    </div>
+
+    <!-- Beat 1 (0..27s): Why geometry & 58-point constellation -->
+    <div id="ch1-beat1" class="clip ch1-layer ch1-z3" data-start="0" data-duration="27">
+      <div id="ch1-beat1-inner" class="ch1-right-panel">
+        <div class="ch1-panel-card">
+          <div>
+            <div class="ch1-beat-eyebrow">STEP 01 · 从主观目测到几何坐标</div>
+            <h2 class="ch1-beat-heading">用 58 个二维坐标点把颅颌面画成“星座图”</h2>
+            <p class="ch1-beat-desc">
+              照镜子只能凭感觉判断“嘴凸”或“下巴后缩”。正畸头影测量将侧位 X 光片抽象为 58
+              个解剖坐标点，让毫米级移动与角度变化全部可计算、可复现。
+            </p>
+            <div class="ch1-stat-grid">
+              <div id="ch1-stat-1" class="ch1-stat-box">
+                <div class="ch1-stat-val">0.1 mm</div>
+                <div class="ch1-stat-label">线距测量临床精度目标</div>
+              </div>
+              <div id="ch1-stat-2" class="ch1-stat-box">
+                <div class="ch1-stat-val">0.1°</div>
+                <div class="ch1-stat-label">骨性 / 牙性夹角灵敏度</div>
+              </div>
+              <div id="ch1-stat-3" class="ch1-stat-box">
+                <div class="ch1-stat-val">58 pts</div>
+                <div class="ch1-stat-label">强类型 LandmarkId 词典</div>
+              </div>
+              <div id="ch1-stat-4" class="ch1-stat-box">
+                <div class="ch1-stat-val">200 rows</div>
+                <div class="ch1-stat-label">覆盖 13 大正畸流派指标</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch1-footer-note">DATA SOURCE · packages/algorithms/src/__fixtures__/sample-ceph.json</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2 (27..56s): 4 landmark groups + Golden 5 + Class I / II / III -->
+    <div id="ch1-beat2" class="clip ch1-layer ch1-z3" data-start="27" data-duration="29">
+      <div id="ch1-beat2-inner" class="ch1-right-panel">
+        <div class="ch1-panel-card">
+          <div>
+            <div class="ch1-beat-eyebrow">STEP 02 · 解剖分类与“黄金五点”</div>
+            <h2 class="ch1-beat-heading">记住 S · N · A · B · Pog，秒懂侧脸骨面型</h2>
+            <div class="ch1-group-list">
+              <div class="ch1-group-item skeletal">
+                <div class="ch1-group-top">
+                  <span class="ch1-group-name">骨骼点 Skeletal</span>
+                  <span id="ch1-cnt-skeletal" class="ch1-group-num">25</span>
+                </div>
+                <div class="ch1-group-sub">S, N, A, B, Pog, Go, Me, Po, Or...</div>
+              </div>
+              <div class="ch1-group-item dental">
+                <div class="ch1-group-top">
+                  <span class="ch1-group-name">牙齿点 Dental</span>
+                  <span id="ch1-cnt-dental" class="ch1-group-num">13</span>
+                </div>
+                <div class="ch1-group-sub">U1, U1A, L1, L1A, U6, L6...</div>
+              </div>
+              <div class="ch1-group-item soft">
+                <div class="ch1-group-top">
+                  <span class="ch1-group-name">软组织 Soft Tissue</span>
+                  <span id="ch1-cnt-soft" class="ch1-group-num">18</span>
+                </div>
+                <div class="ch1-group-sub">Prn, Sn, Ls, Li, Pog', Me'...</div>
+              </div>
+              <div class="ch1-group-item calib">
+                <div class="ch1-group-top">
+                  <span class="ch1-group-name">物理标尺 Calibration</span>
+                  <span id="ch1-cnt-calib" class="ch1-group-num">2</span>
+                </div>
+                <div class="ch1-group-sub">ruler1, ruler2 物理刻度端点</div>
+              </div>
+            </div>
+            <div class="ch1-class-row">
+              <div id="ch1-cls-1" class="ch1-class-card">
+                <div class="ch1-class-title">骨性 I 类 · 协调</div>
+                <div class="ch1-class-body">A 与 B 相对均衡，ANB 处于标准 1°–5° 区间。</div>
+              </div>
+              <div id="ch1-cls-2" class="ch1-class-card">
+                <div class="ch1-class-title">骨性 II 类 · 上颌前突</div>
+                <div class="ch1-class-body">A 点相对 B 靠前，ANB 偏大，小下巴或龅牙趋势。</div>
+              </div>
+              <div id="ch1-cls-3" class="ch1-class-card">
+                <div class="ch1-class-title">骨性 III 类 · 下颌超前</div>
+                <div class="ch1-class-body">B 与 Pog 明显超前，ANB 偏小甚至为负（地包天趋势）。</div>
+              </div>
+            </div>
+          </div>
+          <div id="ch1-golden-readout" class="ch1-footer-note">
+            SAMPLE REAL SNAPSHOT · SNA 80.43° · SNB 80.25° · ANB 0.18°
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3 (56..75s): Single Source of Truth -> 4-layer pure math pipeline -->
+    <div id="ch1-beat3" class="clip ch1-layer ch1-z3" data-start="56" data-duration="19">
+      <div id="ch1-beat3-inner" class="ch1-right-panel">
+        <div class="ch1-panel-card">
+          <div>
+            <div class="ch1-beat-eyebrow">STEP 03 · @ceph/algorithms 四层纯数学引擎</div>
+            <h2 class="ch1-beat-heading">单一数据源 catalog.json 驱动毫秒级流水线</h2>
+            <div class="ch1-pipe-list">
+              <div id="ch1-p1" class="ch1-pipe-step">
+                <div class="ch1-pipe-left">
+                  <span class="ch1-pipe-num">L0</span>
+                  <span class="ch1-pipe-name">58 标志点强类型目录</span>
+                </div>
+                <span class="ch1-pipe-meta">catalog.json → LandmarkId</span>
+              </div>
+              <div id="ch1-p2" class="ch1-pipe-step">
+                <div class="ch1-pipe-left">
+                  <span class="ch1-pipe-num">L1</span>
+                  <span class="ch1-pipe-name">物理标尺与左右镜像归一</span>
+                </div>
+                <span class="ch1-pipe-meta">mmPerPx + canonicalize</span>
+              </div>
+              <div id="ch1-p3" class="ch1-pipe-step">
+                <div class="ch1-pipe-left">
+                  <span class="ch1-pipe-num">L2</span>
+                  <span class="ch1-pipe-name">8 大几何原语 + 125 节点 DAG</span>
+                </div>
+                <span class="ch1-pipe-meta">Kahn 拓扑 + 增量重算</span>
+              </div>
+              <div id="ch1-p4" class="ch1-pipe-step">
+                <div class="ch1-pipe-left">
+                  <span class="ch1-pipe-num">L3</span>
+                  <span class="ch1-pipe-name">13 大临床学派 + 可切换常模</span>
+                </div>
+                <span class="ch1-pipe-meta">200 项报告 · 0 DOM 依赖</span>
+              </div>
+            </div>
+          </div>
+          <div class="ch1-footer-note">NEXT · CHAPTER 02 — 一把尺定乾坤：像素如何变成毫米</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    ;(function () {
+      const DATA = window.CEPH_EXPLAINER_DATA
+      const NS = "http://www.w3.org/2000/svg"
+      const colors = {
+        skeletal: "#E8E2D5",
+        dental: "#60A5FA",
+        "soft-tissue": "#FB7185",
+        calibration: "#34D399",
+      }
+
+      function svgEl(tag, attrs) {
+        const el = document.createElementNS(NS, tag)
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v))
+        }
+        return el
+      }
+
+      if (DATA) {
+        const cS = document.getElementById("ch1-cnt-skeletal")
+        const cD = document.getElementById("ch1-cnt-dental")
+        const cT = document.getElementById("ch1-cnt-soft")
+        const cC = document.getElementById("ch1-cnt-calib")
+        if (cS) cS.textContent = String(DATA.landmarkCounts.skeletal)
+        if (cD) cD.textContent = String(DATA.landmarkCounts.dental)
+        if (cT) cT.textContent = String(DATA.landmarkCounts["soft-tissue"])
+        if (cC) cC.textContent = String(DATA.landmarkCounts.calibration)
+
+        const readout = document.getElementById("ch1-golden-readout")
+        if (readout) {
+          readout.textContent =
+            "SAMPLE REAL SNAPSHOT · SNA " +
+            DATA.primitives.angleBetweenLines.sna +
+            "° · SNB " +
+            DATA.primitives.angleBetweenLines.snb +
+            "° · ANB " +
+            DATA.primitives.derived.anb +
+            "°"
+        }
+
+        const contourLayer = document.getElementById("ch1-contours")
+        const contourSpecs = [
+          { key: "softProfile", stroke: "#FB7185", width: 2.3, opacity: 0.8 },
+          { key: "cranialBase", stroke: "#E8E2D5", width: 2.2, opacity: 0.85 },
+          { key: "maxilla", stroke: "#E8E2D5", width: 2.4, opacity: 0.9 },
+          { key: "mandible", stroke: "#E8E2D5", width: 2.8, opacity: 0.92 },
+          { key: "upperIncisor", stroke: "#93C5FD", width: 2.8, opacity: 0.95 },
+          { key: "lowerIncisor", stroke: "#93C5FD", width: 2.8, opacity: 0.95 },
+          { key: "upperMolar", stroke: "#93C5FD", width: 1.8, opacity: 0.85 },
+          { key: "lowerMolar", stroke: "#93C5FD", width: 1.8, opacity: 0.85 },
+        ]
+        contourSpecs.forEach((spec, idx) => {
+          const pts = DATA.contoursRight[spec.key]
+          if (!pts || !contourLayer) return
+          const poly = svgEl("polyline", {
+            id: "ch1-contour-" + idx,
+            class: "ch1-contour-draw",
+            points: pts,
+            pathLength: "100",
+            stroke: spec.stroke,
+            "stroke-width": spec.width,
+            opacity: spec.opacity,
+          })
+          contourLayer.appendChild(poly)
+        })
+
+        // Golden 5 rays (S-N, N-A, N-B, N-Pog)
+        const raysLayer = document.getElementById("ch1-golden-rays")
+        const cm = DATA.coordMap
+        const rayDefs = [
+          { id: "ch1-ray-sn", a: cm.S, b: cm.N, color: "#38BDF8" },
+          { id: "ch1-ray-na", a: cm.N, b: cm.A, color: "#FBBF24" },
+          { id: "ch1-ray-nb", a: cm.N, b: cm.B, color: "#34D399" },
+          { id: "ch1-ray-npog", a: cm.N, b: cm.Pog, color: "#C4B5FD" },
+        ]
+        rayDefs.forEach((r) => {
+          if (!raysLayer || !r.a || !r.b) return
+          raysLayer.appendChild(
+            svgEl("line", {
+              id: r.id,
+              class: "ch1-contour-draw",
+              x1: r.a.x,
+              y1: r.a.y,
+              x2: r.b.x,
+              y2: r.b.y,
+              pathLength: "100",
+              stroke: r.color,
+              "stroke-width": "2.4",
+            }),
+          )
+        })
+
+        // All 58 landmarks
+        const lmLayer = document.getElementById("ch1-landmarks")
+        DATA.landmarks.forEach((lm, idx) => {
+          if (!lmLayer) return
+          lmLayer.appendChild(
+            svgEl("circle", {
+              id: "ch1-lm-" + idx,
+              class: "ch1-lm-dot",
+              cx: lm.x,
+              cy: lm.y,
+              r: "3.4",
+              fill: colors[lm.group] || "#E8E2D5",
+              stroke: "#070b14",
+              "stroke-width": "1.1",
+            }),
+          )
+        })
+
+        // Golden 5 rings + labels on opaque badges clear of contours
+        const ringLayer = document.getElementById("ch1-golden-rings")
+        const labelOffsets = {
+          S: { dx: -44, dy: -26 },
+          N: { dx: 18, dy: -24 },
+          A: { dx: 24, dy: -16 },
+          B: { dx: 24, dy: -12 },
+          Pog: { dx: 24, dy: 6 },
+        }
+        ;["S", "N", "A", "B", "Pog"].forEach((id) => {
+          const p = cm[id]
+          if (!ringLayer || !p) return
+          const off = labelOffsets[id] || { dx: 16, dy: -10 }
+          const g = svgEl("g", { id: "ch1-gold-" + id, class: "ch1-gold-node" })
+          g.appendChild(
+            svgEl("circle", {
+              cx: p.x,
+              cy: p.y,
+              r: "11",
+              fill: "rgba(56, 189, 248, 0.22)",
+              stroke: "#38BDF8",
+              "stroke-width": "1.8",
+            }),
+          )
+          g.appendChild(
+            svgEl("circle", {
+              cx: p.x,
+              cy: p.y,
+              r: "4.6",
+              fill: "#F8FAFC",
+            }),
+          )
+          const bx = p.x + off.dx
+          const by = p.y + off.dy
+          const bw = id.length * 10 + 14
+          g.appendChild(
+            svgEl("rect", {
+              x: bx,
+              y: by,
+              width: bw,
+              height: 22,
+              rx: 5,
+              fill: "#070b14",
+              stroke: "#38BDF8",
+              "stroke-width": "1",
+            }),
+          )
+          const lbl = svgEl("text", {
+            x: bx + bw / 2,
+            y: by + 15.5,
+            "text-anchor": "middle",
+            fill: "#F8FAFC",
+            "font-size": "13",
+            "font-weight": "700",
+            "font-family": "JetBrains Mono, monospace",
+            "data-layout-allow-occlusion": "true",
+          })
+          lbl.textContent = id
+          g.appendChild(lbl)
+          ringLayer.appendChild(g)
+        })
+      }
+
+      const tl = gsap.timeline({ paused: true })
+
+      // Smooth full-scene progress bar & radiographic scan sweeps (finite repeats, zero dead stretches)
+      tl.fromTo(
+        "#ch1-progress-fill",
+        { scaleX: 0, transformOrigin: "0% 50%" },
+        { scaleX: 1, duration: 74.5, ease: "none" },
+        0,
+      )
+      tl.fromTo(
+        "#ch1-scanline",
+        { attr: { y1: 165, y2: 165 }, opacity: 0.45 },
+        { attr: { y1: 655, y2: 655 }, opacity: 0.25, duration: 6, ease: "sine.inOut", repeat: 11, yoyo: true },
+        0.5,
+      )
+
+      // Header entrance
+      tl.fromTo(
+        "#ch1-header-inner",
+        { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+        0.1,
+      )
+      tl.fromTo(
+        "#ch1-skull-wrap",
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" },
+        0.25,
+      )
+
+      // Skull contour draw-on (2s..11s)
+      for (let i = 0; i < 8; i += 1) {
+        const el = document.getElementById("ch1-contour-" + i)
+        if (el) {
+          tl.to(el, { strokeDashoffset: 0, autoRound: false, duration: 2.0, ease: "power2.out" }, 1.6 + i * 0.85)
+        }
+      }
+
+      // 58 Landmarks constellation reveal (12s..26s)
+      const lmDots = document.querySelectorAll(".ch1-lm-dot")
+      const counterObj = { n: 0 }
+      const counterEl = document.getElementById("ch1-landmark-counter")
+      lmDots.forEach((dot, idx) => {
+        const t = 11.5 + (idx / Math.max(1, lmDots.length)) * 13.5
+        tl.fromTo(
+          dot,
+          { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" },
+          t,
+        )
+      })
+      tl.to(
+        counterObj,
+        {
+          n: 58,
+          duration: 13.8,
+          ease: "none",
+          onUpdate: function () {
+            if (counterEl) counterEl.textContent = "LANDMARKS: " + Math.round(counterObj.n) + " / 58"
+          },
+        },
+        11.5,
+      )
+
+      // Beat 1 card (0..27s)
+      tl.fromTo(
+        "#ch1-beat1-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.65, ease: "power3.out" },
+        0.4,
+      )
+      ;["#ch1-stat-1", "#ch1-stat-2", "#ch1-stat-3", "#ch1-stat-4"].forEach((sel, idx) => {
+        tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.0 + idx * 2.2)
+      })
+      tl.to("#ch1-beat1-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 26.5)
+
+      // Beat 2 card (27..56s): Golden 5 + Skeletal Class
+      tl.fromTo(
+        "#ch1-beat2-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        27.1,
+      )
+      ;["S", "N", "A", "B", "Pog"].forEach((id, idx) => {
+        tl.fromTo(
+          "#ch1-gold-" + id,
+          { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" },
+          35.5 + idx * 1.4,
+        )
+      })
+      ;["#ch1-ray-sn", "#ch1-ray-na", "#ch1-ray-nb", "#ch1-ray-npog"].forEach((sel, idx) => {
+        tl.to(sel, { strokeDashoffset: 0, autoRound: false, duration: 1.5, ease: "power2.out" }, 43.0 + idx * 1.4)
+      })
+      ;["#ch1-cls-1", "#ch1-cls-2", "#ch1-cls-3"].forEach((sel, idx) => {
+        tl.fromTo(sel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 46.2 + idx * 2.6)
+      })
+      tl.to("#ch1-beat2-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 55.5)
+
+      // Beat 3 card (56..75s): 4-Layer Engine Pipeline
+      tl.fromTo(
+        "#ch1-beat3-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        56.1,
+      )
+      ;["#ch1-p1", "#ch1-p2", "#ch1-p3", "#ch1-p4"].forEach((sel, idx) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, x: 18 },
+          { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" },
+          57.5 + idx * 2.8,
+        )
+      })
+
+      window.__timelines = window.__timelines || {}
+      window.__timelines["ch1-opening"] = tl
+    })()
+  </script>
+</template>

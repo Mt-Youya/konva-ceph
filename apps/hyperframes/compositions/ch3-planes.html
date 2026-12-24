@@ -1,0 +1,665 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
+    }
+    .ch3-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 30% 48%, #101f3d 0%, #070b14 70%);
+    }
+    .ch3-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ch3-z1 {
+      z-index: 1;
+    }
+    .ch3-z3 {
+      z-index: 3;
+    }
+
+    .ch3-header {
+      position: absolute;
+      top: 108px;
+      left: 192px;
+      width: 1536px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(96, 165, 250, 0.34);
+      padding-bottom: 12px;
+    }
+    .ch3-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(96, 165, 250, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.48);
+      color: #93c5fd;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ch3-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch3-progress-wrap {
+      width: 300px;
+      text-align: right;
+    }
+    .ch3-progress-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .ch3-progress-track {
+      width: 300px;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .ch3-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #60a5fa;
+      border-radius: 999px;
+    }
+
+    .ch3-left-card {
+      position: absolute;
+      top: 202px;
+      left: 192px;
+      width: 756px;
+      height: 636px;
+      border-radius: 18px;
+      background: #0b1324;
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      overflow: hidden;
+    }
+    .ch3-card-tag {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(7, 11, 20, 0.88);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .ch3-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+
+    .ch3-right-panel {
+      position: absolute;
+      top: 202px;
+      left: 980px;
+      width: 748px;
+      height: 636px;
+    }
+    .ch3-panel-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ch3-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 8px;
+    }
+    .ch3-heading {
+      font-size: 26px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .ch3-desc {
+      font-size: 17px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .ch3-ast-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ch3-ast-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #131e33;
+      border: 1px solid rgba(96, 165, 250, 0.28);
+    }
+    .ch3-ast-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .ch3-ast-label {
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+    .ch3-plane-card {
+      margin-top: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #131e33;
+      border-left: 4px solid #38bdf8;
+    }
+    .ch3-plane-card.fh {
+      border-left-color: #34d399;
+    }
+    .ch3-plane-card.op {
+      border-left-color: #fbbf24;
+    }
+    .ch3-plane-card.hp {
+      border-left-color: #c4b5fd;
+    }
+    .ch3-plane-card.go {
+      border-left-color: #fb7185;
+    }
+    .ch3-plane-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .ch3-plane-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch3-plane-expr {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: #93c5fd;
+    }
+    .ch3-plane-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .ch3-mp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .ch3-mp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: #131e33;
+      border-left: 5px solid #38bdf8;
+    }
+    .ch3-mp-row.sh9 {
+      border-left-color: #fb7185;
+    }
+    .ch3-mp-row.steiner {
+      border-left-color: #fbbf24;
+    }
+    .ch3-mp-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+    .ch3-mp-sub {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .ch3-mp-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+    .ch3-mp-row.sh9 .ch3-mp-val {
+      color: #fda4af;
+    }
+    .ch3-mp-row.steiner .ch3-mp-val {
+      color: #fde68a;
+    }
+    .ch3-footer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="ch3-planes" data-width="1920" data-height="1080">
+    <div class="ch3-bg" data-layout-ignore>
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <pattern id="ch3-grid-pat" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#ch3-grid-pat)" />
+      </svg>
+    </div>
+
+    <div id="ch3-stage" class="clip ch3-layer ch3-z1" data-start="0" data-duration="90">
+      <div id="ch3-header-inner" class="ch3-header">
+        <div>
+          <span class="ch3-kicker">CH 03 / 08 · geometry/planes.ts</span>
+          <h1 class="ch3-title">骨架变蓝图：构造点、参考平面与坐标系</h1>
+        </div>
+        <div class="ch3-progress-wrap">
+          <div class="ch3-progress-label">02:35 — 04:05 · ANATOMICAL PLANES</div>
+          <div class="ch3-progress-track">
+            <div id="ch3-progress-fill" class="ch3-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ch3-left-wrap" class="ch3-left-card">
+        <svg id="ch3-svg" viewBox="240 155 510 515" width="756" height="636" aria-hidden="true">
+          <defs>
+            <pattern id="ch3-svg-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.6" />
+            </pattern>
+          </defs>
+          <rect x="240" y="155" width="510" height="515" fill="url(#ch3-svg-grid)" data-layout-ignore />
+          <g
+            id="ch3-base-contours"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.52"
+            data-layout-allow-occlusion
+          ></g>
+          <g id="ch3-planes-layer" fill="none" stroke-linecap="round" data-layout-allow-occlusion></g>
+          <g id="ch3-markers-layer"></g>
+        </svg>
+        <div class="ch3-card-tag">CONSTRUCTED GEOMETRY AST · LIVE OVERLAY</div>
+      </div>
+    </div>
+
+    <!-- Beat 1 (0..18s): PointExpr AST -->
+    <div id="ch3-beat1" class="clip ch3-layer ch3-z3" data-start="0" data-duration="18">
+      <div id="ch3-beat1-inner" class="ch3-right-panel">
+        <div class="ch3-panel-card">
+          <div>
+            <div class="ch3-eyebrow">STEP 01 · 5 种强类型构造点原语 PointExpr</div>
+            <h2 class="ch3-heading">告别脆弱字符串数组，像搭乐高一样组装解剖蓝图</h2>
+            <div class="ch3-ast-list">
+              <div id="ch3-ast-1" class="ch3-ast-item">
+                <span class="ch3-ast-code">pt("S")</span>
+                <span class="ch3-ast-label">原始解剖标志点（编译期强校验）</span>
+              </div>
+              <div id="ch3-ast-2" class="ch3-ast-item">
+                <span class="ch3-ast-code">mid("U6", "L6")</span>
+                <span class="ch3-ast-label">两点中点（用于咬合平面 OP）</span>
+              </div>
+              <div id="ch3-ast-3" class="ch3-ast-item">
+                <span class="ch3-ast-code">intersect(L1, L2)</span>
+                <span class="ch3-ast-label">两线交点（平行时优雅返回 degenerate）</span>
+              </div>
+              <div id="ch3-ast-4" class="ch3-ast-item">
+                <span class="ch3-ast-code">proj("A", FH)</span>
+                <span class="ch3-ast-label">点到参考直线的正交垂足</span>
+              </div>
+              <div id="ch3-ast-5" class="ch3-ast-item">
+                <span class="ch3-ast-code">rot("S", "N", 7)</span>
+                <span class="ch3-ast-label">绕支点定角旋转（Burstone HP）</span>
+              </div>
+            </div>
+          </div>
+          <div class="ch3-footer">TYPE-SAFE GEOMETRY AST · ZERO RUNTIME TYPO BUGS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2 (18..47s): SN, FH, OP -->
+    <div id="ch3-beat2" class="clip ch3-layer ch3-z3" data-start="18" data-duration="29">
+      <div id="ch3-beat2-inner" class="ch3-right-panel">
+        <div class="ch3-panel-card">
+          <div>
+            <div class="ch3-eyebrow">STEP 02 · 三大基础解剖地平线</div>
+            <h2 class="ch3-heading">SN、FH、OP 逐一落位，为头骨建立基准方向</h2>
+            <div id="ch3-pl-sn" class="ch3-plane-card">
+              <div class="ch3-plane-top">
+                <span class="ch3-plane-name">SN · 前颅底平面</span>
+                <span class="ch3-plane-expr">line(pt("S"), pt("N"))</span>
+              </div>
+              <div class="ch3-plane-desc">颅底生长最稳定，几乎全部正畸分析法都以 SN 作为衡量颌骨前突的零度基准。</div>
+            </div>
+            <div id="ch3-pl-fh" class="ch3-plane-card fh">
+              <div class="ch3-plane-top">
+                <span class="ch3-plane-name">FH · 眶耳平面</span>
+                <span class="ch3-plane-expr">line(pt("Po"), pt("Or"))</span>
+              </div>
+              <div class="ch3-plane-desc">连接耳点 Po 与眶点 Or，自然平视时近似平行于大地，常作为水平 X 轴。</div>
+            </div>
+            <div id="ch3-pl-op" class="ch3-plane-card op">
+              <div class="ch3-plane-top">
+                <span class="ch3-plane-name">OP · 等分咬合平面</span>
+                <span class="ch3-plane-expr">line(mid("U6","L6"), mid("U1","L1"))</span>
+              </div>
+              <div class="ch3-plane-desc">自动取上下磨牙中点与上下门牙中点连线，精准锁定牙齿咬合界线。</div>
+            </div>
+          </div>
+          <div class="ch3-footer">ANATOMICAL_PLANES · SHARED IMMUTABLE REFERENCE DEFINITIONS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3 (47..67s): Rotated HP & Intersected CONSTRUCTED_GO -->
+    <div id="ch3-beat3" class="clip ch3-layer ch3-z3" data-start="47" data-duration="20">
+      <div id="ch3-beat3-inner" class="ch3-right-panel">
+        <div class="ch3-panel-card">
+          <div>
+            <div class="ch3-eyebrow">STEP 03 · 旋转平面与虚拟交点构造</div>
+            <h2 class="ch3-heading">用一行 AST 表达旋转 7° 与升支延长交点</h2>
+            <div id="ch3-pl-hp" class="ch3-plane-card hp">
+              <div class="ch3-plane-top">
+                <span class="ch3-plane-name">HP · Burstone 水平面</span>
+                <span class="ch3-plane-expr">line(rot("S", "N", 7), pt("N"))</span>
+              </div>
+              <div class="ch3-plane-desc">
+                针对耳点 Po 不清晰的患者，将前颅底 SN 以鼻根 N 为圆心顺时针旋转 7° 得到替代水平基准。
+              </div>
+            </div>
+            <div id="ch3-pl-go" class="ch3-plane-card go">
+              <div class="ch3-plane-top">
+                <span class="ch3-plane-name">CONSTRUCTED_GO · 虚拟下颌角</span>
+                <span class="ch3-plane-expr">intersect(Ar-Go2, Go1-Me)</span>
+              </div>
+              <div id="ch3-plane-desc">
+                下颌升支切线与下颌底缘切线的延长交点，是一等构造节点，用于 Tweed 后面高 PFH 计算。
+              </div>
+            </div>
+          </div>
+          <div id="ch3-go-readout" class="ch3-footer">CONSTRUCTED_GO COORD · (389.53, 532.46) px</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 4 (67..90s): Three Distinct Mandibular Planes -->
+    <div id="ch3-beat4" class="clip ch3-layer ch3-z3" data-start="67" data-duration="23">
+      <div id="ch3-beat4-inner" class="ch3-right-panel">
+        <div class="ch3-panel-card">
+          <div>
+            <div class="ch3-eyebrow">STEP 04 · 显式命名终结“同名不同义”</div>
+            <h2 class="ch3-heading">同一位患者，三种下颌平面 MP 清晰分治</h2>
+            <div class="ch3-mp-grid">
+              <div id="ch3-mp-1" class="ch3-mp-row">
+                <div>
+                  <div class="ch3-mp-title">MP_GO1_ME · Go1 → Me</div>
+                  <div class="ch3-mp-sub">华西分析法 / Downs / Tweed 切线定义 · FH-MP</div>
+                </div>
+                <div id="ch3-mp-val-1" class="ch3-mp-val">22.54°</div>
+              </div>
+              <div id="ch3-mp-2" class="ch3-mp-row sh9">
+                <div>
+                  <div class="ch3-mp-title">MP_GO_ME · Go → Me</div>
+                  <div class="ch3-mp-sub">上海九院分析法解剖点定义 · FMA (FH-MP)</div>
+                </div>
+                <div id="ch3-mp-val-2" class="ch3-mp-val">23.97°</div>
+              </div>
+              <div id="ch3-mp-3" class="ch3-mp-row steiner">
+                <div>
+                  <div class="ch3-mp-title">MP_GO_GN · Go → Gn</div>
+                  <div class="ch3-mp-sub">Steiner 分析法颏顶点定义 · GoGn-SN</div>
+                </div>
+                <div id="ch3-mp-val-3" class="ch3-mp-val">28.10°</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch3-footer">EXPLICIT ANATOMY · ZERO CROSS-PROTOCOL SILENT OVERWRITES</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    ;(function () {
+      const DATA = window.CEPH_EXPLAINER_DATA
+      const NS = "http://www.w3.org/2000/svg"
+
+      function svgEl(tag, attrs) {
+        const el = document.createElementNS(NS, tag)
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v))
+        return el
+      }
+
+      function addExtendedLine(parent, id, p1, p2, color, width, dash, extend) {
+        const dx = p2.x - p1.x
+        const dy = p2.y - p1.y
+        const len = Math.hypot(dx, dy) || 1
+        const ux = dx / len
+        const uy = dy / len
+        const x1 = p1.x - ux * extend
+        const y1 = p1.y - uy * extend
+        const x2 = p2.x + ux * extend
+        const y2 = p2.y + uy * extend
+        const attrs = {
+          id: id,
+          class: "ch3-draw",
+          pathLength: "100",
+          x1: x1.toFixed(1),
+          y1: y1.toFixed(1),
+          x2: x2.toFixed(1),
+          y2: y2.toFixed(1),
+          stroke: color,
+          "stroke-width": String(width),
+        }
+        if (dash) attrs["stroke-dasharray"] = dash
+        parent.appendChild(svgEl("line", attrs))
+      }
+
+      function addLabelMarker(parent, id, pt, label, color, ox, oy) {
+        const g = svgEl("g", { id: id })
+        g.appendChild(
+          svgEl("circle", { cx: pt.x, cy: pt.y, r: "6.5", fill: color, stroke: "#070b14", "stroke-width": "1.6" }),
+        )
+        const bx = pt.x + ox
+        const by = pt.y + oy
+        const bw = label.length * 8.4 + 14
+        g.appendChild(
+          svgEl("rect", {
+            x: bx,
+            y: by,
+            width: bw,
+            height: 22,
+            rx: 5,
+            fill: "#070b14",
+            stroke: color,
+            "stroke-width": "1.1",
+          }),
+        )
+        const txt = svgEl("text", {
+          x: bx + bw / 2,
+          y: by + 15,
+          "text-anchor": "middle",
+          fill: "#f8fafc",
+          "font-size": "12",
+          "font-weight": "700",
+          "font-family": "JetBrains Mono, monospace",
+          "data-layout-allow-occlusion": "true",
+        })
+        txt.textContent = label
+        g.appendChild(txt)
+        parent.appendChild(g)
+      }
+
+      if (DATA) {
+        const cLayer = document.getElementById("ch3-base-contours")
+        if (cLayer) {
+          ;["softProfile", "cranialBase", "maxilla", "mandible", "upperIncisor", "lowerIncisor"].forEach((k) => {
+            const pts = DATA.contoursRight[k]
+            if (!pts) return
+            cLayer.appendChild(
+              svgEl("polyline", {
+                points: pts,
+                stroke: k === "softProfile" ? "#fb7185" : "#94a3b8",
+                "stroke-width": "2.1",
+              }),
+            )
+          })
+        }
+
+        const pLayer = document.getElementById("ch3-planes-layer")
+        const mLayer = document.getElementById("ch3-markers-layer")
+        const pl = DATA.planes
+        const cm = DATA.coordMap
+
+        if (pLayer && mLayer) {
+          addExtendedLine(pLayer, "ch3-line-sn", pl.sn[0], pl.sn[1], "#38BDF8", 3.2, null, 34)
+          addExtendedLine(pLayer, "ch3-line-fh", pl.fh[0], pl.fh[1], "#34D399", 3.2, null, 36)
+          addExtendedLine(pLayer, "ch3-line-op", pl.op[0], pl.op[1], "#FBBF24", 3.2, null, 45)
+          addExtendedLine(pLayer, "ch3-line-hp", pl.hp[0], pl.hp[1], "#C4B5FD", 3.0, null, 34)
+          addExtendedLine(pLayer, "ch3-line-ramus", cm.Ar, pl.constructedGo, "#FB7185", 2.4, null, 10)
+          addExtendedLine(pLayer, "ch3-line-mp1", pl.mpGo1Me.line[0], pl.mpGo1Me.line[1], "#38BDF8", 3.4, null, 28)
+          addExtendedLine(pLayer, "ch3-line-mp2", pl.mpGoMe.line[0], pl.mpGoMe.line[1], "#FB7185", 3.0, null, 28)
+          addExtendedLine(pLayer, "ch3-line-mp3", pl.mpGoGn.line[0], pl.mpGoGn.line[1], "#FBBF24", 3.0, null, 28)
+
+          addLabelMarker(mLayer, "ch3-mk-sn", cm.N, "SN", "#38BDF8", 24, -30)
+          addLabelMarker(mLayer, "ch3-mk-fh", cm.Or, "FH", "#34D399", 82, -24)
+          addLabelMarker(mLayer, "ch3-mk-op", pl.op[0], "OP", "#FBBF24", -54, -28)
+          addLabelMarker(mLayer, "ch3-mk-hp", pl.hp[0], "HP 7°", "#C4B5FD", -74, -34)
+          addLabelMarker(mLayer, "ch3-mk-go", pl.constructedGo, "CONSTRUCTED_GO", "#FB7185", -132, 18)
+        }
+
+        const goNote = document.getElementById("ch3-go-readout")
+        if (goNote && pl.constructedGo) {
+          goNote.textContent =
+            "CONSTRUCTED_GO COORD · (" + pl.constructedGo.x.toFixed(2) + ", " + pl.constructedGo.y.toFixed(2) + ") px"
+        }
+        const v1 = document.getElementById("ch3-mp-val-1")
+        const v2 = document.getElementById("ch3-mp-val-2")
+        const v3 = document.getElementById("ch3-mp-val-3")
+        if (v1) v1.textContent = pl.mpGo1Me.angleFh.toFixed(2) + "°"
+        if (v2) v2.textContent = pl.mpGoMe.angleFh.toFixed(2) + "°"
+        if (v3) v3.textContent = Number(pl.mpGoGn.steinerGoGnSn).toFixed(2) + "°"
+      }
+
+      const tl = gsap.timeline({ paused: true })
+
+      tl.fromTo(
+        "#ch3-progress-fill",
+        { scaleX: 0, transformOrigin: "0% 50%" },
+        { scaleX: 1, duration: 89.5, ease: "none" },
+        0,
+      )
+      tl.fromTo(
+        "#ch3-header-inner",
+        { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        0.1,
+      )
+      tl.fromTo(
+        "#ch3-left-wrap",
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" },
+        0.2,
+      )
+
+      // Hide markers until their plane draws
+      ;["#ch3-mk-sn", "#ch3-mk-fh", "#ch3-mk-op", "#ch3-mk-hp", "#ch3-mk-go"].forEach((sel) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" },
+          { opacity: 0, scale: 0.3, duration: 0.01 },
+          0,
+        )
+      })
+
+      // Beat 1 (0..18s)
+      tl.fromTo("#ch3-beat1-inner", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3)
+      ;["#ch3-ast-1", "#ch3-ast-2", "#ch3-ast-3", "#ch3-ast-4", "#ch3-ast-5"].forEach((sel, idx) => {
+        tl.fromTo(sel, { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 2.2 + idx * 2.4)
+      })
+      tl.to("#ch3-beat1-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 17.5)
+
+      // Beat 2 (18..47s): Draw SN, FH, OP
+      tl.fromTo(
+        "#ch3-beat2-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        18.1,
+      )
+      tl.fromTo("#ch3-pl-sn", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 18.6)
+      tl.to("#ch3-line-sn", { strokeDashoffset: 0, autoRound: false, duration: 2.2, ease: "power2.out" }, 19.0)
+      tl.to("#ch3-mk-sn", { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 21.0)
+
+      tl.fromTo("#ch3-pl-fh", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 28.0)
+      tl.to("#ch3-line-fh", { strokeDashoffset: 0, autoRound: false, duration: 2.2, ease: "power2.out" }, 28.5)
+      tl.to("#ch3-mk-fh", { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 30.5)
+
+      tl.fromTo("#ch3-pl-op", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 37.5)
+      tl.to("#ch3-line-op", { strokeDashoffset: 0, autoRound: false, duration: 2.2, ease: "power2.out" }, 38.0)
+      tl.to("#ch3-mk-op", { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 40.0)
+      tl.to("#ch3-beat2-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 46.5)
+
+      // Beat 3 (47..67s): Draw HP & CONSTRUCTED_GO
+      tl.fromTo(
+        "#ch3-beat3-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        47.1,
+      )
+      tl.fromTo("#ch3-pl-hp", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 47.6)
+      tl.to("#ch3-line-hp", { strokeDashoffset: 0, autoRound: false, duration: 2.4, ease: "power2.out" }, 48.0)
+      tl.to("#ch3-mk-hp", { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 50.2)
+
+      tl.fromTo("#ch3-pl-go", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 57.0)
+      tl.to("#ch3-line-ramus", { strokeDashoffset: 0, autoRound: false, duration: 2.0, ease: "power2.out" }, 57.5)
+      tl.to("#ch3-line-mp1", { strokeDashoffset: 0, autoRound: false, duration: 2.0, ease: "power2.out" }, 58.6)
+      tl.to("#ch3-mk-go", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 60.4)
+      tl.to("#ch3-beat3-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 66.5)
+
+      // Beat 4 (67..90s): Three Distinct MPs
+      tl.fromTo(
+        "#ch3-beat4-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        67.1,
+      )
+      tl.fromTo("#ch3-mp-1", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 68.5)
+      tl.to("#ch3-line-mp2", { strokeDashoffset: 0, autoRound: false, duration: 2.2, ease: "power2.out" }, 72.5)
+      tl.fromTo("#ch3-mp-2", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 73.0)
+      tl.to("#ch3-line-mp3", { strokeDashoffset: 0, autoRound: false, duration: 2.2, ease: "power2.out" }, 78.0)
+      tl.fromTo("#ch3-mp-3", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 78.5)
+
+      window.__timelines = window.__timelines || {}
+      window.__timelines["ch3-planes"] = tl
+    })()
+  </script>
+</template>

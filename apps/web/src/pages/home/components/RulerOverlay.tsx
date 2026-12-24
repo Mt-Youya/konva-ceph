@@ -15,12 +15,11 @@ interface RulerOverlayProps {
   ruler2: readonly [number, number]
   scale: number
   scaleX: number
-  unitLength: number
-  onUnitLengthChange: (unitLength: number) => void
+  referenceMm: number
+  onReferenceMmChange: (referenceMm: number) => void
 }
 
-export function RulerOverlay({ ruler1, ruler2, scale, scaleX, unitLength, onUnitLengthChange }: RulerOverlayProps) {
-  const selectedMm = Math.round(unitLength * 10)
+export function RulerOverlay({ ruler1, ruler2, scale, scaleX, referenceMm, onReferenceMmChange }: RulerOverlayProps) {
   const ratioStyle = {
     left: `${ruler1[0] + 30 / scale}px`,
     top: `${Math.ceil((ruler1[1] + ruler2[1]) / 2) + 10 / scale}px`,
@@ -33,9 +32,9 @@ export function RulerOverlay({ ruler1, ruler2, scale, scaleX, unitLength, onUnit
         <div className="absolute whitespace-nowrap" style={ratioStyle}>
           <Select
             items={RULER_UNIT_OPTIONS}
-            value={selectedMm}
+            value={referenceMm}
             onValueChange={(value) => {
-              if (value != null) onUnitLengthChange(Number(value) / 10)
+              if (value != null) onReferenceMmChange(Number(value))
             }}
           >
             <SelectTrigger size="sm" className="border-border bg-secondary text-secondary-foreground">

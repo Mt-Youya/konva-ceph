@@ -1,0 +1,685 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
+    }
+    .cap-slot {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 112px;
+      text-align: center;
+      overflow: visible;
+    }
+    .cap-pill {
+      display: inline-block;
+      max-width: 1460px;
+      padding: 12px 28px 13px;
+      border-radius: 14px;
+      background: rgba(7, 11, 20, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .cap-head {
+      display: block;
+      margin-bottom: 4px;
+      font-family: "JetBrains Mono", "Noto Sans JP", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
+      line-height: 1.3;
+    }
+    .cap-text {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.42;
+      color: #f8fafc;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <!-- Chapter 1: 0 - 75s -->
+    <div id="cap-c1-1" class="clip cap-slot" data-start="0.2" data-duration="8.6">
+      <div id="cap-c1-1-pill" class="cap-pill">
+        <span class="cap-head">CH01 · 用初中几何读懂一张侧脸 X 光片</span>
+        <p class="cap-text">
+          去看牙医做牙齿矫正时，医生常会拍一张侧面头颅 X
+          光片。哪怕完全没学过医学，接下来十一分钟，你也能彻底看懂背后的算法原理。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c1-2" class="clip cap-slot" data-start="9.15" data-duration="8.7">
+      <div id="cap-c1-2-pill" class="cap-pill">
+        <span class="cap-head">CH01 · 肉眼看侧貌，为什么还不够？</span>
+        <p class="cap-text">
+          我们照镜子只能凭感觉说“嘴有点凸”或“下巴偏后缩”，但正畸医生需要精确到零点一毫米和零点一度的数据来制定移动方案。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c1-3" class="clip cap-slot" data-start="18.15" data-duration="8.7">
+      <div id="cap-c1-3-pill" class="cap-pill">
+        <span class="cap-head">CH01 · 把骨骼变成一张平面几何图</span>
+        <p class="cap-text">
+          头影测量算法做的第一件事，就是在 X 光片上标记 58
+          个关键坐标点，就像夜空里连成星座一样，把复杂的颅颌面抽象为精准的二维点阵。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c1-4" class="clip cap-slot" data-start="27.15" data-duration="8.7">
+      <div id="cap-c1-4-pill" class="cap-pill">
+        <span class="cap-head">CH01 · 四大类 58 个解剖标志点</span>
+        <p class="cap-text">
+          在 landmarks/catalog.json 里，这 58
+          个点被清晰分成四类：米色代表骨骼点，蓝色代表牙齿点，珊瑚红代表嘴唇与下巴等软组织，绿色则是标尺端点。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c1-5" class="clip cap-slot" data-start="36.15" data-duration="9.7">
+      <div id="cap-c1-5-pill" class="cap-pill">
+        <span class="cap-head">CH01 · 认识最核心的“黄金五点”</span>
+        <p class="cap-text">
+          不需要背诵医学词典，只需记住五个主角：颅底中心 S、鼻根 N、上颌前缘 A、下颌前缘 B，以及下巴最前点
+          Pog，它们几乎决定了侧脸轮廓。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c1-6" class="clip cap-slot" data-start="46.15" data-duration="9.7">
+      <div id="cap-c1-6-pill" class="cap-pill">
+        <span class="cap-head">CH01 · 直觉看懂骨性 I / II / III 类</span>
+        <p class="cap-text">
+          如果上颌 A 点相对 B 点明显靠前，侧面看起来像小下巴或龅牙趋势，医学叫骨性 II 类；反过来下巴 B
+          点超前，则是俗称的地包天趋势，叫骨性 III 类。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c1-7" class="clip cap-slot" data-start="56.15" data-duration="8.7">
+      <div id="cap-c1-7-pill" class="cap-pill">
+        <span class="cap-head">CH01 · 单一数据源与强类型护城河</span>
+        <p class="cap-text">
+          过去标志点说明散落在前端页面里，甚至出现过下巴点误写成上唇描述的贴错事故。现在 catalog.json
+          成为唯一数据源，自动推导出 58 个强类型 LandmarkId。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c1-8" class="clip cap-slot" data-start="65.15" data-duration="9.6">
+      <div id="cap-c1-8-pill" class="cap-pill">
+        <span class="cap-head">CH01 · 接下来，看数据如何走过四层引擎</span>
+        <p class="cap-text">
+          有了这 58 个坐标点，@ceph/algorithms 只需要四层纯数学流水线，就能在几毫秒内算出全球 13 个正畸流派的 200
+          项临床指标。先从第一关——比例尺说起。
+        </p>
+      </div>
+    </div>
+
+    <!-- Chapter 2: 75 - 155s -->
+    <div id="cap-c2-1" class="clip cap-slot" data-start="75.2" data-duration="8.6">
+      <div id="cap-c2-1-pill" class="cap-pill">
+        <span class="cap-head">CH02 · 照片上的距离是像素，不是毫米</span>
+        <p class="cap-text">
+          电脑屏幕上两点之间相距 126 个像素，但不同 X
+          光机拍出的放大率不同，像素不能直接当真实毫米用。这就像看地图必须先找右下角的比例尺。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c2-2" class="clip cap-slot" data-start="84.15" data-duration="9.7">
+      <div id="cap-c2-2-pill" class="cap-pill">
+        <span class="cap-head">CH02 · X 光片旁的金属标尺</span>
+        <p class="cap-text">
+          拍片时仪器旁放着一根已知真实长度的金属尺，对应点阵里的 ruler1 和 ruler2。医生可以在 5、10、15、20
+          毫米四个刻度档位里确认它的真实长度。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c2-3" class="clip cap-slot" data-start="94.15" data-duration="9.7">
+      <div id="cap-c2-3-pill" class="cap-pill">
+        <span class="cap-head">CH02 · 为什么不能只算竖直高度差？</span>
+        <p class="cap-text">
+          早期代码只拿两点的纵坐标差 y2 减 y1 算像素长度。一旦拍片时标尺歪了 30
+          度，竖直投影会比真实长度短一截，所有毫米测量都会系统性偏大。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c2-4" class="clip cap-slot" data-start="104.15" data-duration="9.7">
+      <div id="cap-c2-4-pill" class="cap-pill">
+        <span class="cap-head">CH02 · 初中勾股定理解决斜置标尺</span>
+        <p class="cap-text">
+          calibration
+          模块改用真正的二维欧氏距离：用横差平方加纵差平方再开根号。无论标尺竖着放还是歪着放，只要两点距离不为零，换算出的每像素毫米数都精准无误。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c2-5" class="clip cap-slot" data-start="114.15" data-duration="9.7">
+      <div id="cap-c2-5-pill" class="cap-pill">
+        <span class="cap-head">CH02 · 旧架构里的隐藏陷阱：双重缩放 Bug</span>
+        <p class="cap-text">
+          重构前还藏着一个隐蔽缺陷：拖动标尺点时先把刻度倍数乘进了 rulerScaling，表格展示时又再乘了一次
+          unitLength。结果切换到 20 毫米再拖一下标尺，长度竟被放大成 4 倍！
+        </p>
+      </div>
+    </div>
+    <div id="cap-c2-6" class="clip cap-slot" data-start="124.15" data-duration="10.7">
+      <div id="cap-c2-6-pill" class="cap-pill">
+        <span class="cap-head">CH02 · 单一权威换算因子 mmPerPx</span>
+        <p class="cap-text">
+          新架构把换算彻底收口成一个不可变对象 ResolvedCalibration：支持后端兜底 fallback、实测标尺 ruler 和测试直传
+          direct 三种模式，对外永远只暴露唯一的 mmPerPx。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c2-7" class="clip cap-slot" data-start="135.15" data-duration="9.7">
+      <div id="cap-c2-7-pill" class="cap-pill">
+        <span class="cap-head">CH02 · 切档位线性缩放，O(N) 极速刷新</span>
+        <p class="cap-text">
+          看右侧实时读数：从 5 毫米切到 10、15、20 毫米时，上颌长 Ptm-A 严格按比例线性变化，而角度 SNA
+          和面高比丝毫不受影响，且无需重跑任何几何公式。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c2-8" class="clip cap-slot" data-start="145.15" data-duration="9.6">
+      <div id="cap-c2-8-pill" class="cap-pill">
+        <span class="cap-head">CH02 · 表格、导出与画布自由测距同源</span>
+        <p class="cap-text">
+          引擎还把原始浮点像素值保留到展示前最后一刻才做一次四舍五入，避免了二次舍入误差；画布上的自由测距工具也直接复用
+          measureDistanceMm，全局口径百分百一致。
+        </p>
+      </div>
+    </div>
+
+    <!-- Chapter 3: 155 - 245s -->
+    <div id="cap-c3-1" class="clip cap-slot" data-start="155.2" data-duration="8.6">
+      <div id="cap-c3-1-pill" class="cap-pill">
+        <span class="cap-head">CH03 · 为什么不能直接把点塞进数组？</span>
+        <p class="cap-text">
+          如果把 58
+          个点看成建筑工地上的桩位，旧版代码每次算指标都要临时传一长串无名字符串数组，谁是起点、谁是参考线全靠死记硬背，拼错字母编译期根本发现不了。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c3-2" class="clip cap-slot" data-start="164.15" data-duration="8.7">
+      <div id="cap-c3-2-pill" class="cap-pill">
+        <span class="cap-head">CH03 · 引入构造几何抽象语法树 AST</span>
+        <p class="cap-text">
+          在 geometry/planes.ts
+          中，我们引入了五种构造点表达式：原始标志点、两点中点、两线交点、点到线垂足，以及绕支点旋转点，像搭乐高一样拼出解剖蓝图。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c3-3" class="clip cap-slot" data-start="173.15" data-duration="9.7">
+      <div id="cap-c3-3-pill" class="cap-pill">
+        <span class="cap-head">CH03 · 第一根地平线：前颅底平面 SN</span>
+        <p class="cap-text">
+          连接蝶鞍点 S 和鼻根点 N，就得到头部最稳定的参考基准线
+          SN。因为颅底在成长过程中变化最小，几乎所有分析法都拿它当衡量上下颌前突的零刻度线。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c3-4" class="clip cap-slot" data-start="183.15" data-duration="8.7">
+      <div id="cap-c3-4-pill" class="cap-pill">
+        <span class="cap-head">CH03 · 第二根地平线：眼耳平面 FH</span>
+        <p class="cap-text">
+          连接外耳道上缘 Po 和眼眶下缘 Or，叫眶耳平面
+          FH。当你自然平视前方时，这条线几乎和地面平行，因此常被当作头部的天然水平 X 轴。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c3-5" class="clip cap-slot" data-start="192.15" data-duration="9.7">
+      <div id="cap-c3-5-pill" class="cap-pill">
+        <span class="cap-head">CH03 · 中点构造线：咬合平面 OP</span>
+        <p class="cap-text">
+          上下牙齿咬合在一起的交界线怎么画？只需分别取上下大牙 U6/L6 的中点，以及上下门牙 U1/L1
+          的中点，再把两个中点连成线，就自动得到了等分咬合平面 OP。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c3-6" class="clip cap-slot" data-start="202.15" data-duration="9.7">
+      <div id="cap-c3-6-pill" class="cap-pill">
+        <span class="cap-head">CH03 · 旋转构造线：Burstone 水平面 HP</span>
+        <p class="cap-text">
+          Burstone 软组织分析法觉得有些患者耳点不清，于是规定把 SN 线以鼻根 N 为圆心顺时针旋转 7 度得到 HP 水平面。用
+          rot(S, N, 7) 一行表达式即可精确定义。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c3-7" class="clip cap-slot" data-start="212.15" data-duration="9.7">
+      <div id="cap-c3-7-pill" class="cap-pill">
+        <span class="cap-head">CH03 · 交点构造点：虚拟下颌角 Constructed Go</span>
+        <p class="cap-text">
+          Tweed 后面高测量需要找下颌升支切线 Ar-Go2 与下颌底缘切线 Go1-Me 的延长交点。现在它是一等节点
+          CONSTRUCTED_GO，两线平行时还会优雅返回退化状态。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c3-8" class="clip cap-slot" data-start="222.15" data-duration="10.7">
+      <div id="cap-c3-8-pill" class="cap-pill">
+        <span class="cap-head">CH03 · 终结学派混淆：显式区分三种下颌平面</span>
+        <p class="cap-text">
+          不同医院对“下颌平面 MP”的定义其实不一样：华西和 Downs 用切点 Go1 到 Me，上海九院用解剖点 Go 到 Me，Steiner
+          则用 Go 到颏顶点 Gn。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c3-9" class="clip cap-slot" data-start="233.15" data-duration="11.6">
+      <div id="cap-c3-9-pill" class="cap-pill">
+        <span class="cap-head">CH03 · 看清差异，再也不会张冠李戴</span>
+        <p class="cap-text">
+          把它们显式命名为 MP_GO1_ME、MP_GO_ME 和 MP_GO_GN 后，同一位患者的下颌平面角在华西是 22.54 度，在九院是 23.97
+          度，代码读起来就像教科书一样透明。
+        </p>
+      </div>
+    </div>
+
+    <!-- Chapter 4: 245 - 355s -->
+    <div id="cap-c4-1" class="clip cap-slot" data-start="245.2" data-duration="8.6">
+      <div id="cap-c4-1-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 25 个零散公式的背后，只有 8 个几何动作</span>
+        <p class="cap-text">
+          过去代码库里堆了 25 个命名晦涩的专用公式。当我们剥去医学外衣，用纯几何眼光审视它们时，发现全部 200
+          项测量其实只需要 8 个正交原语。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c4-2" class="clip cap-slot" data-start="254.15" data-duration="10.7">
+      <div id="cap-c4-2-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 原语 1：两线夹角 angle-between-lines</span>
+        <p class="cap-text">
+          用向量点积就能算出任意两条平面的夹角。例如 SN 与 NA 夹角就是著名的 SNA，当前患者 80.43 度；SN 与 NB 夹角 SNB
+          是 80.25 度。配合交点或斜率规则，还能判断正负方向。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c4-3" class="clip cap-slot" data-start="265.15" data-duration="10.7">
+      <div id="cap-c4-3-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 原语 2：最前突点夹角（Z-Angle）</span>
+        <p class="cap-text">
+          美貌线 Z 角要找上唇和下唇里“更靠前”的那一个来连下巴。原语 2 把双唇同时投影到眼耳平面
+          FH，自动挑出更靠前的唇点，与下巴 Pog' 连线量出 76.02 度。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c4-4" class="clip cap-slot" data-start="276.15" data-duration="9.7">
+      <div id="cap-c4-4-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 原语 3：两点直线距离 distance-points</span>
+        <p class="cap-text">
+          最朴素的尺子：直接量任意两个原始点或构造点之间的欧氏距离。像前颅底长 S-N、下颌总长 Co-Gn，以及 Ar 到构造交点
+          CONSTRUCTED_GO 的后面高 PFH，全部归入这一条。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c4-5" class="clip cap-slot" data-start="286.15" data-duration="9.7">
+      <div id="cap-c4-5-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 原语 4：点到直线有符号垂距</span>
+        <p class="cap-text">
+          想看嘴唇有没有凸出审美线
+          E-Plane（鼻尖连软组织下巴），只需从唇点向审美线作垂线。利用二维叉积判定点在线的左侧还是右侧，就能分出正值前突和负值内收。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c4-6" class="clip cap-slot" data-start="296.15" data-duration="9.7">
+      <div id="cap-c4-6-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 原语 5：垂足投影跨度 projected-span</span>
+        <p class="cap-text">
+          测量上颌骨有效长度 Ptm-A 时，并不是量两点斜距，而是把翼上颌裂 Ptm 和 A 点垂直投影到水平面 FH
+          上，再量两个垂足之间的距离，专治高低错位干扰。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c4-7" class="clip cap-slot" data-start="306.15" data-duration="10.7">
+      <div id="cap-c4-7-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 原语 6：参考系横纵坐标差 frame-delta</span>
+        <p class="cap-text">
+          最巧妙的一把尺：把整张头骨旋转到指定参考平面摆平。摆平咬合平面 OP 后，A 与 B 的水平差就是 Wits
+          值，上下门牙的水平差就是覆盖 Overjet，竖直差就是覆合 Overbite！
+        </p>
+      </div>
+    </div>
+    <div id="cap-c4-8" class="clip cap-slot" data-start="317.15" data-duration="10.7">
+      <div id="cap-c4-8-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 一个原语吃掉六条旧公式</span>
+        <p class="cap-text">
+          原来散落各处的 Wits、覆盖、覆合、水平距、竖直距和旋转投影差，本质上全都是“在某个参考系下取 X 或 Y
+          坐标差”。抽象统一后，代码量锐减，测试覆盖一步到位。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c4-9" class="clip cap-slot" data-start="328.15" data-duration="11.7">
+      <div id="cap-c4-9-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 原语 7：天然缩放不变的百分比 ratio</span>
+        <p class="cap-text">
+          后前面高比 S-Go 除以 N-Me 等于 68.08%。因为分子分母都乘了同一个
+          mmPerPx，比例尺在除法中自然约掉！所以我们用原始像素求比，即使没放标尺也能算出精准百分比。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c4-10" class="clip cap-slot" data-start="340.15" data-duration="14.6">
+      <div id="cap-c4-10-pill" class="cap-pill">
+        <span class="cap-head">CH04 · 原语 8：代数一致的派生指标 derived</span>
+        <p class="cap-text">
+          最后一把尺专门处理指标之间的二次运算，比如 ANB 等于 SNA 减 SNB，Jarabak
+          三角总和等于三个内角相加。它支持输入先舍入，确保屏幕上显示的加减等式永远严丝合缝。
+        </p>
+      </div>
+    </div>
+
+    <!-- Chapter 5: 355 - 445s -->
+    <div id="cap-c5-1" class="clip cap-slot" data-start="355.2" data-duration="8.6">
+      <div id="cap-c5-1-pill" class="cap-pill">
+        <span class="cap-head">CH05 · 200 条表格行，为什么要算 200 遍？</span>
+        <p class="cap-text">
+          13 套临床分析法加起来一共 200 行数据，但像 SNA、SNB、ANB、U1-L1 这些明星指标被 5
+          个学派反复引用。旧引擎按学派循环，同一道几何题被傻算了五到八遍。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c5-2" class="clip cap-slot" data-start="364.15" data-duration="9.7">
+      <div id="cap-c5-2-pill" class="cap-pill">
+        <span class="cap-head">CH05 · 跨学派去重：200 行收敛为 125 节点</span>
+        <p class="cap-text">
+          我们把全部测量按几何语义去重，沉淀为 catalog 目录里的 125 项规范指标：72 项骨性、23 项牙性、30
+          项软组织。公共指标在引擎内部只存在一份，全量计算直降近四成。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c5-3" class="clip cap-slot" data-start="374.15" data-duration="9.7">
+      <div id="cap-c5-3-pill" class="cap-pill">
+        <span class="cap-head">CH05 · 启动期编译成有向无环图 DAG</span>
+        <p class="cap-text">
+          engine 启动时，compiler.ts 会扫描这 125 个节点的依赖关系，执行 Kahn
+          拓扑排序。这意味着任何多层派生——比如标志点到 AFH/PFH 再到 PFH/AFH——都会严格按先后顺序求值。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c5-4" class="clip cap-slot" data-start="384.15" data-duration="9.7">
+      <div id="cap-c5-4-pill" class="cap-pill">
+        <span class="cap-head">CH05 · 编译期防火墙：环依赖与悬空引用零容忍</span>
+        <p class="cap-text">
+          如果有人不小心写出 A 依赖 B、B 又依赖 A 的死循环，或者引用了不存在的指标名，编译器会在启动瞬间抛出
+          GraphCompilationError，绝不把错误留给线上医生。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c5-5" class="clip cap-slot" data-start="394.15" data-duration="10.7">
+      <div id="cap-c5-5-pill" class="cap-pill">
+        <span class="cap-head">CH05 · 反向邻接索引：像多米诺骨牌一样局部重算</span>
+        <p class="cap-text">
+          编译器同时为 58 个标志点预建了反向索引表。看画面里正在拖动 A 点：脉冲波只沿着 A → SNA → ANB、Ptm-A 和 Wits
+          这条支路传播，S-N 和 U1-L1 等无关节点纹丝不动！
+        </p>
+      </div>
+    </div>
+    <div id="cap-c5-6" class="clip cap-slot" data-start="405.15" data-duration="9.7">
+      <div id="cap-c5-6-pill" class="cap-pill">
+        <span class="cap-head">CH05 · 引用不变性带来的前端性能红利</span>
+        <p class="cap-text">
+          不仅算得更快，未受影响的指标在内存里直接复用上一次的对象引用。React 渲染层结合不可变快照，即使医生 60
+          帧丝滑拖动标志点，表格更新也轻如鸿毛。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c5-7" class="clip cap-slot" data-start="415.15" data-duration="9.7">
+      <div id="cap-c5-7-pill" class="cap-pill">
+        <span class="cap-head">CH05 · 告别信息黑洞：不再把一切异常都变成 “-”</span>
+        <p class="cap-text">
+          以前只要某个指标算不出来，系统就冷冰冰地吐出一个横杠
+          “-”。医生根本不知道是忘了标哪个点、没放标尺，还是两条线恰好平行。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c5-8" class="clip cap-slot" data-start="425.15" data-duration="9.7">
+      <div id="cap-c5-8-pill" class="cap-pill">
+        <span class="cap-head">CH05 · 五种结构化观测结果 MetricOutcome</span>
+        <p class="cap-text">
+          参考医学影像 DICOM SR 报告思想，每个指标都返回结构化结果：正常 ok、缺少具体哪几个标志点
+          missing-landmarks、未标定 uncalibrated、几何退化 degenerate 或待确认 unimplemented。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c5-9" class="clip cap-slot" data-start="435.15" data-duration="9.6">
+      <div id="cap-c5-9-pill" class="cap-pill">
+        <span class="cap-head">CH05 · 看例子：移走 A 点和 B 点会发生什么？</span>
+        <p class="cap-text">
+          当患者缺少 A 点和 B 点时，ANB 不会只显示横杠，而是精准聚合整条依赖链，直接告知界面：“缺少标志点: A,
+          B”。清晰、可解释，才是可信赖的医疗软件。
+        </p>
+      </div>
+    </div>
+
+    <!-- Chapter 6: 445 - 530s -->
+    <div id="cap-c6-1" class="clip cap-slot" data-start="445.2" data-duration="9.6">
+      <div id="cap-c6-1-pill" class="cap-pill">
+        <span class="cap-head">CH06 · 现实世界的意外：有些 X 光片人头朝左</span>
+        <p class="cap-text">
+          国内医院大多习惯让患者面朝右拍侧位片，但欧洲、日本和部分品牌的 X
+          光机拍出来的片子患者面朝左边。如果算法写死了“X 越大越靠前”，朝左的片子会立刻全盘出错。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c6-2" class="clip cap-slot" data-start="455.15" data-duration="9.7">
+      <div id="cap-c6-2-pill" class="cap-pill">
+        <span class="cap-head">CH06 · 哪些指标会因为面朝左而翻车？</span>
+        <p class="cap-text">
+          无符号的距离和角度不受翻面影响，但所有带正负号的指标——比如 Wits 颌骨差、上下唇相对审美线的突度、面突角符号和
+          Z-Angle 的选唇逻辑——全都会正负颠倒！
+        </p>
+      </div>
+    </div>
+    <div id="cap-c6-3" class="clip cap-slot" data-start="465.15" data-duration="9.7">
+      <div id="cap-c6-3-pill" class="cap-pill">
+        <span class="cap-head">CH06 · 笨办法 vs 数学优雅解法</span>
+        <p class="cap-text">
+          笨办法是在 8 个几何原语里到处写 if orientation ===
+          left，既臃肿又极易漏改。真正优雅的解法利用了刚体几何的对称性：在入口边界做一次水平镜像归一。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c6-4" class="clip cap-slot" data-start="475.15" data-duration="10.7">
+      <div id="cap-c6-4-pill" class="cap-pill">
+        <span class="cap-head">CH06 · 第一步：镜像进入标准右朝向空间</span>
+        <p class="cap-text">
+          当检测到 orientation 为 left 时，canonicalizeCoordinates 把所有标志点的横坐标做一次 x → -x
+          镜像变换。因为全部头影公式都平移不变，左朝向头骨瞬间变成了标准右朝向！
+        </p>
+      </div>
+    </div>
+    <div id="cap-c6-5" class="clip cap-slot" data-start="486.15" data-duration="10.7">
+      <div id="cap-c6-5-pill" class="cap-pill">
+        <span class="cap-head">CH06 · 第二步：零分支运行同一套 125 节点 DAG</span>
+        <p class="cap-text">
+          进入标准空间后，所有 125 个有符号和无符号公式原封不动运行。看两侧实时对比表：面朝右和面朝左的
+          SNA、Wits、UL-EP、Z-Angle 精确到小数点后两位完全一致！
+        </p>
+      </div>
+    </div>
+    <div id="cap-c6-6" class="clip cap-slot" data-start="497.15" data-duration="10.7">
+      <div id="cap-c6-6-pill" class="cap-pill">
+        <span class="cap-head">CH06 · 第三步：辅助线 Overlay 精确逆镜像贴回原图</span>
+        <p class="cap-text">
+          别忘了画布还要在原始左朝向 X 光片上高亮参考线和垂足。unmirrorOverlay 会把计算产生的每条线段和交点再次按 x → -x
+          翻回原图像素坐标系，分毫不差地贴合骨骼。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c6-7" class="clip cap-slot" data-start="508.15" data-duration="10.7">
+      <div id="cap-c6-7-pill" class="cap-pill">
+        <span class="cap-head">CH06 · 用单测锁死 13 学派全量左右对称性</span>
+        <p class="cap-text">
+          在 engine.test.ts 里，我们把样例患者整套坐标水平翻转 1000 - x，逐一比对 13 个学派全部 200
+          行输出，确保只要测试全绿，左右朝向 X 光片就永远等价。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c6-8" class="clip cap-slot" data-start="519.15" data-duration="10.6">
+      <div id="cap-c6-8-pill" class="cap-pill">
+        <span class="cap-head">CH06 · 纯数学计算完成，接下来进入临床诊断层</span>
+        <p class="cap-text">
+          算出了精准的毫米和角度还只是半程。同一份数值，在不同国家、不同医院的医生眼里意味着什么？接下来看 Layer 3
+          如何让 13 个正畸流派和谐共处。
+        </p>
+      </div>
+    </div>
+
+    <!-- Chapter 7: 530 - 615s -->
+    <div id="cap-c7-1" class="clip cap-slot" data-start="530.2" data-duration="9.6">
+      <div id="cap-c7-1-pill" class="cap-pill">
+        <span class="cap-head">CH07 · 13 套世界与本土正畸流派齐聚一堂</span>
+        <p class="cap-text">
+          口腔正畸学百花齐放：既有华西、北大、上海九院、李博等中国本土分析法，也有
+          Downs、Steiner、Tweed、Ricketts、McNamara、Jarabak、Burstone 等国际经典流派。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c7-2" class="clip cap-slot" data-start="540.15" data-duration="9.7">
+      <div id="cap-c7-2-pill" class="cap-pill">
+        <span class="cap-head">CH07 · 每个流派自成一体，彻底告别隐式继承</span>
+        <p class="cap-text">
+          在 protocols/built-in/
+          目录下，每个学派拥有独立强类型文件：自己决定包含哪些指标、展示顺序、骨性牙性软组织分类，以及该流派自己的标准均值和临床提示。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c7-3" class="clip cap-slot" data-start="550.15" data-duration="9.7">
+      <div id="cap-c7-3-pill" class="cap-pill">
+        <span class="cap-head">CH07 · 同名为何不同值？流派隔离看一眼就懂</span>
+        <p class="cap-text">
+          看华西分析法和上海九院分析法的并排对比：同样叫 FH-MP，华西指向 Go1-Me 得出 22.54 度，九院指向 Go-Me 得出 23.97
+          度；后前面高比一个用竖直投影，一个用欧氏距离，互不覆盖。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c7-4" class="clip cap-slot" data-start="560.15" data-duration="10.7">
+      <div id="cap-c7-4-pill" class="cap-pill">
+        <span class="cap-head">CH07 · 启动期守门员拦下了哪些真实历史 Bug？</span>
+        <p class="cap-text">
+          新的 ProtocolRegistry 在加载瞬间校验防重复键、防悬空
+          metricId。正是这套校验帮我们当场抓出了李博分析法里重复命名导致 ANS-FH 消失的 Bug，以及九院错贴的提示文案。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c7-5" class="clip cap-slot" data-start="571.15" data-duration="10.7">
+      <div id="cap-c7-5-pill" class="cap-pill">
+        <span class="cap-head">CH07 · 医学严谨性：宁可显式待确认，绝不瞎猜公式</span>
+        <p class="cap-text">
+          对于九院表中临床口径尚待确认的 ALFH/PLFH，我们没有凭空编造公式，而是显式声明为
+          unimplemented。前端清晰展示横杠与待确认说明，测试也不再需要特例跳过。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c7-6" class="clip cap-slot" data-start="582.15" data-duration="10.7">
+      <div id="cap-c7-6-pill" class="cap-pill">
+        <span class="cap-head">CH07 · 常模解耦：一把算子配多套人群标准</span>
+        <p class="cap-text">
+          成年人、正在换牙的儿童、不同性别和人种，正常的面型均值并不相同。NormativeSetSpec
+          允许把“怎么算数值”和“按哪套人群均值打分”彻底解耦，随时热切换。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c7-7" class="clip cap-slot" data-start="593.15" data-duration="10.7">
+      <div id="cap-c7-7-pill" class="cap-pill">
+        <span class="cap-head">CH07 · 实时演示：成人常模 vs 替牙期儿童常模</span>
+        <p class="cap-text">
+          注意看同一位患者的 SNA 等于 80.43 度：在成人常模 83 ± 4 下显示绿色正常；一键切到替牙期儿童常模 78 ± 1.5
+          后，不需要重算任何几何公式，立刻翻转为红色偏大预警！
+        </p>
+      </div>
+    </div>
+    <div id="cap-c7-8" class="clip cap-slot" data-start="604.15" data-duration="10.6">
+      <div id="cap-c7-8-pill" class="cap-pill">
+        <span class="cap-head">CH07 · 医院自定义分析法也可运行时扩展</span>
+        <p class="cap-text">
+          如果某家口腔医院想组合自己的专属诊断表，甚至加入全新测量项，只需调用 createAnalysisEngine 注入 customMetrics
+          和 customProtocols，零修改源码即可上线。
+        </p>
+      </div>
+    </div>
+
+    <!-- Chapter 8: 615 - 690s -->
+    <div id="cap-c8-1" class="clip cap-slot" data-start="615.2" data-duration="9.6">
+      <div id="cap-c8-1-pill" class="cap-pill">
+        <span class="cap-head">CH08 · 好架构的标准：内部深邃，外部极简</span>
+        <p class="cap-text">
+          软件设计讲究“深模块”：把 58 个标志点、物理标定、8 个几何原语、125 节点 DAG 和 13
+          个临床学派全部藏在内部，只给调用方露出 4 个直观入口。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c8-2" class="clip cap-slot" data-start="625.15" data-duration="9.7">
+      <div id="cap-c8-2-pill" class="cap-pill">
+        <span class="cap-head">CH08 · 4 行代码完成全套临床分析闭环</span>
+        <p class="cap-text">
+          evaluate 首次算快照，updateLandmark 拖拽增量更新，updateCalibration 秒切标尺，getMethodReport
+          一键拿到可直接渲染表格和导出 CSV 的完整临床报告。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c8-3" class="clip cap-slot" data-start="635.15" data-duration="9.7">
+      <div id="cap-c8-3-pill" class="cap-pill">
+        <span class="cap-head">CH08 · 纯无头 ESM：走出浏览器，处处可运行</span>
+        <p class="cap-text">
+          彻底剥离了 DOM 和 Konva 依赖后，@ceph/algorithms 成为纯 TypeScript 数学内核。它不仅驱动当前网页，也能放进 Web
+          Worker、Node 服务端报告引擎或 AI 批处理流水线。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c8-4" class="clip cap-slot" data-start="645.15" data-duration="10.7">
+      <div id="cap-c8-4-pill" class="cap-pill">
+        <span class="cap-head">CH08 · 动态演示：移动 A 点与下巴 Pog 看骨面型演变</span>
+        <p class="cap-text">
+          现在看看引擎如何实时响应骨骼变化：把上颌 A 点往前推，SNA 和 ANB 迅速升高，提示骨性 II 类趋势；把下巴 Pog
+          往前拉，ANB 跌破下限，立刻转为骨性 III 类预警。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c8-5" class="clip cap-slot" data-start="656.15" data-duration="11.7">
+      <div id="cap-c8-5-pill" class="cap-pill">
+        <span class="cap-head">CH08 · 几何可视化 Overlay 与数值同频共振</span>
+        <p class="cap-text">
+          你看到的每一根青色参考线、琥珀色量角弧、绿色毫米标尺和红色异常箭头，全部来自同一套 @ceph/algorithms
+          实时求值引擎，没有任何写死的演示假数据。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c8-6" class="clip cap-slot" data-start="668.15" data-duration="10.7">
+      <div id="cap-c8-6-pill" class="cap-pill">
+        <span class="cap-head">CH08 · 欢迎随时暂停，亲手进入互动沙盒</span>
+        <p class="cap-text">
+          如果你正在网页剧场观看，现在就可以打开右侧的互动实验面板，亲手拖动 A 点、下巴和标尺，或者切换 13
+          个流派与左右朝向，直观感受几何算法的力量。
+        </p>
+      </div>
+    </div>
+    <div id="cap-c8-7" class="clip cap-slot" data-start="679.15" data-duration="10.5">
+      <div id="cap-c8-7-pill" class="cap-pill">
+        <span class="cap-head">CH08 · 从 58 个点到精准医疗决策，感谢观看</span>
+        <p class="cap-text">
+          这就是 @ceph/algorithms：用清晰严谨的几何与图计算架构，让复杂晦涩的头影测量变得透明、可靠、可扩展。感谢观看这
+          11 分半钟的原理之旅！
+        </p>
+      </div>
+    </div>
+  </div>
+  <script>
+    ;(function () {
+      const tl = gsap.timeline({ paused: true })
+      const slots = document.querySelectorAll(".cap-slot")
+      slots.forEach((slot) => {
+        const start = parseFloat(slot.getAttribute("data-start") || "0")
+        const dur = parseFloat(slot.getAttribute("data-duration") || "5")
+        const pill = slot.querySelector(".cap-pill")
+        if (!pill) return
+        tl.fromTo(pill, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, start)
+        tl.to(
+          pill,
+          { opacity: 0, y: -6, duration: 0.22, ease: "power2.in" },
+          Math.max(start + 0.35, start + dur - 0.24),
+        )
+      })
+      window.__timelines = window.__timelines || {}
+      window.__timelines["captions"] = tl
+    })()
+  </script>
+</template>

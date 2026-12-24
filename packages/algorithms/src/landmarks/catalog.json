@@ -1,0 +1,408 @@
+{
+  "A": {
+    "symbol": "A",
+    "name": "上齿槽座点（A）",
+    "description": "前鼻棘与上齿槽缘间的最凹点",
+    "group": "skeletal",
+    "illustrationPos": [501.3093, 313.3851]
+  },
+  "ANS": {
+    "symbol": "ANS",
+    "name": "前鼻棘点（ANS）",
+    "description": "前鼻棘的尖端",
+    "group": "skeletal",
+    "illustrationPos": [508.8932, 297.8858]
+  },
+  "Aprime": {
+    "symbol": "A'",
+    "name": "软组织A点（A'）",
+    "description": "鼻底点和上唇突点间的最凹点",
+    "group": "soft-tissue",
+    "illustrationPos": [547.2823, 334.1616]
+  },
+  "Ar": {
+    "symbol": "Ar",
+    "name": "关节点（Ar）",
+    "description": "颅底下缘与下颌髁突颈后缘之交点",
+    "group": "skeletal",
+    "illustrationPos": [237.9784, 265.9431]
+  },
+  "B": {
+    "symbol": "B",
+    "name": "下齿槽座点（B）",
+    "description": "颏前点与下齿槽缘之间的凹点",
+    "group": "skeletal",
+    "illustrationPos": [477.7231, 445.9387]
+  },
+  "Ba": {
+    "symbol": "Ba",
+    "name": "颅底点（Ba）",
+    "description": "枕骨大孔前缘中点",
+    "group": "skeletal",
+    "illustrationPos": [205.7371, 287.5093]
+  },
+  "Bo": {
+    "symbol": "Bo",
+    "name": "Bolton点（Bo）",
+    "description": "枕骨髁突后切迹之最凹点",
+    "group": "skeletal",
+    "illustrationPos": [153.2193, 304.4968]
+  },
+  "Bri": {
+    "symbol": "Bri",
+    "name": "鼻梁点",
+    "description": "鼻梁轮廓标志点",
+    "group": "soft-tissue",
+    "illustrationPos": [524.9868, 192.3846]
+  },
+  "C": {
+    "symbol": "C",
+    "name": "软组织颈角点（C）",
+    "description": "颏下部软组织与颈部软组织相交的最凹点",
+    "group": "soft-tissue",
+    "illustrationPos": [352.4521, 532.6262]
+  },
+  "Cm": {
+    "symbol": "Cm",
+    "name": "鼻小柱最前点（Cm）",
+    "description": "鼻小柱最前点",
+    "group": "soft-tissue",
+    "illustrationPos": [566.6541, 285.8194]
+  },
+  "Co": {
+    "symbol": "Co",
+    "name": "髁顶点（Co）",
+    "description": "髁突影像最上点",
+    "group": "skeletal",
+    "illustrationPos": [254.5579, 226.9209]
+  },
+  "D": {
+    "symbol": "D",
+    "name": "颏联合中心点D点",
+    "description": "下颌体骨性联合部之中心点",
+    "group": "skeletal",
+    "illustrationPos": [461.7276, 480.7718]
+  },
+  "FA": {
+    "symbol": "FA",
+    "name": "上中切牙中心点",
+    "description": "门牙表面中心点",
+    "group": "dental",
+    "illustrationPos": [520.2422, 375.4836]
+  },
+  "G": {
+    "symbol": "G",
+    "name": "额点（G）",
+    "description": "额部之最前点",
+    "group": "soft-tissue",
+    "illustrationPos": [497.8493, 88.8523]
+  },
+  "Gn": {
+    "symbol": "Gn",
+    "name": "颏顶点（Gn）",
+    "description": "颏下点与颏前点之中点",
+    "group": "skeletal",
+    "illustrationPos": [473.3838, 511.5978]
+  },
+  "Gnprime": {
+    "symbol": "Gn'",
+    "name": "软组织颏顶点（Gn'）",
+    "description": "Pog'和Me'中点",
+    "group": "soft-tissue",
+    "illustrationPos": [498.0827, 521.7545]
+  },
+  "Go": {
+    "symbol": "Go",
+    "name": "下颌角点（Go）",
+    "description": "下颌角后下点",
+    "group": "skeletal",
+    "illustrationPos": [254.7665, 404.7967]
+  },
+  "Go1": {
+    "symbol": "Go1",
+    "name": "Go1点",
+    "description": "过Me点作与下颌角下缘相切的线的切点",
+    "group": "skeletal",
+    "illustrationPos": [276.4217, 423.5359]
+  },
+  "Go2": {
+    "symbol": "Go2",
+    "name": "Go2点",
+    "description": "过Ar点作与下颌支后缘相切的线的切点",
+    "group": "skeletal",
+    "illustrationPos": [245.8287, 376.3065]
+  },
+  "Id": {
+    "symbol": "Id",
+    "name": "下齿槽缘点（Id）",
+    "description": "下牙槽突的最前上点",
+    "group": "skeletal",
+    "illustrationPos": [497.175, 410.7602]
+  },
+  "L1": {
+    "symbol": "L1",
+    "name": "下中切牙点（L1）",
+    "description": "下中切牙切缘之最前点",
+    "group": "dental",
+    "illustrationPos": [501.902, 382.4533]
+  },
+  "L1A": {
+    "symbol": "L1A",
+    "name": "下中切牙根尖点（L1A）",
+    "description": "下中切牙根尖",
+    "group": "dental",
+    "illustrationPos": [467.3856, 443.8323]
+  },
+  "L6": {
+    "symbol": "L6",
+    "name": "L6点",
+    "description": "下颌L6近中颊尖",
+    "group": "dental",
+    "illustrationPos": [420.9794, 377.8609]
+  },
+  "L6A": {
+    "symbol": "L6A",
+    "name": "L6A点",
+    "description": "下颌L6A根分叉",
+    "group": "dental",
+    "illustrationPos": [407.8881, 404.9631]
+  },
+  "L6d": {
+    "symbol": "L6d",
+    "name": "L6d点",
+    "description": "下颌第一磨牙远中切点",
+    "group": "dental",
+    "illustrationPos": [397.2399, 381.1372]
+  },
+  "L6m": {
+    "symbol": "L6m",
+    "name": "L6m点",
+    "description": "下颌第一磨牙近中切点",
+    "group": "dental",
+    "illustrationPos": [427.5619, 384.642]
+  },
+  "LLprime": {
+    "symbol": "LL'",
+    "name": "下唇缘点（LL'）",
+    "description": "下唇粘膜与皮肤的连接点",
+    "group": "soft-tissue",
+    "illustrationPos": [547.6026, 420.9933]
+  },
+  "Li": {
+    "symbol": "Li",
+    "name": "下唇突点（Li）",
+    "description": "下唇的最突点",
+    "group": "soft-tissue",
+    "illustrationPos": [550.6031, 410.9572]
+  },
+  "Ls": {
+    "symbol": "Ls",
+    "name": "上唇突点（Ls）",
+    "description": "上唇的最突点",
+    "group": "soft-tissue",
+    "illustrationPos": [560.7296, 359.6642]
+  },
+  "Me": {
+    "symbol": "Me",
+    "name": "颏下点（Me）",
+    "description": "下颌骨颏部联合最下点",
+    "group": "skeletal",
+    "illustrationPos": [458.1686, 517.7554]
+  },
+  "Meprime": {
+    "symbol": "Me'",
+    "name": "软组织颏下点（Me'）",
+    "description": "软组织颏部之最下点",
+    "group": "soft-tissue",
+    "illustrationPos": [464.4475, 540.299]
+  },
+  "N": {
+    "symbol": "N",
+    "name": "鼻根点（N）",
+    "description": "鼻额缝的最前点",
+    "group": "skeletal",
+    "illustrationPos": [477.5822, 123.4653]
+  },
+  "Nprime": {
+    "symbol": "N'",
+    "name": "软组织鼻根点（N'）",
+    "description": "软组织侧面上相应之鼻根点",
+    "group": "soft-tissue",
+    "illustrationPos": [495.432, 141.0139]
+  },
+  "Or": {
+    "symbol": "Or",
+    "name": "眶点（Or）",
+    "description": "眶下缘最下点",
+    "group": "skeletal",
+    "illustrationPos": [455.6342, 214.1505]
+  },
+  "PNS": {
+    "symbol": "PNS",
+    "name": "后鼻棘点（PNS）",
+    "description": "硬腭后部骨棘之尖",
+    "group": "skeletal",
+    "illustrationPos": [357.0878, 299.6372]
+  },
+  "Pcd": {
+    "symbol": "Pcd",
+    "name": "髁突后缘点（Pcd）",
+    "description": "髁突后缘的后切点",
+    "group": "skeletal",
+    "illustrationPos": [237.5314, 243.8665]
+  },
+  "Po": {
+    "symbol": "Po",
+    "name": "解剖耳点（Po）",
+    "description": "骨性外耳道影像的最上点",
+    "group": "skeletal",
+    "illustrationPos": [209.6077, 229.5125]
+  },
+  "Pog": {
+    "symbol": "Pog",
+    "name": "颏前点（Pog）",
+    "description": "颏部之最前点",
+    "group": "skeletal",
+    "illustrationPos": [480.5707, 497.6248]
+  },
+  "Pogprime": {
+    "symbol": "Pog'",
+    "name": "软组织颏前点（Pog'）",
+    "description": "软组织颏部之最前点",
+    "group": "soft-tissue",
+    "illustrationPos": [517.2604, 491.5963]
+  },
+  "Prn": {
+    "symbol": "Prn",
+    "name": "鼻尖点（Prn）",
+    "description": "鼻尖之最前突点",
+    "group": "soft-tissue",
+    "illustrationPos": [580.1442, 263.2602]
+  },
+  "Pt": {
+    "symbol": "Pt",
+    "name": "翼点Pt点",
+    "description": "翼腭窝后壁与正圆孔下缘的交点处",
+    "group": "skeletal",
+    "illustrationPos": [333.4558, 220.1985]
+  },
+  "Ptm": {
+    "symbol": "Ptm",
+    "name": "翼上颌裂点（Ptm）",
+    "description": "翼上颌裂影像的最下点",
+    "group": "skeletal",
+    "illustrationPos": [346.9702, 279.7595]
+  },
+  "S": {
+    "symbol": "S",
+    "name": "蝶鞍点（S）",
+    "description": "蝶鞍影像的中心点",
+    "group": "skeletal",
+    "illustrationPos": [279.0388, 177.089]
+  },
+  "Si": {
+    "symbol": "Si",
+    "name": "颏唇沟点（Si）",
+    "description": "下唇和颏部之间的最凹点",
+    "group": "soft-tissue",
+    "illustrationPos": [522.671, 437.6815]
+  },
+  "Sn": {
+    "symbol": "Sn",
+    "name": "鼻底点（Sn）",
+    "description": "鼻小柱与上唇之连接点",
+    "group": "soft-tissue",
+    "illustrationPos": [539.91, 303.6849]
+  },
+  "Spr": {
+    "symbol": "Spr",
+    "name": "上齿槽缘点（Spr）",
+    "description": "上牙槽突的最前下点",
+    "group": "skeletal",
+    "illustrationPos": [515.5885, 358.1763]
+  },
+  "Stmi": {
+    "symbol": "Stmi",
+    "name": "下唇上点（Stmi）",
+    "description": "下唇红缘最上点",
+    "group": "soft-tissue",
+    "illustrationPos": [538.9504, 389.458]
+  },
+  "Stms": {
+    "symbol": "Stms",
+    "name": "上唇下点（Stms）",
+    "description": "上唇红缘最下点",
+    "group": "soft-tissue",
+    "illustrationPos": [539.7933, 382.5584]
+  },
+  "U1": {
+    "symbol": "U1",
+    "name": "上中切牙点（U1）",
+    "description": "上中切牙切缘之最前点",
+    "group": "dental",
+    "illustrationPos": [514.6135, 394.1755]
+  },
+  "U1A": {
+    "symbol": "U1A",
+    "name": "上中切牙根尖点（U1A）",
+    "description": "上中切牙根尖",
+    "group": "dental",
+    "illustrationPos": [493.9762, 322.0031]
+  },
+  "U6": {
+    "symbol": "U6",
+    "name": "U6点",
+    "description": "上颌U6近中颊尖",
+    "group": "dental",
+    "illustrationPos": [419.1668, 377.0125]
+  },
+  "U6A": {
+    "symbol": "U6A",
+    "name": "U6A点",
+    "description": "上颌U6A根分叉",
+    "group": "dental",
+    "illustrationPos": [414.5067, 352.3952]
+  },
+  "U6d": {
+    "symbol": "U6d",
+    "name": "U6d点",
+    "description": "上颌第一磨牙远中切点",
+    "group": "dental",
+    "illustrationPos": [400.2272, 369.7119]
+  },
+  "U6m": {
+    "symbol": "U6m",
+    "name": "U6m点",
+    "description": "上颌第一磨牙近中切点",
+    "group": "dental",
+    "illustrationPos": [426.6547, 373.6764]
+  },
+  "ULprime": {
+    "symbol": "UL'",
+    "name": "上唇缘点（UL'）",
+    "description": "上唇粘膜与皮肤的连接点",
+    "group": "soft-tissue",
+    "illustrationPos": [559.7429, 353.3456]
+  },
+  "Xi": {
+    "symbol": "Xi",
+    "name": "下颌支中心点（Xi）",
+    "description": "下颌支的解剖中心点",
+    "group": "skeletal",
+    "illustrationPos": [297.4662, 343.8734]
+  },
+  "ruler1": {
+    "symbol": "R1",
+    "name": "标尺端点1（ruler1）",
+    "description": "头影定位片物理标尺校准起点",
+    "group": "calibration",
+    "illustrationPos": null
+  },
+  "ruler2": {
+    "symbol": "R2",
+    "name": "标尺端点2（ruler2）",
+    "description": "头影定位片物理标尺校准终点",
+    "group": "calibration",
+    "illustrationPos": null
+  }
+}

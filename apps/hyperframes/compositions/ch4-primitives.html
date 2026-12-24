@@ -1,0 +1,925 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
+    }
+    .ch4-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 30% 48%, #261a0a 0%, #070b14 70%);
+    }
+    .ch4-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ch4-z1 {
+      z-index: 1;
+    }
+    .ch4-z3 {
+      z-index: 3;
+    }
+
+    .ch4-header {
+      position: absolute;
+      top: 108px;
+      left: 192px;
+      width: 1536px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.34);
+      padding-bottom: 12px;
+    }
+    .ch4-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ch4-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch4-progress-wrap {
+      width: 300px;
+      text-align: right;
+    }
+    .ch4-progress-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .ch4-progress-track {
+      width: 300px;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .ch4-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #fbbf24;
+      border-radius: 999px;
+    }
+
+    .ch4-left-card {
+      position: absolute;
+      top: 202px;
+      left: 192px;
+      width: 756px;
+      height: 636px;
+      border-radius: 18px;
+      background: #0b1324;
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      overflow: hidden;
+    }
+    .ch4-card-tag {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(7, 11, 20, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .ch4-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+
+    .ch4-right-panel {
+      position: absolute;
+      top: 202px;
+      left: 980px;
+      width: 748px;
+      height: 636px;
+    }
+    .ch4-panel-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ch4-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+    .ch4-heading {
+      font-size: 25px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .ch4-prim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .ch4-prim-card {
+      background: #131e33;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-left: 4px solid #fbbf24;
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+    .ch4-prim-card.cyan {
+      border-left-color: #38bdf8;
+    }
+    .ch4-prim-card.emerald {
+      border-left-color: #34d399;
+    }
+    .ch4-prim-card.rose {
+      border-left-color: #fb7185;
+    }
+    .ch4-prim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .ch4-prim-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .ch4-prim-card.cyan .ch4-prim-name {
+      color: #7dd3fc;
+    }
+    .ch4-prim-card.emerald .ch4-prim-name {
+      color: #6ee7b7;
+    }
+    .ch4-prim-card.rose .ch4-prim-name {
+      color: #fda4af;
+    }
+    .ch4-prim-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch4-prim-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.48;
+    }
+    .ch4-eq-box {
+      margin-top: 14px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: #131e33;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fde68a;
+      line-height: 1.6;
+    }
+    .ch4-six-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ch4-six-pill {
+      background: #131e33;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .ch4-six-k {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .ch4-six-v {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch4-footer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="ch4-primitives" data-width="1920" data-height="1080">
+    <div class="ch4-bg" data-layout-ignore>
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <pattern id="ch4-grid-pat" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#ch4-grid-pat)" />
+      </svg>
+    </div>
+
+    <div id="ch4-stage" class="clip ch4-layer ch4-z1" data-start="0" data-duration="110">
+      <div id="ch4-header-inner" class="ch4-header">
+        <div>
+          <span class="ch4-kicker">CH 04 / 08 · geometry/primitives.ts</span>
+          <h1 class="ch4-title">8 把几何尺统一 25 个医学公式</h1>
+        </div>
+        <div class="ch4-progress-wrap">
+          <div class="ch4-progress-label">04:05 — 05:55 · 8 PRIMITIVES</div>
+          <div class="ch4-progress-track">
+            <div id="ch4-progress-fill" class="ch4-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ch4-left-wrap" class="ch4-left-card">
+        <svg id="ch4-svg" viewBox="240 155 510 515" width="756" height="636" aria-hidden="true">
+          <defs>
+            <pattern id="ch4-svg-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.6" />
+            </pattern>
+          </defs>
+          <rect x="240" y="155" width="510" height="515" fill="url(#ch4-svg-grid)" data-layout-ignore />
+          <g id="ch4-base-contours" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"></g>
+          <g id="ch4-ov-angles" fill="none" stroke-linecap="round"></g>
+          <g id="ch4-ov-dists" fill="none" stroke-linecap="round"></g>
+          <g id="ch4-ov-frame" fill="none" stroke-linecap="round"></g>
+          <g id="ch4-ov-ratio" fill="none" stroke-linecap="round"></g>
+        </svg>
+        <div class="ch4-card-tag">8 ORTHOGONAL GEOMETRY PRIMITIVES</div>
+      </div>
+    </div>
+
+    <!-- Beat 1 (0..31s): Primitives 1 & 2 (Angles) -->
+    <div id="ch4-beat1" class="clip ch4-layer ch4-z3" data-start="0" data-duration="31">
+      <div id="ch4-beat1-inner" class="ch4-right-panel">
+        <div class="ch4-panel-card">
+          <div>
+            <div class="ch4-eyebrow">PRIMITIVES 01 &amp; 02 · 量角家族</div>
+            <h2 class="ch4-heading">向量点积算夹角，FH 投影自动挑最前突唇点</h2>
+            <div class="ch4-prim-list">
+              <div id="ch4-p1-card" class="ch4-prim-card">
+                <div class="ch4-prim-top">
+                  <span class="ch4-prim-name">1. angle-between-lines</span>
+                  <span id="ch4-val-sna-snb" class="ch4-prim-val">SNA 80.43° · SNB 80.25°</span>
+                </div>
+                <div class="ch4-prim-desc">任意两直线夹角，支持交点方位与斜率规则判定正负号。</div>
+              </div>
+              <div id="ch4-p2-card" class="ch4-prim-card cyan">
+                <div class="ch4-prim-top">
+                  <span class="ch4-prim-name">2. angle-anterior-projection</span>
+                  <span id="ch4-val-z" class="ch4-prim-val">Z-Angle 76.02°</span>
+                </div>
+                <div class="ch4-prim-desc">
+                  将上唇 Ls 与下唇 Li 同时投影到 FH，自动挑选更靠前唇点连线 Pog' 测得美貌角。
+                </div>
+              </div>
+            </div>
+            <div class="ch4-eq-box">cos(θ) = (u · v) / (|u| · |v|) · 25 旧公式 → 8 正交原语</div>
+          </div>
+          <div class="ch4-footer">PRIMITIVE 1 &amp; 2 · 覆盖全部骨性 / 牙性 / 软组织夹角测量</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2 (31..61s): Primitives 3, 4, 5 (Distances & Projections) -->
+    <div id="ch4-beat2" class="clip ch4-layer ch4-z3" data-start="31" data-duration="30">
+      <div id="ch4-beat2-inner" class="ch4-right-panel">
+        <div class="ch4-panel-card">
+          <div>
+            <div class="ch4-eyebrow">PRIMITIVES 03 · 04 · 05 · 距离与投影家族</div>
+            <h2 class="ch4-heading">欧氏直距、叉积有符号垂距与 FH 正交投影</h2>
+            <div class="ch4-prim-list">
+              <div id="ch4-p3-card" class="ch4-prim-card emerald">
+                <div class="ch4-prim-top">
+                  <span class="ch4-prim-name">3. distance-points</span>
+                  <span id="ch4-val-d3" class="ch4-prim-val">S-N 55.53 · PFH 38.11 mm</span>
+                </div>
+                <div class="ch4-prim-desc">任意原始点或构造点（如 Ar → CONSTRUCTED_GO）间直线距离。</div>
+              </div>
+              <div id="ch4-p4-card" class="ch4-prim-card rose">
+                <div class="ch4-prim-top">
+                  <span class="ch4-prim-name">4. distance-to-line (signed)</span>
+                  <span id="ch4-val-d4" class="ch4-prim-val">UL-EP -0.10 · LL-EP +3.14 mm</span>
+                </div>
+                <div class="ch4-prim-desc">点到审美线 E-Plane (Prn-Pog') 垂距，用二维叉积区分唇前突(+)与内收(-)。</div>
+              </div>
+              <div id="ch4-p5-card" class="ch4-prim-card">
+                <div class="ch4-prim-top">
+                  <span class="ch4-prim-name">5. projected-span</span>
+                  <span id="ch4-val-d5" class="ch4-prim-val">Ptm-A 35.72 mm (on FH)</span>
+                </div>
+                <div class="ch4-prim-desc">将 Ptm 与 A 垂直投影到水平面 FH 后量双垂足跨度，彻底剔除高低错位干扰。</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch4-footer">2D CROSS PRODUCT SIGN · EXACT ORTHOGONAL FOOT OVERLAYS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3 (61..83s): Primitive 6 (frame-delta eats 6 legacy formulas!) -->
+    <div id="ch4-beat3" class="clip ch4-layer ch4-z3" data-start="61" data-duration="22">
+      <div id="ch4-beat3-inner" class="ch4-right-panel">
+        <div class="ch4-panel-card">
+          <div>
+            <div class="ch4-eyebrow">PRIMITIVE 06 · 参考系横纵坐标差 frame-delta</div>
+            <h2 class="ch4-heading">旋转头骨摆平参考面，一个原语吃掉六条旧公式</h2>
+            <div class="ch4-eq-box">frame(OP) → 局部坐标 Δx / Δy 一步统算</div>
+            <div class="ch4-six-grid">
+              <div id="ch4-f1" class="ch4-six-pill">
+                <div class="ch4-six-k">Wits (OP Δx)</div>
+                <div id="ch4-v-wits" class="ch4-six-v">-0.66 mm</div>
+              </div>
+              <div id="ch4-f2" class="ch4-six-pill">
+                <div class="ch4-six-k">Overjet (OP Δx)</div>
+                <div id="ch4-v-oj" class="ch4-six-v">2.68 mm</div>
+              </div>
+              <div id="ch4-f3" class="ch4-six-pill">
+                <div class="ch4-six-k">Overbite (OP Δy)</div>
+                <div id="ch4-v-ob" class="ch4-six-v">2.71 mm</div>
+              </div>
+              <div id="ch4-f4" class="ch4-six-pill">
+                <div class="ch4-six-k">FH Horizontal</div>
+                <div class="ch4-six-v">Δx (FH)</div>
+              </div>
+              <div id="ch4-f5" class="ch4-six-pill">
+                <div class="ch4-six-k">FH Vertical</div>
+                <div class="ch4-six-v">Δy (FH)</div>
+              </div>
+              <div id="ch4-f6" class="ch4-six-pill">
+                <div class="ch4-six-k">HP Projection</div>
+                <div class="ch4-six-v">Δx (HP)</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch4-footer">6 LEGACY AD-HOC FORMULAS → 1 UNIFIED FRAME COORDINATE PRIMITIVE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 4 (83..110s): Primitives 7 & 8 (Ratio & Derived) -->
+    <div id="ch4-beat4" class="clip ch4-layer ch4-z3" data-start="83" data-duration="27">
+      <div id="ch4-beat4-inner" class="ch4-right-panel">
+        <div class="ch4-panel-card">
+          <div>
+            <div class="ch4-eyebrow">PRIMITIVES 07 &amp; 08 · 缩放不变比值与代数派生</div>
+            <h2 class="ch4-heading">无标尺也能算百分比，二次运算严丝合缝</h2>
+            <div class="ch4-prim-list">
+              <div id="ch4-p7-card" class="ch4-prim-card emerald">
+                <div class="ch4-prim-top">
+                  <span class="ch4-prim-name">7. ratio (scale-invariant %)</span>
+                  <span id="ch4-val-r7" class="ch4-prim-val">S-Go/N-Me 68.08%</span>
+                </div>
+                <div class="ch4-prim-desc">
+                  分子分母同乘 mmPerPx 自动约分！直接用原始像素求比，即使未放标尺也零误差。ANS-Me/N-Me = 56.28%。
+                </div>
+              </div>
+              <div id="ch4-p8-card" class="ch4-prim-card">
+                <div class="ch4-prim-top">
+                  <span class="ch4-prim-name">8. derived (algebraic consistency)</span>
+                  <span id="ch4-val-r8" class="ch4-prim-val">ANB 0.18° · Sum 389.49°</span>
+                </div>
+                <div id="ch4-derived-eq" class="ch4-prim-desc">
+                  ANB = 80.43 − 80.25 = 0.18°；Jarabak = 119.78 + 155.94 + 113.77 =
+                  389.49°。输入先舍入，屏幕等式永不出现 0.01 误差。
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ch4-footer">NEXT · CHAPTER 05 — 125 节点编译型 DAG 与增量多米诺</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    ;(function () {
+      const DATA = window.CEPH_EXPLAINER_DATA
+      const NS = "http://www.w3.org/2000/svg"
+
+      function svgEl(tag, attrs) {
+        const el = document.createElementNS(NS, tag)
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v))
+        return el
+      }
+
+      function angleArcPath(v, a, b, r) {
+        const a1 = Math.atan2(a.y - v.y, a.x - v.x)
+        const a2 = Math.atan2(b.y - v.y, b.x - v.x)
+        let delta = a2 - a1
+        while (delta > Math.PI) delta -= Math.PI * 2
+        while (delta < -Math.PI) delta += Math.PI * 2
+        const sx = v.x + Math.cos(a1) * r
+        const sy = v.y + Math.sin(a1) * r
+        const ex = v.x + Math.cos(a1 + delta) * r
+        const ey = v.y + Math.sin(a1 + delta) * r
+        const sweep = delta >= 0 ? 1 : 0
+        return (
+          "M " +
+          sx.toFixed(1) +
+          " " +
+          sy.toFixed(1) +
+          " A " +
+          r +
+          " " +
+          r +
+          " 0 0 " +
+          sweep +
+          " " +
+          ex.toFixed(1) +
+          " " +
+          ey.toFixed(1)
+        )
+      }
+
+      if (DATA) {
+        const pr = DATA.primitives
+        const cm = DATA.coordMap
+
+        const elSna = document.getElementById("ch4-val-sna-snb")
+        if (elSna) elSna.textContent = "SNA " + pr.angleBetweenLines.sna + "° · SNB " + pr.angleBetweenLines.snb + "°"
+        const elZ = document.getElementById("ch4-val-z")
+        if (elZ) elZ.textContent = "Z-Angle " + pr.angleAnteriorProjection.zAngle + "°"
+        const elD3 = document.getElementById("ch4-val-d3")
+        if (elD3) elD3.textContent = "S-N " + pr.distancePoints.sn + " · PFH " + pr.distancePoints.pfh + " mm"
+        const elD4 = document.getElementById("ch4-val-d4")
+        if (elD4) elD4.textContent = "UL-EP " + pr.distanceToLine.ulEp + " · LL-EP +" + pr.distanceToLine.llEp + " mm"
+        const elD5 = document.getElementById("ch4-val-d5")
+        if (elD5) elD5.textContent = "Ptm-A " + pr.projectedSpan.ptmA + " mm (on FH)"
+        const elW = document.getElementById("ch4-v-wits")
+        if (elW) elW.textContent = pr.frameDelta.wits + " mm"
+        const elOj = document.getElementById("ch4-v-oj")
+        if (elOj) elOj.textContent = pr.frameDelta.overjet + " mm"
+        const elOb = document.getElementById("ch4-v-ob")
+        if (elOb) elOb.textContent = pr.frameDelta.overbite + " mm"
+        const elR7 = document.getElementById("ch4-val-r7")
+        if (elR7) elR7.textContent = "S-Go/N-Me " + pr.ratio.sGoNMeFh + "%"
+        const elR8 = document.getElementById("ch4-val-r8")
+        if (elR8) elR8.textContent = "ANB " + pr.derived.anb + "° · Sum " + pr.derived.jarabakSum + "°"
+        const elDeq = document.getElementById("ch4-derived-eq")
+        if (elDeq) {
+          elDeq.textContent =
+            "ANB = " +
+            pr.derived.sna +
+            " − " +
+            pr.derived.snb +
+            " = " +
+            pr.derived.anb +
+            "°；Jarabak = " +
+            pr.derived.nSAr +
+            " + " +
+            pr.derived.sArGo +
+            " + " +
+            pr.derived.arGoMe +
+            " = " +
+            pr.derived.jarabakSum +
+            "°。屏幕加减等式永无 0.01 舍入缝隙。"
+        }
+
+        const cLayer = document.getElementById("ch4-base-contours")
+        if (cLayer) {
+          ;["softProfile", "cranialBase", "maxilla", "mandible", "upperIncisor", "lowerIncisor"].forEach((k) => {
+            const pts = DATA.contoursRight[k]
+            if (!pts) return
+            cLayer.appendChild(svgEl("polyline", { points: pts, stroke: "#94a3b8", "stroke-width": "2" }))
+          })
+        }
+
+        // Overlay 1: Angles (SNA, SNB, Z-Angle)
+        const ovA = document.getElementById("ch4-ov-angles")
+        if (ovA) {
+          ovA.appendChild(
+            svgEl("line", {
+              id: "ch4-a-sn",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.S.x,
+              y1: cm.S.y,
+              x2: cm.N.x,
+              y2: cm.N.y,
+              stroke: "#38BDF8",
+              "stroke-width": "3",
+            }),
+          )
+          ovA.appendChild(
+            svgEl("line", {
+              id: "ch4-a-na",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.N.x,
+              y1: cm.N.y,
+              x2: cm.A.x,
+              y2: cm.A.y,
+              stroke: "#FBBF24",
+              "stroke-width": "3",
+            }),
+          )
+          ovA.appendChild(
+            svgEl("line", {
+              id: "ch4-a-nb",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.N.x,
+              y1: cm.N.y,
+              x2: cm.B.x,
+              y2: cm.B.y,
+              stroke: "#34D399",
+              "stroke-width": "2.6",
+            }),
+          )
+          ovA.appendChild(
+            svgEl("path", {
+              id: "ch4-arc-sna",
+              class: "ch4-draw",
+              pathLength: "100",
+              d: angleArcPath(cm.N, cm.S, cm.A, 42),
+              stroke: "#FBBF24",
+              "stroke-width": "3.2",
+            }),
+          )
+          ovA.appendChild(
+            svgEl("line", {
+              id: "ch4-a-zline",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.Pogprime.x,
+              y1: cm.Pogprime.y,
+              x2: cm.Ls.x,
+              y2: cm.Ls.y,
+              stroke: "#FB7185",
+              "stroke-width": "3",
+            }),
+          )
+          ovA.appendChild(
+            svgEl("line", {
+              id: "ch4-a-fh",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.Po.x,
+              y1: cm.Po.y,
+              x2: cm.Or.x + 80,
+              y2: cm.Or.y - 2,
+              stroke: "#34D399",
+              "stroke-width": "2.4",
+            }),
+          )
+        }
+
+        // Overlay 2: Distances & Projections (S-N, E-Plane, Ptm-A onto FH)
+        const ovD = document.getElementById("ch4-ov-dists")
+        if (ovD) {
+          ovD.appendChild(
+            svgEl("line", {
+              id: "ch4-d-sn",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.S.x,
+              y1: cm.S.y,
+              x2: cm.N.x,
+              y2: cm.N.y,
+              stroke: "#34D399",
+              "stroke-width": "3.4",
+            }),
+          )
+          ovD.appendChild(
+            svgEl("line", {
+              id: "ch4-d-ep",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.Prn.x,
+              y1: cm.Prn.y,
+              x2: cm.Pogprime.x,
+              y2: cm.Pogprime.y,
+              stroke: "#FB7185",
+              "stroke-width": "3",
+            }),
+          )
+          ovD.appendChild(
+            svgEl("line", {
+              id: "ch4-d-ll",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.Li.x,
+              y1: cm.Li.y,
+              x2: pr.distanceToLine.llFootEp.x,
+              y2: pr.distanceToLine.llFootEp.y,
+              stroke: "#FDA4AF",
+              "stroke-width": "2.8",
+            }),
+          )
+          ovD.appendChild(
+            svgEl("line", {
+              id: "ch4-d-fh",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.Po.x,
+              y1: cm.Po.y,
+              x2: cm.Or.x + 55,
+              y2: cm.Or.y - 1.5,
+              stroke: "#38BDF8",
+              "stroke-width": "2.4",
+            }),
+          )
+          ovD.appendChild(
+            svgEl("line", {
+              id: "ch4-d-ptm",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.Ptm.x,
+              y1: cm.Ptm.y,
+              x2: pr.projectedSpan.ptmFootFh.x,
+              y2: pr.projectedSpan.ptmFootFh.y,
+              stroke: "#FBBF24",
+              "stroke-width": "2.2",
+              "stroke-dasharray": "5 4",
+            }),
+          )
+          ovD.appendChild(
+            svgEl("line", {
+              id: "ch4-d-af",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.A.x,
+              y1: cm.A.y,
+              x2: pr.projectedSpan.aFootFh.x,
+              y2: pr.projectedSpan.aFootFh.y,
+              stroke: "#FBBF24",
+              "stroke-width": "2.2",
+              "stroke-dasharray": "5 4",
+            }),
+          )
+          ovD.appendChild(
+            svgEl("line", {
+              id: "ch4-d-span",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: pr.projectedSpan.ptmFootFh.x,
+              y1: pr.projectedSpan.ptmFootFh.y,
+              x2: pr.projectedSpan.aFootFh.x,
+              y2: pr.projectedSpan.aFootFh.y,
+              stroke: "#FBBF24",
+              "stroke-width": "4.5",
+            }),
+          )
+        }
+
+        // Overlay 3: OP Frame Delta (Wits, Overjet, Overbite)
+        const ovF = document.getElementById("ch4-ov-frame")
+        if (ovF) {
+          const op = DATA.planes.op
+          ovF.appendChild(
+            svgEl("line", {
+              id: "ch4-f-op",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: op[0].x - 95,
+              y1: op[0].y - 4.4,
+              x2: op[1].x + 55,
+              y2: op[1].y + 2.5,
+              stroke: "#38BDF8",
+              "stroke-width": "3.4",
+            }),
+          )
+          ovF.appendChild(
+            svgEl("line", {
+              id: "ch4-f-a",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.A.x,
+              y1: cm.A.y,
+              x2: pr.frameDelta.aFootOp.x,
+              y2: pr.frameDelta.aFootOp.y,
+              stroke: "#FBBF24",
+              "stroke-width": "2.6",
+              "stroke-dasharray": "5 4",
+            }),
+          )
+          ovF.appendChild(
+            svgEl("line", {
+              id: "ch4-f-b",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.B.x,
+              y1: cm.B.y,
+              x2: pr.frameDelta.bFootOp.x,
+              y2: pr.frameDelta.bFootOp.y,
+              stroke: "#34D399",
+              "stroke-width": "2.6",
+              "stroke-dasharray": "5 4",
+            }),
+          )
+          ovF.appendChild(
+            svgEl("circle", {
+              cx: cm.U1.x,
+              cy: cm.U1.y,
+              r: "6",
+              fill: "#60A5FA",
+              stroke: "#070b14",
+              "stroke-width": "1.5",
+            }),
+          )
+          ovF.appendChild(
+            svgEl("circle", {
+              cx: cm.L1.x,
+              cy: cm.L1.y,
+              r: "6",
+              fill: "#FB7185",
+              stroke: "#070b14",
+              "stroke-width": "1.5",
+            }),
+          )
+        }
+
+        // Overlay 4: Ratio S-Go / N-Me & Jarabak Triangle
+        const ovR = document.getElementById("ch4-ov-ratio")
+        if (ovR) {
+          ovR.appendChild(
+            svgEl("line", {
+              id: "ch4-r-sgo",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.S.x,
+              y1: cm.S.y,
+              x2: cm.Go.x,
+              y2: cm.Go.y,
+              stroke: "#34D399",
+              "stroke-width": "3.6",
+            }),
+          )
+          ovR.appendChild(
+            svgEl("line", {
+              id: "ch4-r-nme",
+              class: "ch4-draw",
+              pathLength: "100",
+              x1: cm.N.x,
+              y1: cm.N.y,
+              x2: cm.Me.x,
+              y2: cm.Me.y,
+              stroke: "#38BDF8",
+              "stroke-width": "3.6",
+            }),
+          )
+          ovR.appendChild(
+            svgEl("polyline", {
+              id: "ch4-r-jarabak",
+              class: "ch4-draw",
+              pathLength: "100",
+              points:
+                cm.N.x +
+                "," +
+                cm.N.y +
+                " " +
+                cm.S.x +
+                "," +
+                cm.S.y +
+                " " +
+                cm.Ar.x +
+                "," +
+                cm.Ar.y +
+                " " +
+                cm.Go2.x +
+                "," +
+                cm.Go2.y +
+                " " +
+                cm.Me.x +
+                "," +
+                cm.Me.y,
+              stroke: "#FBBF24",
+              "stroke-width": "3",
+            }),
+          )
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true })
+
+      tl.fromTo(
+        "#ch4-progress-fill",
+        { scaleX: 0, transformOrigin: "0% 50%" },
+        { scaleX: 1, duration: 109.5, ease: "none" },
+        0,
+      )
+      tl.fromTo(
+        "#ch4-header-inner",
+        { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        0.1,
+      )
+      tl.fromTo(
+        "#ch4-left-wrap",
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" },
+        0.2,
+      )
+
+      // Hide overlays 2..4 initially
+      tl.fromTo("#ch4-ov-dists", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0)
+      tl.fromTo("#ch4-ov-frame", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0)
+      tl.fromTo("#ch4-ov-ratio", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0)
+
+      // Beat 1 (0..31s): Angles
+      tl.fromTo("#ch4-beat1-inner", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3)
+      tl.to("#ch4-a-sn", { strokeDashoffset: 0, autoRound: false, duration: 1.8, ease: "power2.out" }, 4.0)
+      tl.to("#ch4-a-na", { strokeDashoffset: 0, autoRound: false, duration: 1.8, ease: "power2.out" }, 6.0)
+      tl.to("#ch4-arc-sna", { strokeDashoffset: 0, autoRound: false, duration: 1.8, ease: "power2.out" }, 9.0)
+      tl.to("#ch4-a-nb", { strokeDashoffset: 0, autoRound: false, duration: 1.8, ease: "power2.out" }, 13.0)
+      tl.fromTo("#ch4-p2-card", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 19.5)
+      tl.to("#ch4-a-fh", { strokeDashoffset: 0, autoRound: false, duration: 1.8, ease: "power2.out" }, 20.5)
+      tl.to("#ch4-a-zline", { strokeDashoffset: 0, autoRound: false, duration: 2.0, ease: "power2.out" }, 23.0)
+      tl.to("#ch4-ov-angles", { opacity: 0, duration: 0.35, ease: "power2.in" }, 30.5)
+      tl.to("#ch4-beat1-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 30.5)
+
+      // Beat 2 (31..61s): Distances & Projections
+      tl.fromTo(
+        "#ch4-beat2-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        31.1,
+      )
+      tl.to("#ch4-ov-dists", { opacity: 1, duration: 0.4, ease: "power2.out" }, 31.2)
+      tl.to("#ch4-d-sn", { strokeDashoffset: 0, autoRound: false, duration: 2.2, ease: "power2.out" }, 32.5)
+      tl.fromTo("#ch4-p4-card", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 41.0)
+      tl.to("#ch4-d-ep", { strokeDashoffset: 0, autoRound: false, duration: 2.0, ease: "power2.out" }, 41.8)
+      tl.to("#ch4-d-ll", { strokeDashoffset: 0, autoRound: false, duration: 1.6, ease: "power2.out" }, 44.5)
+      tl.fromTo("#ch4-p5-card", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 51.0)
+      tl.to("#ch4-d-fh", { strokeDashoffset: 0, autoRound: false, duration: 1.5, ease: "power2.out" }, 51.6)
+      tl.to("#ch4-d-ptm", { strokeDashoffset: 0, autoRound: false, duration: 1.5, ease: "power2.out" }, 53.2)
+      tl.to("#ch4-d-af", { strokeDashoffset: 0, autoRound: false, duration: 1.5, ease: "power2.out" }, 54.6)
+      tl.to("#ch4-d-span", { strokeDashoffset: 0, autoRound: false, duration: 2.0, ease: "power3.out" }, 56.2)
+      tl.to("#ch4-ov-dists", { opacity: 0, duration: 0.35, ease: "power2.in" }, 60.5)
+      tl.to("#ch4-beat2-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 60.5)
+
+      // Beat 3 (61..83s): Frame Delta
+      tl.fromTo(
+        "#ch4-beat3-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        61.1,
+      )
+      tl.to("#ch4-ov-frame", { opacity: 1, duration: 0.4, ease: "power2.out" }, 61.2)
+      tl.to("#ch4-f-op", { strokeDashoffset: 0, autoRound: false, duration: 2.0, ease: "power2.out" }, 62.2)
+      tl.to("#ch4-f-a", { strokeDashoffset: 0, autoRound: false, duration: 1.8, ease: "power2.out" }, 65.0)
+      tl.to("#ch4-f-b", { strokeDashoffset: 0, autoRound: false, duration: 1.8, ease: "power2.out" }, 67.2)
+      ;["#ch4-f1", "#ch4-f2", "#ch4-f3", "#ch4-f4", "#ch4-f5", "#ch4-f6"].forEach((sel, idx) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+          64.0 + idx * 2.5,
+        )
+      })
+      tl.to("#ch4-ov-frame", { opacity: 0, duration: 0.35, ease: "power2.in" }, 82.5)
+      tl.to("#ch4-beat3-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 82.5)
+
+      // Beat 4 (83..110s): Ratio & Derived
+      tl.fromTo(
+        "#ch4-beat4-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        83.1,
+      )
+      tl.to("#ch4-ov-ratio", { opacity: 1, duration: 0.4, ease: "power2.out" }, 83.2)
+      tl.to("#ch4-r-sgo", { strokeDashoffset: 0, autoRound: false, duration: 2.4, ease: "power2.out" }, 85.0)
+      tl.to("#ch4-r-nme", { strokeDashoffset: 0, autoRound: false, duration: 2.4, ease: "power2.out" }, 88.2)
+      tl.fromTo("#ch4-p8-card", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 95.5)
+      tl.to("#ch4-r-jarabak", { strokeDashoffset: 0, autoRound: false, duration: 3.5, ease: "power2.out" }, 97.0)
+
+      window.__timelines = window.__timelines || {}
+      window.__timelines["ch4-primitives"] = tl
+    })()
+  </script>
+</template>

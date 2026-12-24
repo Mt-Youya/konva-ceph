@@ -1,0 +1,27 @@
+{
+  "name": "@ceph/video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts CephAlgorithmsExplainer out/ceph-algorithms-explainer.mp4",
+    "render:still": "remotion still src/index.ts CephAlgorithmsExplainer out/preview.png --frame=900",
+    "voiceover": "node scripts/generate-voiceover.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ceph/algorithms": "workspace:*",
+    "@ceph/explainer": "workspace:*",
+    "@remotion/cli": "^4.0.242",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "remotion": "^4.0.242"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
+  }
+}

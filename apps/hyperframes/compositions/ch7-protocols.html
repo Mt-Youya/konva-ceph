@@ -1,0 +1,635 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
+    }
+    .ch7-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 30% 48%, #0a2526 0%, #070b14 70%);
+    }
+    .ch7-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ch7-z1 {
+      z-index: 1;
+    }
+    .ch7-z3 {
+      z-index: 3;
+    }
+
+    .ch7-header {
+      position: absolute;
+      top: 108px;
+      left: 192px;
+      width: 1536px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(45, 212, 191, 0.34);
+      padding-bottom: 12px;
+    }
+    .ch7-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.48);
+      color: #5eead4;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ch7-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch7-progress-wrap {
+      width: 300px;
+      text-align: right;
+    }
+    .ch7-progress-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .ch7-progress-track {
+      width: 300px;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .ch7-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #2dd4bf;
+      border-radius: 999px;
+    }
+
+    .ch7-left-card {
+      position: absolute;
+      top: 202px;
+      left: 192px;
+      width: 756px;
+      height: 636px;
+      border-radius: 18px;
+      background: #0b1522;
+      border: 1px solid rgba(45, 212, 191, 0.34);
+      overflow: hidden;
+    }
+    .ch7-card-tag {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5eead4;
+      background: rgba(7, 11, 20, 0.88);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .ch7-right-panel {
+      position: absolute;
+      top: 202px;
+      left: 980px;
+      width: 748px;
+      height: 636px;
+    }
+    .ch7-panel-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ch7-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2dd4bf;
+      margin-bottom: 8px;
+    }
+    .ch7-heading {
+      font-size: 25px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .ch7-desc {
+      font-size: 16px;
+      color: #cbd5e1;
+      line-height: 1.56;
+    }
+    .ch7-school-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .ch7-school-box {
+      background: #131e33;
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .ch7-school-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #5eead4;
+      margin-bottom: 4px;
+    }
+    .ch7-school-meta {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .ch7-cmp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ch7-cmp-card {
+      background: #131e33;
+      border-left: 4px solid #2dd4bf;
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .ch7-cmp-card.warn {
+      border-left-color: #fbbf24;
+    }
+    .ch7-cmp-card.rose {
+      border-left-color: #fb7185;
+    }
+    .ch7-cmp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .ch7-cmp-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch7-cmp-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #5eead4;
+    }
+    .ch7-cmp-card.warn .ch7-cmp-val {
+      color: #fde68a;
+    }
+    .ch7-cmp-card.rose .ch7-cmp-val {
+      color: #fda4af;
+    }
+    .ch7-cmp-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .ch7-norm-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .ch7-norm-table th {
+      text-align: left;
+      font-size: 13px;
+      color: #94a3b8;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .ch7-norm-table td {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .ch7-st-ok {
+      color: #6ee7b7;
+    }
+    .ch7-st-up {
+      color: #fda4af;
+    }
+    .ch7-st-down {
+      color: #7dd3fc;
+    }
+    .ch7-code-box {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: #09101f;
+      border: 1px solid rgba(45, 212, 191, 0.36);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre;
+    }
+    .ch7-code-hi {
+      color: #5eead4;
+      font-weight: 700;
+    }
+    .ch7-footer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="ch7-protocols" data-width="1920" data-height="1080">
+    <div class="ch7-bg" data-layout-ignore>
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <pattern id="ch7-grid-pat" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#ch7-grid-pat)" />
+      </svg>
+    </div>
+
+    <div id="ch7-stage" class="clip ch7-layer ch7-z1" data-start="0" data-duration="85">
+      <div id="ch7-header-inner" class="ch7-header">
+        <div>
+          <span class="ch7-kicker">CH 07 / 08 · protocols/registry.ts</span>
+          <h1 class="ch7-title">13 个临床流派同台 + 可切换人群常模</h1>
+        </div>
+        <div class="ch7-progress-wrap">
+          <div class="ch7-progress-label">08:50 — 10:15 · 13 PROTOCOLS</div>
+          <div class="ch7-progress-track">
+            <div id="ch7-progress-fill" class="ch7-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ch7-left-wrap" class="ch7-left-card">
+        <svg id="ch7-svg" viewBox="0 0 756 636" width="756" height="636" aria-hidden="true">
+          <defs>
+            <pattern id="ch7-svg-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.8" opacity="0.55" />
+            </pattern>
+          </defs>
+          <rect width="756" height="636" fill="url(#ch7-svg-grid)" />
+          <text x="36" y="76" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">
+            13 BUILT-IN PROTOCOLS · 200 TOTAL ROWS (REAL REGISTRY)
+          </text>
+          <rect
+            id="ch7-scan-bar"
+            x="28"
+            y="92"
+            width="700"
+            height="34"
+            rx="6"
+            fill="rgba(45, 212, 191, 0.16)"
+            stroke="none"
+            data-layout-ignore
+          />
+          <g id="ch7-bars-layer"></g>
+        </svg>
+        <div class="ch7-card-tag">PROTOCOL REGISTRY · ISOLATED SPECS</div>
+      </div>
+    </div>
+
+    <!-- Beat 1 (0..20s): 13 Built-In Clinical Protocols -->
+    <div id="ch7-beat1" class="clip ch7-layer ch7-z3" data-start="0" data-duration="20">
+      <div id="ch7-beat1-inner" class="ch7-right-panel">
+        <div class="ch7-panel-card">
+          <div>
+            <div class="ch7-eyebrow">STEP 01 · 13 套本土与国际经典分析法</div>
+            <h2 class="ch7-heading">独立强类型 ProtocolSpec，彻底告别隐式继承</h2>
+            <p class="ch7-desc">
+              每个学派位于 protocols/built-in/
+              下的独立文件，自决包含哪些规范指标、顺序、分类与标准常模提示，彻底杜绝牵一发动全身。
+            </p>
+            <div class="ch7-school-grid">
+              <div id="ch7-sc-1" class="ch7-school-box">
+                <div class="ch7-school-name">中国本土 4 大流派</div>
+                <div class="ch7-school-meta">
+                  华西 WestChina · 北大 PekingUniversity · 上海九院 SH9Hospital · 李博 DoctorLee
+                </div>
+              </div>
+              <div id="ch7-sc-2" class="ch7-school-box">
+                <div class="ch7-school-name">国际经典 9 大流派</div>
+                <div class="ch7-school-meta">
+                  Downs · Steiner · Tweed · Ricketts · McNamara · Jarabak · Burstone · Holdaway · Wylie
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ch7-footer">13 ISOLATED PROTOCOLS · 200 ROWS · BACKED BY 125 DAG NODES</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2 (20..42s): WestChina vs SH9Hospital vs DoctorLee -->
+    <div id="ch7-beat2" class="clip ch7-layer ch7-z3" data-start="20" data-duration="22">
+      <div id="ch7-beat2-inner" class="ch7-right-panel">
+        <div class="ch7-panel-card">
+          <div>
+            <div class="ch7-eyebrow">STEP 02 · 流派隔离 + 启动期守门员校验</div>
+            <h2 class="ch7-heading">同名不同义互不覆盖，历史隐患当场拦截</h2>
+            <div class="ch7-cmp-list">
+              <div id="ch7-c1" class="ch7-cmp-card">
+                <div class="ch7-cmp-top">
+                  <span class="ch7-cmp-title">FH-MP · 华西 (Go1-Me) vs 九院 (Go-Me)</span>
+                  <span id="ch7-v-fhmp" class="ch7-cmp-val">22.54° vs 23.97°</span>
+                </div>
+                <div class="ch7-cmp-desc">指向不同规范 metricId，两院口径并排共存绝不串味。</div>
+              </div>
+              <div id="ch7-c2" class="ch7-cmp-card">
+                <div class="ch7-cmp-top">
+                  <span class="ch7-cmp-title">S-Go/N-Me · 竖直投影 vs 欧氏距离</span>
+                  <span id="ch7-v-ratio" class="ch7-cmp-val">68.08% vs 68.13%</span>
+                </div>
+                <div class="ch7-cmp-desc">华西采用 FH 竖直投影比，九院采用欧氏距比，语义零混淆。</div>
+              </div>
+              <div id="ch7-c3" class="ch7-cmp-card warn">
+                <div class="ch7-cmp-top">
+                  <span class="ch7-cmp-title">DoctorLee · 防重复键守门员</span>
+                  <span id="ch7-v-lee" class="ch7-cmp-val">ANS-FH 19.84 mm (8/8)</span>
+                </div>
+                <div class="ch7-cmp-desc">启动期防重名校验当场抓出历史重名 Bug，找回丢失的 ANS-FH 行。</div>
+              </div>
+              <div id="ch7-c4" class="ch7-cmp-card rose">
+                <div class="ch7-cmp-top">
+                  <span class="ch7-cmp-title">SH9 ALFH/PLFH · 显式 unimplemented</span>
+                  <span class="ch7-cmp-val">值 "-" · 待确认口径</span>
+                </div>
+                <div class="ch7-cmp-desc">医学严谨第一：尚待确认口径绝不瞎编公式，前端透明呈现原因。</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch7-footer">ProtocolValidationError · ZERO DUPLICATE KEYS · ZERO DANGLING METRICS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3 (42..64s): Live Adult vs Mixed-Dentition Norm Flip -->
+    <div id="ch7-beat3" class="clip ch7-layer ch7-z3" data-start="42" data-duration="22">
+      <div id="ch7-beat3-inner" class="ch7-right-panel">
+        <div class="ch7-panel-card">
+          <div>
+            <div class="ch7-eyebrow">STEP 03 · 常模解耦热切换（零重算）</div>
+            <h2 class="ch7-heading">同一份 SNA = 80.43°：成人正常 → 儿童替牙期预警</h2>
+            <table class="ch7-norm-table">
+              <thead>
+                <tr>
+                  <th>指标</th>
+                  <th>实测值</th>
+                  <th>成人常模</th>
+                  <th>替牙期儿童常模</th>
+                </tr>
+              </thead>
+              <tbody id="ch7-norm-tbody"></tbody>
+            </table>
+          </div>
+          <div class="ch7-footer">getMethodReport(snap, "WestChina", { normSetId: "mixed-dentition" })</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 4 (64..85s): Runtime Extensibility -->
+    <div id="ch7-beat4" class="clip ch7-layer ch7-z3" data-start="64" data-duration="21">
+      <div id="ch7-beat4-inner" class="ch7-right-panel">
+        <div class="ch7-panel-card">
+          <div>
+            <div class="ch7-eyebrow">STEP 04 · 医院自定义分析法运行时扩展</div>
+            <h2 class="ch7-heading">零修改源码，随时注入专属指标与人群常模</h2>
+            <p class="ch7-desc">
+              无论是地区性人群常模，还是某家口腔医院独创的定制测量表，都可以通过 createAnalysisEngine
+              在运行时安全注入并享受完整拓扑编译与校验。
+            </p>
+            <div id="ch7-code-card" class="ch7-code-box">
+              <span class="ch7-code-hi">const engine = createAnalysisEngine({</span>
+              customMetrics: { "clinic.chin_ratio": ratio(...) }, customProtocols: [hospitalCustomSpec], normSets:
+              [mixedDentitionNormSet, genderNormSet],
+              <span class="ch7-code-hi">})</span>
+            </div>
+          </div>
+          <div class="ch7-footer">NEXT · CHAPTER 08 — 深模块门面：4 行代码与骨面型演变收官</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    ;(function () {
+      const DATA = window.CEPH_EXPLAINER_DATA
+      const NS = "http://www.w3.org/2000/svg"
+
+      function svgEl(tag, attrs) {
+        const el = document.createElementNS(NS, tag)
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v))
+        return el
+      }
+
+      if (DATA) {
+        const p = DATA.protocols
+        const bars = document.getElementById("ch7-bars-layer")
+        const maxRows = 40
+        if (bars) {
+          p.summary.forEach((item, idx) => {
+            const y = 98 + idx * 38
+            const barW = Math.round((item.rowCount / maxRows) * 380)
+            const g = svgEl("g", { id: "ch7-pbar-" + idx })
+
+            const name = svgEl("text", {
+              x: "36",
+              y: String(y + 18),
+              fill: "#f8fafc",
+              "font-size": "14",
+              "font-weight": "700",
+              "font-family": "Noto Sans JP, Inter, sans-serif",
+            })
+            name.textContent = item.label
+            g.appendChild(name)
+
+            g.appendChild(
+              svgEl("rect", { x: "235", y: String(y + 4), width: "380", height: "18", rx: "5", fill: "#1e293b" }),
+            )
+            g.appendChild(
+              svgEl("rect", {
+                id: "ch7-pfill-" + idx,
+                x: "235",
+                y: String(y + 4),
+                width: String(barW),
+                height: "18",
+                rx: "5",
+                fill: idx < 4 ? "#2dd4bf" : "#38bdf8",
+              }),
+            )
+
+            const cnt = svgEl("text", {
+              x: "632",
+              y: String(y + 18),
+              fill: "#5eead4",
+              "font-size": "14",
+              "font-weight": "800",
+              "font-family": "JetBrains Mono, monospace",
+            })
+            cnt.textContent = item.rowCount + " rows"
+            g.appendChild(cnt)
+
+            bars.appendChild(g)
+          })
+        }
+
+        const cmp = p.westChinaVsSh9
+        const vFh = document.getElementById("ch7-v-fhmp")
+        const vRa = document.getElementById("ch7-v-ratio")
+        const vLe = document.getElementById("ch7-v-lee")
+        if (vFh && cmp.fhMpWestChina && cmp.fhMpSh9) {
+          vFh.textContent = cmp.fhMpWestChina.value + "° vs " + cmp.fhMpSh9.value + "°"
+        }
+        if (vRa && cmp.ratioWestChina && cmp.ratioSh9) {
+          vRa.textContent = cmp.ratioWestChina.value + "% vs " + cmp.ratioSh9.value + "%"
+        }
+        if (vLe && cmp.doctorLeeAnsFh) {
+          vLe.textContent = "ANS-FH " + cmp.doctorLeeAnsFh.value + " mm (" + cmp.doctorLeeCount + "/8)"
+        }
+
+        const tbody = document.getElementById("ch7-norm-tbody")
+        if (tbody) {
+          const badge = { normal: "正常", up: "↑ 偏大", down: "↓ 偏小" }
+          const cls = { normal: "ch7-st-ok", up: "ch7-st-up", down: "ch7-st-down" }
+          p.normComparison.forEach((row, idx) => {
+            const tr = document.createElement("tr")
+            tr.id = "ch7-nr-" + idx
+            tr.innerHTML =
+              "<td>" +
+              row.label.replace(/\(.*?\)/, "") +
+              "</td><td>" +
+              row.value +
+              "°</td><td class='" +
+              cls[row.adult.status] +
+              "'>" +
+              row.adult.standardText +
+              " · " +
+              badge[row.adult.status] +
+              "</td><td class='" +
+              cls[row.child.status] +
+              "'>" +
+              row.child.standardText +
+              " · " +
+              badge[row.child.status] +
+              "</td>"
+            tbody.appendChild(tr)
+          })
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true })
+
+      tl.fromTo(
+        "#ch7-progress-fill",
+        { scaleX: 0, transformOrigin: "0% 50%" },
+        { scaleX: 1, duration: 84.5, ease: "none" },
+        0,
+      )
+      tl.fromTo(
+        "#ch7-header-inner",
+        { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        0.1,
+      )
+      tl.fromTo(
+        "#ch7-left-wrap",
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" },
+        0.2,
+      )
+
+      // Animate all 13 protocol bars
+      for (let i = 0; i < 13; i += 1) {
+        tl.fromTo(
+          "#ch7-pfill-" + i,
+          { scaleX: 0, transformOrigin: "0% 50%" },
+          { scaleX: 1, duration: 0.9, ease: "power3.out" },
+          1.2 + i * 0.9,
+        )
+      }
+
+      // Smooth row scanner traversing the 13 protocols across the full scene (finite repeats)
+      tl.fromTo(
+        "#ch7-scan-bar",
+        { attr: { y: 92 } },
+        { attr: { y: 548 }, duration: 10, ease: "sine.inOut", repeat: 7, yoyo: true },
+        2.0,
+      )
+
+      // Beat 1 (0..20s)
+      tl.fromTo("#ch7-beat1-inner", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3)
+      tl.fromTo("#ch7-sc-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.5)
+      tl.fromTo("#ch7-sc-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 9.5)
+      tl.to("#ch7-beat1-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 19.5)
+
+      // Beat 2 (20..42s)
+      tl.fromTo(
+        "#ch7-beat2-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        20.1,
+      )
+      ;["#ch7-c1", "#ch7-c2", "#ch7-c3", "#ch7-c4"].forEach((sel, idx) => {
+        tl.fromTo(sel, { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 21.5 + idx * 4.4)
+      })
+      tl.to("#ch7-beat2-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 41.5)
+
+      // Beat 3 (42..64s)
+      tl.fromTo(
+        "#ch7-beat3-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        42.1,
+      )
+      for (let i = 0; i < 4; i += 1) {
+        tl.fromTo(
+          "#ch7-nr-" + i,
+          { opacity: 0, x: 14 },
+          { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+          44.0 + i * 3.8,
+        )
+      }
+      tl.to("#ch7-beat3-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 63.5)
+
+      // Beat 4 (64..85s)
+      tl.fromTo(
+        "#ch7-beat4-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        64.1,
+      )
+      tl.fromTo("#ch7-code-card", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 67.0)
+
+      window.__timelines = window.__timelines || {}
+      window.__timelines["ch7-protocols"] = tl
+    })()
+  </script>
+</template>

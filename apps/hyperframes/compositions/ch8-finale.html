@@ -1,0 +1,676 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
+    }
+    .ch8-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 30% 48%, #102441 0%, #070b14 70%);
+    }
+    .ch8-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ch8-z1 {
+      z-index: 1;
+    }
+    .ch8-z3 {
+      z-index: 3;
+    }
+
+    .ch8-header {
+      position: absolute;
+      top: 108px;
+      left: 192px;
+      width: 1536px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.34);
+      padding-bottom: 12px;
+    }
+    .ch8-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      color: #7dd3fc;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ch8-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch8-progress-wrap {
+      width: 300px;
+      text-align: right;
+    }
+    .ch8-progress-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .ch8-progress-track {
+      width: 300px;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .ch8-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #38bdf8;
+      border-radius: 999px;
+    }
+
+    .ch8-left-card {
+      position: absolute;
+      top: 202px;
+      left: 192px;
+      width: 756px;
+      height: 636px;
+      border-radius: 18px;
+      background: #0b1324;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      overflow: hidden;
+    }
+    .ch8-card-tag {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(7, 11, 20, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .ch8-live-pill {
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      right: 20px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    .ch8-right-panel {
+      position: absolute;
+      top: 202px;
+      left: 980px;
+      width: 748px;
+      height: 636px;
+    }
+    .ch8-panel-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ch8-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+    .ch8-heading {
+      font-size: 25px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .ch8-code-box {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: #09101f;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      line-height: 1.72;
+      color: #e2e8f0;
+      white-space: pre;
+      margin-top: 10px;
+    }
+    .ch8-hi {
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+    .ch8-env-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ch8-env-pill {
+      background: #131e33;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    .ch8-morph-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .ch8-morph-card {
+      background: #131e33;
+      border-left: 5px solid #34d399;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .ch8-morph-card.c2 {
+      border-left-color: #fb7185;
+    }
+    .ch8-morph-card.c3 {
+      border-left-color: #38bdf8;
+    }
+    .ch8-morph-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .ch8-morph-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch8-morph-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+    .ch8-morph-card.c2 .ch8-morph-tag {
+      color: #fda4af;
+    }
+    .ch8-morph-card.c3 .ch8-morph-tag {
+      color: #7dd3fc;
+    }
+    .ch8-morph-vals {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .ch8-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .ch8-sum-box {
+      background: #131e33;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .ch8-sum-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .ch8-sum-lbl {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .ch8-closing-line {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .ch8-footer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="ch8-finale" data-width="1920" data-height="1080">
+    <div class="ch8-bg" data-layout-ignore>
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <pattern id="ch8-grid-pat" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#ch8-grid-pat)" />
+      </svg>
+    </div>
+
+    <div id="ch8-stage" class="clip ch8-layer ch8-z1" data-start="0" data-duration="75">
+      <div id="ch8-header-inner" class="ch8-header">
+        <div>
+          <span class="ch8-kicker">CH 08 / 08 · engine.ts</span>
+          <h1 class="ch8-title">深模块门面：4 行代码与交互沙盒收官</h1>
+        </div>
+        <div class="ch8-progress-wrap">
+          <div class="ch8-progress-label">10:15 — 11:30 · DEEP MODULE FACADE</div>
+          <div class="ch8-progress-track">
+            <div id="ch8-progress-fill" class="ch8-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ch8-left-wrap" class="ch8-left-card">
+        <svg id="ch8-svg" viewBox="240 155 510 515" width="756" height="636" aria-hidden="true">
+          <defs>
+            <pattern id="ch8-svg-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.6" />
+            </pattern>
+          </defs>
+          <rect x="240" y="155" width="510" height="515" fill="url(#ch8-svg-grid)" data-layout-ignore />
+          <g
+            id="ch8-base-contours"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.58"
+            data-layout-allow-occlusion
+          ></g>
+          <!-- Live animated rays S-N, N-A, N-B -->
+          <line
+            id="ch8-ray-sn"
+            x1="420"
+            y1="303"
+            x2="614"
+            y2="274"
+            stroke="#38bdf8"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            data-layout-allow-occlusion
+          />
+          <line
+            id="ch8-ray-na"
+            x1="614"
+            y1="274"
+            x2="611"
+            y2="435"
+            stroke="#fbbf24"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            data-layout-allow-occlusion
+          />
+          <line
+            id="ch8-ray-nb"
+            x1="614"
+            y1="274"
+            x2="608"
+            y2="550"
+            stroke="#34d399"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            data-layout-allow-occlusion
+          />
+          <!-- Animated Skeletal Landmarks A, B, Pog -->
+          <circle id="ch8-dot-s" cx="420" cy="303" r="6" fill="#38bdf8" stroke="#070b14" stroke-width="1.5" />
+          <circle id="ch8-dot-n" cx="614" cy="274" r="6" fill="#38bdf8" stroke="#070b14" stroke-width="1.5" />
+          <circle
+            id="ch8-ring-a"
+            cx="611"
+            cy="435"
+            r="15"
+            fill="rgba(251, 191, 36, 0.22)"
+            stroke="#fbbf24"
+            stroke-width="1.8"
+          />
+          <circle id="ch8-dot-a" cx="611" cy="435" r="6.5" fill="#fbbf24" stroke="#070b14" stroke-width="1.5" />
+          <circle
+            id="ch8-ring-b"
+            cx="608"
+            cy="550"
+            r="15"
+            fill="rgba(52, 211, 153, 0.22)"
+            stroke="#34d399"
+            stroke-width="1.8"
+          />
+          <circle id="ch8-dot-b" cx="608" cy="550" r="6.5" fill="#34d399" stroke="#070b14" stroke-width="1.5" />
+          <circle id="ch8-dot-pog" cx="609" cy="592" r="6.5" fill="#c4b5fd" stroke="#070b14" stroke-width="1.5" />
+          <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#f8fafc">
+            <text x="394" y="294">S</text>
+            <text x="644" y="274">N</text>
+            <text id="ch8-lbl-a" x="688" y="439" data-layout-allow-occlusion>A</text>
+            <text id="ch8-lbl-b" x="688" y="554" data-layout-allow-occlusion>B</text>
+            <text id="ch8-lbl-pog" x="688" y="596" data-layout-allow-occlusion>Pog</text>
+          </g>
+        </svg>
+        <div class="ch8-card-tag">LIVE REAL-TIME FACADE · @ceph/algorithms</div>
+        <div id="ch8-live-pill" class="ch8-live-pill">BASELINE · SNA 80.43° · SNB 80.25° · ANB 0.18°</div>
+      </div>
+    </div>
+
+    <!-- Beat 1 (0..30s): 4-Line Deep Module Facade + Zero-DOM Pure ESM -->
+    <div id="ch8-beat1" class="clip ch8-layer ch8-z3" data-start="0" data-duration="30">
+      <div id="ch8-beat1-inner" class="ch8-right-panel">
+        <div class="ch8-panel-card">
+          <div>
+            <div class="ch8-eyebrow">STEP 01 · 内部深邃，外部极简的 4 行 API</div>
+            <h2 class="ch8-heading">零 DOM 零 Konva 纯 TypeScript 数学内核</h2>
+            <div id="ch8-api-code" class="ch8-code-box">
+              <span class="ch8-hi">const snap</span> = defaultCephEngine.<span class="ch8-hi">evaluate</span>(input)
+              <span class="ch8-hi">const next</span> = defaultCephEngine.<span class="ch8-hi">updateLandmark</span
+              >(snap, "A", pos) <span class="ch8-hi">const scaled</span> = defaultCephEngine.<span class="ch8-hi"
+                >updateCalibration</span
+              >(next, spec) <span class="ch8-hi">const report</span> = defaultCephEngine.<span class="ch8-hi"
+                >getMethodReport</span
+              >(scaled, "WestChina")
+            </div>
+            <div class="ch8-env-row">
+              <div id="ch8-e1" class="ch8-env-pill">Browser UI</div>
+              <div id="ch8-e2" class="ch8-env-pill">Web Worker</div>
+              <div id="ch8-e3" class="ch8-env-pill">Node SSR</div>
+              <div id="ch8-e4" class="ch8-env-pill">AI Batch</div>
+            </div>
+          </div>
+          <div class="ch8-footer">HEADLESS ESM · IMMUTABLE SNAPSHOTS · 100% DETERMINISTIC</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2 (30..53s): Skeletal Class Morph Live Demo -->
+    <div id="ch8-beat2" class="clip ch8-layer ch8-z3" data-start="30" data-duration="23">
+      <div id="ch8-beat2-inner" class="ch8-right-panel">
+        <div class="ch8-panel-card">
+          <div>
+            <div class="ch8-eyebrow">STEP 02 · 实时拖动骨骼点演示（真实引擎求值）</div>
+            <h2 class="ch8-heading">移动 A 点与下巴 Pog，骨面型诊断瞬间联动</h2>
+            <div class="ch8-morph-list">
+              <div id="ch8-m1" class="ch8-morph-card">
+                <div class="ch8-morph-top">
+                  <span class="ch8-morph-title">1. 基准患者坐标 (sample-ceph.json)</span>
+                  <span class="ch8-morph-tag">BASELINE</span>
+                </div>
+                <div id="ch8-mv-1" class="ch8-morph-vals">SNA 80.43° · SNB 80.25° · ANB 0.18°</div>
+              </div>
+              <div id="ch8-m2" class="ch8-morph-card c2">
+                <div class="ch8-morph-top">
+                  <span class="ch8-morph-title">2. 上颌 A 点前移 +22px</span>
+                  <span class="ch8-morph-tag">↑ 骨性 II 类趋势</span>
+                </div>
+                <div id="ch8-mv-2" class="ch8-morph-vals">SNA 88.23° · SNB 80.25° · ANB 7.98°</div>
+              </div>
+              <div id="ch8-m3" class="ch8-morph-card c3">
+                <div class="ch8-morph-top">
+                  <span class="ch8-morph-title">3. 下颌 B / Pog 前移</span>
+                  <span class="ch8-morph-tag">↓ 骨性 III 类趋势</span>
+                </div>
+                <div id="ch8-mv-3" class="ch8-morph-vals">SNA 80.43° · SNB 84.40° · ANB -3.97°</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch8-footer">REAL ENGINE EVALUATION · ZERO HARDCODED DEMO NUMBERS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3 (53..75s): Architectural Finale -->
+    <div id="ch8-beat3" class="clip ch8-layer ch8-z3" data-start="53" data-duration="22">
+      <div id="ch8-beat3-inner" class="ch8-right-panel">
+        <div class="ch8-panel-card">
+          <div>
+            <div class="ch8-eyebrow">FINALE · @ceph/algorithms ARCHITECTURE AT A GLANCE</div>
+            <h2 class="ch8-heading">从 58 个坐标点到精准临床决策</h2>
+            <div class="ch8-summary-grid">
+              <div id="ch8-s1" class="ch8-sum-box">
+                <div class="ch8-sum-num">58</div>
+                <div class="ch8-sum-lbl">强类型标志点</div>
+              </div>
+              <div id="ch8-s2" class="ch8-sum-box">
+                <div class="ch8-sum-num">8</div>
+                <div class="ch8-sum-lbl">正交几何原语</div>
+              </div>
+              <div id="ch8-s3" class="ch8-sum-box">
+                <div class="ch8-sum-num">125</div>
+                <div class="ch8-sum-lbl">编译型 DAG 节点</div>
+              </div>
+              <div id="ch8-s4" class="ch8-sum-box">
+                <div class="ch8-sum-num">13</div>
+                <div class="ch8-sum-lbl">隔离临床流派</div>
+              </div>
+              <div id="ch8-s5" class="ch8-sum-box">
+                <div class="ch8-sum-num">200/200</div>
+                <div class="ch8-sum-lbl">左右镜像全对称</div>
+              </div>
+              <div id="ch8-s6" class="ch8-sum-box">
+                <div class="ch8-sum-num">4</div>
+                <div class="ch8-sum-lbl">深模块极简入口</div>
+              </div>
+            </div>
+            <div id="ch8-final-line" class="ch8-closing-line">
+              用清晰严谨的几何与图计算架构，让头影测量透明、可靠、可扩展。
+            </div>
+          </div>
+          <div class="ch8-footer">THANK YOU FOR WATCHING · 11m 30s EXPLAINER COMPLETE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    ;(function () {
+      const DATA = window.CEPH_EXPLAINER_DATA
+      const NS = "http://www.w3.org/2000/svg"
+
+      if (DATA) {
+        const cLayer = document.getElementById("ch8-base-contours")
+        if (cLayer) {
+          ;["softProfile", "cranialBase", "maxilla", "mandible", "upperIncisor", "lowerIncisor"].forEach((k) => {
+            const pts = DATA.contoursRight[k]
+            if (!pts) return
+            const poly = document.createElementNS(NS, "polyline")
+            poly.setAttribute("points", pts)
+            poly.setAttribute("stroke", k === "softProfile" ? "#fb7185" : "#94a3b8")
+            poly.setAttribute("stroke-width", "2.2")
+            cLayer.appendChild(poly)
+          })
+        }
+
+        const f = DATA.finale
+        const mv1 = document.getElementById("ch8-mv-1")
+        const mv2 = document.getElementById("ch8-mv-2")
+        const mv3 = document.getElementById("ch8-mv-3")
+        if (mv1)
+          mv1.textContent =
+            "SNA " + f.baseline.sna.value + "° · SNB " + f.baseline.snb.value + "° · ANB " + f.baseline.anb.value + "°"
+        if (mv2)
+          mv2.textContent =
+            "SNA " + f.classII.sna.value + "° · SNB " + f.classII.snb.value + "° · ANB " + f.classII.anb.value + "°"
+        if (mv3)
+          mv3.textContent =
+            "SNA " + f.classIII.sna.value + "° · SNB " + f.classIII.snb.value + "° · ANB " + f.classIII.anb.value + "°"
+      }
+
+      const pill = document.getElementById("ch8-live-pill")
+      const baseA = DATA ? DATA.finale.baseline.aPos : { x: 611, y: 435 }
+      const c2A = DATA ? DATA.finale.classII.aPos : { x: 633, y: 435 }
+      const baseB = DATA ? DATA.finale.baseline.bPos : { x: 608, y: 550 }
+      const c3B = DATA ? DATA.finale.classIII.bPos : { x: 628, y: 550 }
+      const basePog = DATA ? DATA.finale.baseline.pogPos : { x: 609, y: 592 }
+      const c3Pog = DATA ? DATA.finale.classIII.pogPos : { x: 633, y: 592 }
+
+      const tl = gsap.timeline({ paused: true })
+
+      tl.fromTo(
+        "#ch8-progress-fill",
+        { scaleX: 0, transformOrigin: "0% 50%" },
+        { scaleX: 1, duration: 74.5, ease: "none" },
+        0,
+      )
+      tl.fromTo(
+        "#ch8-header-inner",
+        { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        0.1,
+      )
+      tl.fromTo(
+        "#ch8-left-wrap",
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" },
+        0.2,
+      )
+
+      // Gentle glowing opacity pulse on landmarks A & B (non-overlapping with attr cx morph)
+      tl.fromTo(
+        "#ch8-ring-a",
+        { opacity: 0.95 },
+        { opacity: 0.3, duration: 1.8, ease: "sine.inOut", repeat: 38, yoyo: true },
+        1.0,
+      )
+      tl.fromTo(
+        "#ch8-ring-b",
+        { opacity: 0.95 },
+        { opacity: 0.3, duration: 1.8, ease: "sine.inOut", repeat: 38, yoyo: true },
+        1.9,
+      )
+
+      // Beat 1 (0..30s): 4-line API + Environments
+      tl.fromTo("#ch8-beat1-inner", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3)
+      tl.fromTo("#ch8-api-code", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.0)
+      ;["#ch8-e1", "#ch8-e2", "#ch8-e3", "#ch8-e4"].forEach((sel, idx) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+          14.0 + idx * 2.5,
+        )
+      })
+      tl.to("#ch8-beat1-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 29.5)
+
+      // Beat 2 (30..53s): Real skeletal class morph animation on skull!
+      tl.fromTo(
+        "#ch8-beat2-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        30.1,
+      )
+      tl.fromTo("#ch8-m1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 31.0)
+
+      // Morph to Class II (A moves +22px forward at t=34..37s)
+      const c2State = { sna: 80.43, anb: 0.18 }
+      tl.fromTo("#ch8-m2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 34.0)
+      tl.to("#ch8-dot-a", { attr: { cx: c2A.x }, duration: 2.6, ease: "power2.inOut" }, 34.5)
+      tl.to("#ch8-ring-a", { attr: { cx: c2A.x }, duration: 2.6, ease: "power2.inOut" }, 34.5)
+      tl.to("#ch8-ray-na", { attr: { x2: c2A.x }, duration: 2.6, ease: "power2.inOut" }, 34.5)
+      tl.to(
+        c2State,
+        {
+          sna: DATA ? DATA.finale.classII.sna.value : 88.23,
+          anb: DATA ? DATA.finale.classII.anb.value : 7.98,
+          duration: 2.6,
+          ease: "power2.inOut",
+          onUpdate: function () {
+            if (pill) {
+              pill.textContent =
+                "CLASS II MORPH · SNA " +
+                c2State.sna.toFixed(2) +
+                "° · SNB 80.25° · ANB " +
+                c2State.anb.toFixed(2) +
+                "°"
+            }
+          },
+        },
+        34.5,
+      )
+
+      // Reset A & Morph to Class III (B & Pog move forward at t=42..45s)
+      const c3State = { snb: 80.25, anb: 0.18 }
+      tl.fromTo("#ch8-m3", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 41.5)
+      tl.to("#ch8-dot-a", { attr: { cx: baseA.x }, duration: 1.6, ease: "power2.inOut" }, 41.8)
+      tl.to("#ch8-ring-a", { attr: { cx: baseA.x }, duration: 1.6, ease: "power2.inOut" }, 41.8)
+      tl.to("#ch8-ray-na", { attr: { x2: baseA.x }, duration: 1.6, ease: "power2.inOut" }, 41.8)
+      tl.to("#ch8-dot-b", { attr: { cx: c3B.x }, duration: 2.6, ease: "power2.inOut" }, 42.6)
+      tl.to("#ch8-ring-b", { attr: { cx: c3B.x }, duration: 2.6, ease: "power2.inOut" }, 42.6)
+      tl.to("#ch8-ray-nb", { attr: { x2: c3B.x }, duration: 2.6, ease: "power2.inOut" }, 42.6)
+      tl.to("#ch8-dot-pog", { attr: { cx: c3Pog.x }, duration: 2.6, ease: "power2.inOut" }, 42.6)
+      tl.to(
+        c3State,
+        {
+          snb: DATA ? DATA.finale.classIII.snb.value : 84.4,
+          anb: DATA ? DATA.finale.classIII.anb.value : -3.97,
+          duration: 2.6,
+          ease: "power2.inOut",
+          onUpdate: function () {
+            if (pill) {
+              pill.textContent =
+                "CLASS III MORPH · SNA 80.43° · SNB " +
+                c3State.snb.toFixed(2) +
+                "° · ANB " +
+                c3State.anb.toFixed(2) +
+                "°"
+            }
+          },
+        },
+        42.6,
+      )
+
+      // Return smoothly to baseline at t=50..52s
+      tl.to("#ch8-dot-b", { attr: { cx: baseB.x }, duration: 1.8, ease: "power2.inOut" }, 50.0)
+      tl.to("#ch8-ring-b", { attr: { cx: baseB.x }, duration: 1.8, ease: "power2.inOut" }, 50.0)
+      tl.to("#ch8-ray-nb", { attr: { x2: baseB.x }, duration: 1.8, ease: "power2.inOut" }, 50.0)
+      tl.to("#ch8-dot-pog", { attr: { cx: basePog.x }, duration: 1.8, ease: "power2.inOut" }, 50.0)
+      tl.to("#ch8-beat2-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 52.5)
+
+      // Beat 3 (53..75s): Finale Summary
+      tl.fromTo(
+        "#ch8-beat3-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        53.1,
+      )
+      ;["#ch8-s1", "#ch8-s2", "#ch8-s3", "#ch8-s4", "#ch8-s5", "#ch8-s6"].forEach((sel, idx) => {
+        tl.fromTo(sel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 54.5 + idx * 1.8)
+      })
+      tl.fromTo("#ch8-final-line", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 66.5)
+
+      window.__timelines = window.__timelines || {}
+      window.__timelines["ch8-finale"] = tl
+    })()
+  </script>
+</template>

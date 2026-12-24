@@ -1,21 +1,17 @@
 {
   "name": "@ceph/algorithms",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./constants": "./src/constants/planes.ts",
-    "./table-data": "./src/table-data/index.ts",
-    "./table-data/*": "./src/table-data/*.json"
+    ".": "./src/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit"
   },
   "dependencies": {
-    "@ceph/canvas-kit": "workspace:*",
-    "@ceph/shared": "workspace:*"
+    "@ceph/canvas-kit": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

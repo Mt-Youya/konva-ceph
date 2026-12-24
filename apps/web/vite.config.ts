@@ -80,6 +80,11 @@ export default defineConfig({
               test: /packages[/\\]algorithms[/\\]/,
               priority: 10,
             },
+            {
+              name: "explainer",
+              test: /packages[/\\]explainer[/\\]/,
+              priority: 9,
+            },
           ],
         },
         assetFileNames: (chunkInfo) => {

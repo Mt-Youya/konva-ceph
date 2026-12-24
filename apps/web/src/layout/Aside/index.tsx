@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react"
 
 import { useCephDataStore } from "@/stores"
-import { ANALYSIS_METHODS } from "@ceph/algorithms"
+import { defaultCephEngine } from "@ceph/algorithms"
 import type { MethodId } from "@ceph/algorithms"
 import {
   cn,
@@ -18,9 +18,10 @@ import AsideTable from "./components/AsideTable"
 function Aside() {
   const algorithmWay = useCephDataStore((s) => s.algorithmWay)
   const setAlgorithmWay = useCephDataStore((s) => s.setAlgorithmWay)
+  const methods = defaultCephEngine.listMethods()
 
   function handleSelect(key: MethodId) {
-    const target = ANALYSIS_METHODS.find((item) => item.id === key)
+    const target = methods.find((item) => item.id === key)
     if (target) setAlgorithmWay({ label: target.label, key: target.id })
   }
 
@@ -42,7 +43,7 @@ function Aside() {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuGroup>
-              {ANALYSIS_METHODS.map((item) => (
+              {methods.map((item) => (
                 <DropdownMenuItem
                   key={item.id}
                   className={cn(item.id === algorithmWay.key && "bg-accent text-accent-foreground")}

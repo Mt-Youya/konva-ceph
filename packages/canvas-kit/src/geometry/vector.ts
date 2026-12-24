@@ -1,6 +1,5 @@
-import type { IPoint } from "@ceph/shared/types"
-
 import { EPSILON, radToDeg } from "./constants"
+import type { Point2D } from "./constants"
 
 const { abs, acos, max, min, sqrt } = Math
 
@@ -10,7 +9,7 @@ export type SegmentPosition = "before" | "on" | "after"
 /**
  * Midpoint of two 2D points.
  */
-export function midpoint(a: IPoint, b: IPoint): IPoint {
+export function midpoint(a: Point2D, b: Point2D): Point2D {
   return {
     x: (a.x + b.x) / 2,
     y: (a.y + b.y) / 2,
@@ -20,7 +19,7 @@ export function midpoint(a: IPoint, b: IPoint): IPoint {
 /**
  * Euclidean distance between two 2D points.
  */
-export function distanceBetweenPoints(pa: IPoint, pb: IPoint): number {
+export function distanceBetweenPoints(pa: Point2D, pb: Point2D): number {
   const dx = pb.x - pa.x
   const dy = pb.y - pa.y
   return sqrt(dx * dx + dy * dy)
@@ -30,7 +29,7 @@ export function distanceBetweenPoints(pa: IPoint, pb: IPoint): number {
  * Unsigned angle in degrees [0, 180] between directed vectors (p1 -> p2) and (p3 -> p4).
  * Returns 0 if either vector is degenerate (length < EPSILON).
  */
-export function vectorAngleDeg(p1: IPoint, p2: IPoint, p3: IPoint, p4: IPoint): number {
+export function vectorAngleDeg(p1: Point2D, p2: Point2D, p3: Point2D, p4: Point2D): number {
   const vax = p2.x - p1.x
   const vay = p2.y - p1.y
   const vbx = p4.x - p3.x
@@ -51,7 +50,7 @@ export function vectorAngleDeg(p1: IPoint, p2: IPoint, p3: IPoint, p4: IPoint): 
  * Classifies point P relative to directed vector Pa -> Pb using the 2D cross product.
  * Returns "left", "right", or "collinear" (within EPSILON).
  */
-export function pointSideOfVector(p: IPoint, pa: IPoint, pb: IPoint): PointSide {
+export function pointSideOfVector(p: Point2D, pa: Point2D, pb: Point2D): PointSide {
   const crossProduct = (pb.x - p.x) * (pa.y - p.y) - (pb.y - p.y) * (pa.x - p.x)
   if (crossProduct > EPSILON) return "left"
   if (crossProduct < -EPSILON) return "right"
@@ -66,7 +65,7 @@ export function pointSideOfVector(p: IPoint, pa: IPoint, pb: IPoint): PointSide 
  *
  * Returns `null` if Pa and Pb coincide.
  */
-export function pointPositionOnSegment(p: IPoint, pa: IPoint, pb: IPoint): SegmentPosition | null {
+export function pointPositionOnSegment(p: Point2D, pa: Point2D, pb: Point2D): SegmentPosition | null {
   if (abs(pa.x - pb.x) < EPSILON && abs(pa.y - pb.y) < EPSILON) {
     return null
   }

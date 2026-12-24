@@ -18,8 +18,8 @@ function BezierLine({ scale }: BezierLineProps) {
   const scaleX = useCanvasViewStore((s) => s.scaleX)
 
   const pointList = useCephDataStore((s) => s.pointList)
-  const unitLength = useCephDataStore((s) => s.unitLength)
-  const setUnitLength = useCephDataStore((s) => s.setUnitLength)
+  const referenceMm = useCephDataStore((s) => s.referenceMm)
+  const setReferenceMm = useCephDataStore((s) => s.setReferenceMm)
   const updateLandmark = useCephDataStore((s) => s.updateLandmark)
   const commitLandmarkDrag = useCephDataStore((s) => s.commitLandmarkDrag)
 
@@ -43,8 +43,8 @@ function BezierLine({ scale }: BezierLineProps) {
           ruler2={rulerPair.ruler2}
           scale={scale}
           scaleX={scaleX}
-          unitLength={unitLength}
-          onUnitLengthChange={setUnitLength}
+          referenceMm={referenceMm}
+          onReferenceMmChange={setReferenceMm}
         />
       )}
       <Group>

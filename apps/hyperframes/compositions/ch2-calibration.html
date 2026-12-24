@@ -1,0 +1,866 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
+    }
+    .ch2-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 28% 45%, #0c2620 0%, #070b14 70%);
+    }
+    .ch2-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ch2-z1 {
+      z-index: 1;
+    }
+    .ch2-z3 {
+      z-index: 3;
+    }
+
+    .ch2-header {
+      position: absolute;
+      top: 108px;
+      left: 192px;
+      width: 1536px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.32);
+      padding-bottom: 12px;
+    }
+    .ch2-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ch2-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ch2-progress-wrap {
+      width: 300px;
+      text-align: right;
+    }
+    .ch2-progress-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .ch2-progress-track {
+      width: 300px;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .ch2-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #34d399;
+      border-radius: 999px;
+    }
+
+    .ch2-left-card {
+      position: absolute;
+      top: 202px;
+      left: 192px;
+      width: 756px;
+      height: 636px;
+      border-radius: 18px;
+      background: #0b1522;
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      overflow: hidden;
+    }
+    .ch2-card-tag {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6ee7b7;
+      background: rgba(7, 11, 20, 0.88);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .ch2-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+
+    .ch2-right-panel {
+      position: absolute;
+      top: 202px;
+      left: 980px;
+      width: 748px;
+      height: 636px;
+    }
+    .ch2-panel-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ch2-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #34d399;
+      margin-bottom: 8px;
+    }
+    .ch2-heading {
+      font-size: 26px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .ch2-desc {
+      font-size: 17px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .ch2-formula-box {
+      margin-top: 18px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: #131e33;
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #6ee7b7;
+      text-align: center;
+    }
+    .ch2-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .ch2-box-bad {
+      background: rgba(127, 29, 29, 0.25);
+      border: 1px solid rgba(251, 113, 133, 0.48);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .ch2-box-good {
+      background: rgba(6, 78, 59, 0.28);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .ch2-box-title-bad {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fda4af;
+      margin-bottom: 6px;
+    }
+    .ch2-box-title-good {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+    }
+    .ch2-box-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .ch2-box-sub {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .ch2-mode-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .ch2-mode-pill {
+      background: #131e33;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .ch2-mode-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+    }
+    .ch2-mode-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .ch2-sweep-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .ch2-sweep-table th {
+      text-align: left;
+      font-size: 13px;
+      color: #94a3b8;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .ch2-sweep-table td {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .ch2-sweep-row {
+      background: #131e33;
+    }
+    .ch2-td-emerald {
+      color: #6ee7b7;
+    }
+    .ch2-td-cyan {
+      color: #7dd3fc;
+    }
+    .ch2-td-amber {
+      color: #fde68a;
+    }
+    .ch2-footer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="ch2-calibration" data-width="1920" data-height="1080">
+    <div class="ch2-bg" data-layout-ignore>
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <pattern id="ch2-grid-pat" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#ch2-grid-pat)" />
+      </svg>
+    </div>
+
+    <div id="ch2-stage" class="clip ch2-layer ch2-z1" data-start="0" data-duration="80">
+      <div id="ch2-header-inner" class="ch2-header">
+        <div>
+          <span class="ch2-kicker">CH 02 / 08 · calibration/index.ts</span>
+          <h1 class="ch2-title">一把尺定乾坤：像素如何变成毫米</h1>
+        </div>
+        <div class="ch2-progress-wrap">
+          <div class="ch2-progress-label">01:15 — 02:35 · CALIBRATION</div>
+          <div class="ch2-progress-track">
+            <div id="ch2-progress-fill" class="ch2-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ch2-left-wrap" class="ch2-left-card">
+        <svg id="ch2-svg" viewBox="0 0 756 636" width="756" height="636" aria-hidden="true">
+          <defs>
+            <pattern id="ch2-svg-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.8" opacity="0.6" />
+            </pattern>
+          </defs>
+          <rect width="756" height="636" fill="url(#ch2-svg-grid)" />
+
+          <!-- Subtle skull context on left -->
+          <g
+            id="ch2-skull-ctx"
+            transform="translate(-140, 20) scale(0.86)"
+            opacity="0.55"
+            fill="none"
+            stroke-linecap="round"
+          ></g>
+
+          <!-- Real ruler highlight (0..19s & 60..80s) -->
+          <g id="ch2-ruler-group">
+            <rect
+              x="448"
+              y="96"
+              width="256"
+              height="456"
+              rx="14"
+              fill="#0f172a"
+              stroke="#34d399"
+              stroke-opacity="0.45"
+              stroke-width="1.5"
+            />
+            <text
+              x="470"
+              y="132"
+              fill="#6ee7b7"
+              font-size="15"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              PHYSICAL RULER
+            </text>
+            <line
+              id="ch2-ruler-bar"
+              class="ch2-draw"
+              pathLength="100"
+              x1="518"
+              y1="168"
+              x2="518"
+              y2="490"
+              stroke="#34d399"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <circle cx="518" cy="168" r="9" fill="#34d399" stroke="#070b14" stroke-width="2" />
+            <circle cx="518" cy="490" r="9" fill="#34d399" stroke="#070b14" stroke-width="2" />
+            <text
+              x="538"
+              y="174"
+              fill="#f8fafc"
+              font-size="15"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              ruler2 (693, 188)
+            </text>
+            <text
+              x="538"
+              y="495"
+              fill="#f8fafc"
+              font-size="15"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              ruler1 (693, 221)
+            </text>
+            <text
+              id="ch2-ruler-val"
+              x="538"
+              y="334"
+              fill="#6ee7b7"
+              font-size="22"
+              font-weight="800"
+              font-family="JetBrains Mono, monospace"
+            >
+              10 mm
+            </text>
+            <text
+              id="ch2-ruler-factor"
+              x="538"
+              y="362"
+              fill="#cbd5e1"
+              font-size="14"
+              font-family="JetBrains Mono, monospace"
+            >
+              0.2831 mm/px
+            </text>
+          </g>
+
+          <!-- Tilted 30° Pythagorean Right Triangle Overlay (19..40s) -->
+          <g id="ch2-tilt-group">
+            <rect
+              x="34"
+              y="96"
+              width="688"
+              height="456"
+              rx="14"
+              fill="#0d1728"
+              stroke="#34d399"
+              stroke-opacity="0.55"
+              stroke-width="1.5"
+            />
+            <text
+              x="64"
+              y="138"
+              fill="#6ee7b7"
+              font-size="16"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              30° TILTED RULER · PYTHAGOREAN PROOF
+            </text>
+            <!-- Vertical projection |dy| (wrong naive method) -->
+            <line
+              id="ch2-tri-dy"
+              class="ch2-draw"
+              pathLength="100"
+              x1="230"
+              y1="195"
+              x2="230"
+              y2="485"
+              stroke="#fb7185"
+              stroke-width="4"
+              stroke-dasharray="10 6"
+            />
+            <!-- Horizontal projection |dx| -->
+            <line
+              id="ch2-tri-dx"
+              class="ch2-draw"
+              pathLength="100"
+              x1="230"
+              y1="485"
+              x2="398"
+              y2="485"
+              stroke="#94a3b8"
+              stroke-width="3"
+            />
+            <!-- True Euclidean Hypotenuse -->
+            <line
+              id="ch2-tri-hyp"
+              class="ch2-draw"
+              pathLength="100"
+              x1="230"
+              y1="195"
+              x2="398"
+              y2="485"
+              stroke="#34d399"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <rect x="230" y="463" width="22" height="22" fill="none" stroke="#94a3b8" stroke-width="2" />
+            <circle cx="230" cy="195" r="8" fill="#34d399" />
+            <circle cx="398" cy="485" r="8" fill="#34d399" />
+            <text
+              x="72"
+              y="346"
+              fill="#fda4af"
+              font-size="16"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              旧 |Δy| = 109.12 px
+            </text>
+            <text x="72" y="370" fill="#fda4af" font-size="14" font-family="JetBrains Mono, monospace">
+              系统偏大 +15.4%
+            </text>
+            <text
+              x="275"
+              y="514"
+              fill="#cbd5e1"
+              font-size="15"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              Δx = 63.00 px
+            </text>
+            <text
+              x="372"
+              y="312"
+              fill="#6ee7b7"
+              font-size="19"
+              font-weight="800"
+              font-family="JetBrains Mono, monospace"
+            >
+              √(Δx² + Δy²) = 126.00 px
+            </text>
+            <text x="372" y="340" fill="#e2e8f0" font-size="15" font-family="JetBrains Mono, monospace">
+              30° 倾斜零误差
+            </text>
+          </g>
+
+          <!-- Linear Scaling Bar Graph (60..80s) -->
+          <g id="ch2-bars-group">
+            <rect
+              x="34"
+              y="96"
+              width="688"
+              height="456"
+              rx="14"
+              fill="#0d1728"
+              stroke="#34d399"
+              stroke-opacity="0.55"
+              stroke-width="1.5"
+            />
+            <text
+              x="64"
+              y="138"
+              fill="#6ee7b7"
+              font-size="16"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              LINEAR SWEEP · Ptm-A (mm) vs SNA (°)
+            </text>
+            <g font-family="JetBrains Mono, monospace" font-size="14" fill="#cbd5e1">
+              <text x="64" y="218">5 mm</text>
+              <text x="64" y="294">10 mm</text>
+              <text x="64" y="370">15 mm</text>
+              <text x="64" y="446">20 mm</text>
+            </g>
+            <rect x="145" y="196" width="430" height="32" rx="6" fill="#1e293b" />
+            <rect id="ch2-bar-5" x="145" y="196" width="108" height="32" rx="6" fill="#34d399" />
+            <text
+              id="ch2-bar-lbl-5"
+              x="590"
+              y="218"
+              fill="#6ee7b7"
+              font-size="16"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              17.86 mm
+            </text>
+
+            <rect x="145" y="272" width="430" height="32" rx="6" fill="#1e293b" />
+            <rect id="ch2-bar-10" x="145" y="272" width="215" height="32" rx="6" fill="#34d399" />
+            <text
+              id="ch2-bar-lbl-10"
+              x="590"
+              y="294"
+              fill="#6ee7b7"
+              font-size="16"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              35.72 mm
+            </text>
+
+            <rect x="145" y="348" width="430" height="32" rx="6" fill="#1e293b" />
+            <rect id="ch2-bar-15" x="145" y="348" width="322" height="32" rx="6" fill="#34d399" />
+            <text
+              id="ch2-bar-lbl-15"
+              x="590"
+              y="370"
+              fill="#6ee7b7"
+              font-size="16"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              53.58 mm
+            </text>
+
+            <rect x="145" y="424" width="430" height="32" rx="6" fill="#1e293b" />
+            <rect id="ch2-bar-20" x="145" y="424" width="430" height="32" rx="6" fill="#34d399" />
+            <text
+              id="ch2-bar-lbl-20"
+              x="590"
+              y="446"
+              fill="#6ee7b7"
+              font-size="16"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              71.44 mm
+            </text>
+
+            <text
+              x="64"
+              y="514"
+              fill="#fde68a"
+              font-size="15"
+              font-weight="700"
+              font-family="JetBrains Mono, monospace"
+            >
+              ANGLE &amp; RATIO LOCKED · SNA = 80.43° · S-Go/N-Me = 68.08%
+            </text>
+          </g>
+        </svg>
+        <div class="ch2-card-tag">PHYSICAL SCALE · mmPerPx ENGINE</div>
+      </div>
+    </div>
+
+    <!-- Beat 1 (0..19s): Pixels vs Millimeters -->
+    <div id="ch2-beat1" class="clip ch2-layer ch2-z3" data-start="0" data-duration="19">
+      <div id="ch2-beat1-inner" class="ch2-right-panel">
+        <div class="ch2-panel-card">
+          <div>
+            <div class="ch2-eyebrow">STEP 01 · 地图必须先看比例尺</div>
+            <h2 class="ch2-heading">屏幕距离是像素，真实骨骼是毫米</h2>
+            <p class="ch2-desc">
+              不同 X 光设备的成像放大率各不相同。拍片时放置在颌面旁的金属标尺对应 ruler1 与 ruler2，医生通过 5 / 10 / 15
+              / 20 mm 四个刻度档位锁定物理比例。
+            </p>
+            <div class="ch2-formula-box">mm = px × mmPerPx</div>
+            <div class="ch2-compare-grid">
+              <div class="ch2-box-good">
+                <div class="ch2-box-title-good">SAMPLE BASELINE</div>
+                <div id="ch2-base-factor" class="ch2-box-val">0.2831</div>
+                <div class="ch2-box-sub">基准换算因子 (mm/px @ 10mm)</div>
+              </div>
+              <div class="ch2-box-good">
+                <div class="ch2-box-title-good">RULER SPAN</div>
+                <div id="ch2-ruler-px" class="ch2-box-val">33.0 px</div>
+                <div class="ch2-box-sub">sample-ceph.json 实测标尺跨度</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch2-footer">FOUR PRESET TICKS · 5 mm · 10 mm · 15 mm · 20 mm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2 (19..40s): Tilted Ruler & Pythagorean Theorem -->
+    <div id="ch2-beat2" class="clip ch2-layer ch2-z3" data-start="19" data-duration="21">
+      <div id="ch2-beat2-inner" class="ch2-right-panel">
+        <div class="ch2-panel-card">
+          <div>
+            <div class="ch2-eyebrow">STEP 02 · 根治斜置标尺失真</div>
+            <h2 class="ch2-heading">初中勾股定理替代脆弱的纵坐标差 |y2 − y1|</h2>
+            <p class="ch2-desc">
+              当患者旁金属尺倾斜 30° 时，旧代码仅取竖直高度差会把 126 px 误判为 109.12
+              px，导致全表毫米测量全部系统性虚高 15.4%。
+            </p>
+            <div class="ch2-formula-box">distPx = √((x2 − x1)² + (y2 − y1)²)</div>
+            <div class="ch2-compare-grid">
+              <div class="ch2-box-bad">
+                <div class="ch2-box-title-bad">LEGACY |y2 − y1|</div>
+                <div class="ch2-box-val">+15.4%</div>
+                <div class="ch2-box-sub">30° 倾斜时 mmPerPx 偏大，正畸方案整体失真</div>
+              </div>
+              <div class="ch2-box-good">
+                <div class="ch2-box-title-good">EUCLIDEAN HYPOT</div>
+                <div class="ch2-box-val">0.00%</div>
+                <div class="ch2-box-sub">任意旋转角度精准换算，零点退化自动拦截</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch2-footer">calibrationFromRuler · Math.hypot(dx, dy)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3 (40..60s): Double-Scaling Bug vs ResolvedCalibration -->
+    <div id="ch2-beat3" class="clip ch2-layer ch2-z3" data-start="40" data-duration="20">
+      <div id="ch2-beat3-inner" class="ch2-right-panel">
+        <div class="ch2-panel-card">
+          <div>
+            <div class="ch2-eyebrow">STEP 03 · 消除隐藏的双重缩放 Bug</div>
+            <h2 class="ch2-heading">单一权威 ResolvedCalibration 彻底收口</h2>
+            <div class="ch2-compare-grid">
+              <div class="ch2-box-bad">
+                <div class="ch2-box-title-bad">旧架构 · DOUBLE SCALING</div>
+                <div class="ch2-box-val">2× × 2× = 4×</div>
+                <div class="ch2-box-sub">切到 20mm 再拖标尺，rulerScaling 与 unitLength 重复相乘！</div>
+              </div>
+              <div class="ch2-box-good">
+                <div class="ch2-box-title-good">新架构 · SINGLE FACTOR</div>
+                <div class="ch2-box-val">1× mmPerPx</div>
+                <div class="ch2-box-sub">只保留唯一不可变 mmPerPx，表格/导出/测距完全同源</div>
+              </div>
+            </div>
+            <div class="ch2-mode-row">
+              <div class="ch2-mode-pill">
+                <div class="ch2-mode-name">fallback</div>
+                <div class="ch2-mode-desc">后端基线缩放兜底，兼容历史数据</div>
+              </div>
+              <div class="ch2-mode-pill">
+                <div class="ch2-mode-name">ruler</div>
+                <div class="ch2-mode-desc">实时读取 ruler1/ruler2 欧氏长度</div>
+              </div>
+              <div class="ch2-mode-pill">
+                <div class="ch2-mode-name">direct</div>
+                <div class="ch2-mode-desc">单测与无头流水线直传 mmPerPx</div>
+              </div>
+            </div>
+          </div>
+          <div class="ch2-footer">ONLY ROUND AT DISPLAY BOUNDARY · ZERO DOUBLE-ROUNDING DRIFT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 4 (60..80s): Live 5/10/15/20mm Sweep Readout -->
+    <div id="ch2-beat4" class="clip ch2-layer ch2-z3" data-start="60" data-duration="20">
+      <div id="ch2-beat4-inner" class="ch2-right-panel">
+        <div class="ch2-panel-card">
+          <div>
+            <div class="ch2-eyebrow">STEP 04 · O(N) 极速线性切档验证</div>
+            <h2 class="ch2-heading">长度线性缩放，角度与比例纹丝不动</h2>
+            <table class="ch2-sweep-table">
+              <thead>
+                <tr>
+                  <th>刻度档</th>
+                  <th>mmPerPx</th>
+                  <th>Ptm-A</th>
+                  <th>S-N</th>
+                  <th>SNA</th>
+                  <th>S-Go/N-Me</th>
+                </tr>
+              </thead>
+              <tbody id="ch2-sweep-tbody"></tbody>
+            </table>
+          </div>
+          <div class="ch2-footer">updateCalibration(snapshot, spec) · ZERO GEOMETRY RECOMPUTATION</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    ;(function () {
+      const DATA = window.CEPH_EXPLAINER_DATA
+      const NS = "http://www.w3.org/2000/svg"
+
+      if (DATA) {
+        const bf = document.getElementById("ch2-base-factor")
+        const rp = document.getElementById("ch2-ruler-px")
+        if (bf) bf.textContent = String(DATA.calibration.baselineMmPerPx)
+        if (rp) rp.textContent = DATA.calibration.rulerPxDist.toFixed(1) + " px"
+
+        const ctx = document.getElementById("ch2-skull-ctx")
+        if (ctx) {
+          ;["softProfile", "cranialBase", "maxilla", "mandible"].forEach((k) => {
+            const pts = DATA.contoursRight[k]
+            if (!pts) return
+            const p = document.createElementNS(NS, "polyline")
+            p.setAttribute("points", pts)
+            p.setAttribute("stroke", k === "softProfile" ? "#fb7185" : "#94a3b8")
+            p.setAttribute("stroke-width", "2.2")
+            ctx.appendChild(p)
+          })
+        }
+
+        const tbody = document.getElementById("ch2-sweep-tbody")
+        if (tbody) {
+          DATA.calibration.sweep.forEach((row, idx) => {
+            const tr = document.createElement("tr")
+            tr.id = "ch2-sw-row-" + idx
+            tr.className = "ch2-sweep-row"
+            tr.innerHTML =
+              "<td>" +
+              row.referenceMm +
+              " mm</td>" +
+              "<td class='ch2-td-emerald'>" +
+              row.mmPerPx.toFixed(4) +
+              "</td>" +
+              "<td class='ch2-td-emerald'>" +
+              row.ptmA.toFixed(2) +
+              " mm</td>" +
+              "<td class='ch2-td-cyan'>" +
+              row.snLength.toFixed(2) +
+              " mm</td>" +
+              "<td class='ch2-td-amber'>" +
+              row.sna.toFixed(2) +
+              "°</td>" +
+              "<td class='ch2-td-amber'>" +
+              row.faceHeightRatio.toFixed(2) +
+              "%</td>"
+            tbody.appendChild(tr)
+          })
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true })
+
+      tl.fromTo(
+        "#ch2-progress-fill",
+        { scaleX: 0, transformOrigin: "0% 50%" },
+        { scaleX: 1, duration: 79.5, ease: "none" },
+        0,
+      )
+      tl.fromTo(
+        "#ch2-header-inner",
+        { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        0.1,
+      )
+      tl.fromTo(
+        "#ch2-left-wrap",
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" },
+        0.2,
+      )
+
+      // Left SVG state 1: Ruler (0..19s & 40..60s)
+      tl.fromTo("#ch2-ruler-group", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.3)
+      tl.to("#ch2-ruler-bar", { strokeDashoffset: 0, autoRound: false, duration: 2.2, ease: "power2.out" }, 1.2)
+      tl.to("#ch2-ruler-group", { opacity: 0, duration: 0.3, ease: "power2.in" }, 18.6)
+
+      // Left SVG state 2: Tilted 30° Triangle (19..40s)
+      tl.fromTo("#ch2-tilt-group", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 19.1)
+      tl.to("#ch2-tri-dy", { strokeDashoffset: 0, autoRound: false, duration: 2.2, ease: "power2.out" }, 20.5)
+      tl.to("#ch2-tri-dx", { strokeDashoffset: 0, autoRound: false, duration: 1.6, ease: "power2.out" }, 24.5)
+      tl.to("#ch2-tri-hyp", { strokeDashoffset: 0, autoRound: false, duration: 2.5, ease: "power3.out" }, 28.5)
+      tl.to("#ch2-tilt-group", { opacity: 0, duration: 0.35, ease: "power2.in" }, 39.5)
+
+      // Left SVG state 3: Ruler returns during ResolvedCalibration (40..60s)
+      tl.fromTo(
+        "#ch2-ruler-group",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.45, ease: "power2.out", immediateRender: false },
+        40.1,
+      )
+      tl.to("#ch2-ruler-group", { opacity: 0, duration: 0.35, ease: "power2.in" }, 59.5)
+
+      // Left SVG state 4: Linear Bar Sweep (60..80s)
+      tl.fromTo("#ch2-bars-group", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 60.1)
+      ;["#ch2-bar-5", "#ch2-bar-10", "#ch2-bar-15", "#ch2-bar-20"].forEach((sel, idx) => {
+        tl.fromTo(
+          sel,
+          { scaleX: 0, transformOrigin: "0% 50%" },
+          { scaleX: 1, duration: 1.8, ease: "power3.out" },
+          61.5 + idx * 3.0,
+        )
+      })
+
+      // Right Beats
+      tl.fromTo("#ch2-beat1-inner", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3)
+      tl.to("#ch2-beat1-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 18.5)
+
+      tl.fromTo(
+        "#ch2-beat2-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        19.1,
+      )
+      tl.to("#ch2-beat2-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 39.5)
+
+      tl.fromTo(
+        "#ch2-beat3-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        40.1,
+      )
+      tl.to("#ch2-beat3-inner", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 59.5)
+
+      tl.fromTo(
+        "#ch2-beat4-inner",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+        60.1,
+      )
+      for (let i = 0; i < 4; i += 1) {
+        tl.fromTo(
+          "#ch2-sw-row-" + i,
+          { opacity: 0, x: 14 },
+          { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+          61.5 + i * 3.0,
+        )
+      }
+
+      window.__timelines = window.__timelines || {}
+      window.__timelines["ch2-calibration"] = tl
+    })()
+  </script>
+</template>

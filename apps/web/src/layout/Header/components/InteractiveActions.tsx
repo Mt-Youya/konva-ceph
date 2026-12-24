@@ -1,4 +1,5 @@
-import { Loader2 } from "lucide-react"
+import { Link } from "@tanstack/react-router"
+import { Loader2, PlayCircle } from "lucide-react"
 import { useState } from "react"
 
 import { angleIcon, distanceIcon, resetIcon } from "@/assets/headers"
@@ -55,9 +56,7 @@ function InteractiveActions() {
   const resetView = useCanvasViewStore((s) => s.resetView)
 
   const pointList = useCephDataStore((s) => s.pointList)
-  const calcAlgorithmsMap = useCephDataStore((s) => s.calcAlgorithmsMap)
-  const unitLength = useCephDataStore((s) => s.unitLength)
-  const rulerScaling = useCephDataStore((s) => s.rulerScaling)
+  const snapshot = useCephDataStore((s) => s.snapshot)
   const restoreSnapshot = useCephDataStore((s) => s.restoreSnapshot)
 
   const { loading, progress, imgUrl, imgType, triggerUpload } = useCephUpload()
@@ -92,9 +91,7 @@ function InteractiveActions() {
     try {
       await exportCephZip({
         pointList,
-        calcAlgorithmsMap,
-        unitLength,
-        rulerScaling,
+        snapshot,
         imgUrl,
         imgType,
       })
@@ -153,6 +150,13 @@ function InteractiveActions() {
             {downloading && <Loader2 className="animate-spin" data-icon="inline-start" />}
             <span> 下载 </span>
           </Button>
+          <Link
+            to="/demo"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-primary/50 bg-primary/10 px-3 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
+          >
+            <PlayCircle className="size-4" />
+            <span>原理动画</span>
+          </Link>
         </div>
       </div>
 

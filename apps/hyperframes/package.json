@@ -1,0 +1,14 @@
+{
+  "name": "@ceph/hyperframes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "build": "node scripts/build-data.mjs",
+    "typecheck": "node --check scripts/build-data.mjs",
+    "check": "pnpm dlx hyperframes check --json",
+    "preview": "pnpm dlx hyperframes preview",
+    "render": "pnpm dlx hyperframes render"
+  }
+}

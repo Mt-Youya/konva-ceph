@@ -36,5 +36,5 @@
     "sortScripts": false
   },
   "jsdoc": false,
-  "ignorePatterns": ["**/*.md", "**/routeTree.gen.ts", "**/dist/**", ".scratch/**"]
+  "ignorePatterns": ["**/*.md", "**/routeTree.gen.ts", "**/dist/**", ".scratch/**", ".agents/*", ".claude/*"]
 }

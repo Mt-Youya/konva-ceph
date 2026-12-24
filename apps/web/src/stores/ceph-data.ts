@@ -1,8 +1,9 @@
 import { create } from "zustand"
 
-import { computeRulerScaling, evaluateAllMethods, evaluateByLandmark } from "@ceph/algorithms"
+import { calibrationFromBaseline, DEFAULT_REFERENCE_MM, defaultCephEngine } from "@ceph/algorithms"
+import type { AnalysisSnapshot } from "@ceph/algorithms"
 
-import type { AlgorithmEvaluationMap, IAlgorithmWay, IPointItem } from "./types"
+import type { IAlgorithmWay, IPointItem } from "./types"
 
 export const DEFAULT_ALGORITHM_WAY: IAlgorithmWay = {
   label: "华西分析法",
@@ -12,22 +13,19 @@ export const DEFAULT_ALGORITHM_WAY: IAlgorithmWay = {
 export interface CephDataState {
   pointList: IPointItem[]
   lineList: number[][]
-  rulerScaling: number
-  unitLength: number
+  referenceMm: number
   algorithmWay: IAlgorithmWay
-  calcAlgorithmsMap: AlgorithmEvaluationMap | null
+  snapshot: AnalysisSnapshot | null
   cachePoints: IPointItem[]
-  cacheRulerScaling: number
-  cacheAlgorithmsMap: AlgorithmEvaluationMap | null
+  cacheSnapshot: AnalysisSnapshot | null
 }
 
 export interface CephDataActions {
   setPointList: (pointList: IPointItem[]) => void
   setLineList: (lineList: number[][]) => void
-  setRulerScaling: (rulerScaling: number) => void
-  setUnitLength: (unitLength: number) => void
+  setReferenceMm: (referenceMm: number) => void
   setAlgorithmWay: (algorithmWay: IAlgorithmWay) => void
-  initializeAnalysis: (points: IPointItem[], rulerScaling: number) => void
+  initializeAnalysis: (points: IPointItem[], rawRulerScaling: number) => void
   updateLandmark: (index: number, x: number, y: number) => void
   commitLandmarkDrag: (name: string) => void
   setLandmarkByName: (name: string, x: number, y: number) => void
@@ -40,39 +38,51 @@ export type CephDataStore = CephDataState & CephDataActions
 const initialCephDataState: CephDataState = {
   pointList: [],
   lineList: [],
-  rulerScaling: 1,
-  unitLength: 1,
+  referenceMm: DEFAULT_REFERENCE_MM,
   algorithmWay: DEFAULT_ALGORITHM_WAY,
-  calcAlgorithmsMap: null,
+  snapshot: null,
   cachePoints: [],
-  cacheRulerScaling: 1,
-  cacheAlgorithmsMap: null,
+  cacheSnapshot: null,
 }
 
 export const useCephDataStore = create<CephDataStore>((set, get) => ({
   ...initialCephDataState,
   setPointList: (pointList) => set({ pointList }),
   setLineList: (lineList) => set({ lineList }),
-  setRulerScaling: (rulerScaling) => set({ rulerScaling }),
-  setUnitLength: (unitLength) => set({ unitLength }),
   setAlgorithmWay: (algorithmWay) => set({ algorithmWay }),
 
+  setReferenceMm: (referenceMm) => {
+    const { snapshot } = get()
+    if (!snapshot) {
+      set({ referenceMm })
+      return
+    }
+    const nextSnapshot = defaultCephEngine.updateCalibration(snapshot, {
+      ...snapshot.calibrationSpec,
+      referenceMm,
+    })
+    set({
+      referenceMm: nextSnapshot.calibration.referenceMm,
+      snapshot: nextSnapshot,
+    })
+  },
+
   initializeAnalysis: (points, rawRulerScaling) => {
-    const absScaling = Math.abs(rawRulerScaling)
     const floorPoints: IPointItem[] = points.map(({ name, gps }) => ({
       name,
       gps: [Math.floor(gps[0]), Math.floor(gps[1])],
     }))
-    const evaluated = evaluateAllMethods(floorPoints, absScaling)
+    const snapshot = defaultCephEngine.evaluate({
+      points: floorPoints,
+      calibration: calibrationFromBaseline(Math.abs(rawRulerScaling), DEFAULT_REFERENCE_MM),
+    })
     set({
       pointList: floorPoints,
-      rulerScaling: absScaling,
-      unitLength: 1,
+      referenceMm: DEFAULT_REFERENCE_MM,
       algorithmWay: DEFAULT_ALGORITHM_WAY,
-      calcAlgorithmsMap: evaluated,
+      snapshot,
       cachePoints: floorPoints,
-      cacheRulerScaling: absScaling,
-      cacheAlgorithmsMap: evaluated,
+      cacheSnapshot: snapshot,
     })
   },
 
@@ -88,14 +98,15 @@ export const useCephDataStore = create<CephDataStore>((set, get) => ({
   },
 
   commitLandmarkDrag: (name) => {
-    const { pointList, unitLength, rulerScaling, calcAlgorithmsMap } = get()
-    const nextRulerScaling =
-      name === "ruler1" || name === "ruler2" ? computeRulerScaling(pointList, unitLength) : rulerScaling
-    const nextMap = evaluateByLandmark(pointList, name, nextRulerScaling, calcAlgorithmsMap)
-    set({
-      rulerScaling: nextRulerScaling,
-      calcAlgorithmsMap: nextMap,
+    const { pointList, snapshot } = get()
+    if (!snapshot) return
+    const target = pointList.find((item) => item.name === name)
+    if (!target) return
+    const nextSnapshot = defaultCephEngine.updateLandmark(snapshot, name, {
+      x: target.gps[0],
+      y: target.gps[1],
     })
+    set({ snapshot: nextSnapshot })
   },
 
   setLandmarkByName: (name, x, y) => {
@@ -107,12 +118,11 @@ export const useCephDataStore = create<CephDataStore>((set, get) => ({
   },
 
   restoreSnapshot: () => {
-    const { cachePoints, cacheRulerScaling, cacheAlgorithmsMap } = get()
+    const { cachePoints, cacheSnapshot } = get()
     set({
       pointList: cachePoints,
-      rulerScaling: cacheRulerScaling,
-      unitLength: 1,
-      calcAlgorithmsMap: cacheAlgorithmsMap,
+      snapshot: cacheSnapshot,
+      referenceMm: cacheSnapshot?.calibration.referenceMm ?? DEFAULT_REFERENCE_MM,
       algorithmWay: DEFAULT_ALGORITHM_WAY,
     })
   },

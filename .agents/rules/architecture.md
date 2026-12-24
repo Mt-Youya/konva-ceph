@@ -8,9 +8,9 @@ description: Monorepo 单向依赖边界、Zustand 原子选择器、React 19 / 
 ## 1. 单向依赖边界
 
 - `@ceph/shared`：零内部 `@ceph/*` 依赖。
-- `@ceph/canvas-kit`：仅依赖 `@ceph/shared`（纯几何计算，严禁混入 UI 样式或 `randomUUID`）。
+- `@ceph/canvas-kit`：零内部依赖、零 DOM / Konva 依赖（纯 2D 计算几何内核，严禁混入 UI 样式或 `randomUUID`）。
 - `@ceph/ui`：基于 `@base-ui/react` + Tailwind CSS v4，不依赖业务包。
-- `@ceph/algorithms`：仅依赖 `@ceph/shared` 与 `@ceph/canvas-kit`。
+- `@ceph/algorithms`：仅依赖 `@ceph/canvas-kit`（纯无头 ESM 头影测量引擎，零 DOM / Konva 依赖，内置四层领域本体与编译型 DAG）。
 - `@ceph/web`：应用壳层，可依赖上述所有 workspace 包。
 
 ## 2. 状态分层（Zustand）

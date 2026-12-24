@@ -1,225 +1,264 @@
-import { distanceBetweenPoints, EPSILON, roundTo } from "@ceph/canvas-kit"
-import type { IPoint } from "@ceph/shared/types"
+import { roundTo } from "@ceph/canvas-kit"
 
-import { FORMULAS } from "./formulas"
-import { ANALYSIS_METHOD_IDS, ANALYSIS_METHOD_REGISTRY } from "./methods/registry"
+import { calibrationFromRuler, measureDistanceMm, resolveCalibration } from "./calibration"
+import { CANONICAL_METRICS } from "./catalog"
+import { toCoordinateMap } from "./geometry/primitives"
+import { compileMeasurementGraph } from "./graph/compiler"
+import { evaluateGraph, evaluateGraphIncremental, recalibrateGraph } from "./graph/evaluator"
+import { isLandmarkId, LANDMARK_CATALOG } from "./landmarks/catalog"
+import type { LandmarkId, LandmarkMeta } from "./landmarks/catalog"
+import { BUILT_IN_PROTOCOLS, createProtocolRegistry } from "./protocols/registry"
 import type {
-  AllMethodsEvaluation,
-  LandmarkPoint,
-  MethodEvaluationMap,
+  AnalysisInput,
+  AnalysisMethodMeta,
+  AnalysisSnapshot,
+  CalibrationSpec,
+  EvaluatedMetric,
+  MeasurementExpr,
   MethodId,
-  MetricSpec,
+  MethodReport,
+  MethodReportRow,
+  MetricDisplayValue,
+  MetricNorm,
+  MetricOutcome,
   MetricStatus,
-  MetricUnit,
-  MetricValue,
+  NormativeSetSpec,
+  Point2D,
+  ProtocolSpec,
+  ReportOptions,
+  ResolvedCalibration,
 } from "./types"
 
-export function getMetricUnit(metricKey: string): MetricUnit {
-  if (metricKey.endsWith("&mm")) return "mm"
-  if (metricKey.endsWith("&rate")) return "rate"
-  return "deg"
+export interface CreateEngineOptions {
+  /** Additional custom measurements merged into the compiled DAG alongside the built-in catalog. */
+  readonly customMetrics?: Readonly<Record<string, MeasurementExpr>>
+  /** Additional clinical analysis protocols registered alongside the 13 built-in protocols. */
+  readonly customProtocols?: readonly ProtocolSpec[]
+  /** Optional pluggable population normative datasets (e.g. mixed dentition, gender, ethnic norms). */
+  readonly normSets?: readonly NormativeSetSpec[]
 }
 
-export function buildPointMap(points: readonly LandmarkPoint[]): Map<string, IPoint> {
-  const map = new Map<string, IPoint>()
-  for (const pt of points) {
-    map.set(pt.name, { x: pt.gps[0], y: pt.gps[1] })
-  }
-  return map
+export interface CephAnalysisEngine {
+  evaluate(input: AnalysisInput): AnalysisSnapshot
+  updateLandmark(snapshot: AnalysisSnapshot, landmark: LandmarkId | string, position: Point2D): AnalysisSnapshot
+  updateCalibration(snapshot: AnalysisSnapshot, calibration: CalibrationSpec): AnalysisSnapshot
+  getMethodReport(snapshot: AnalysisSnapshot, methodId: MethodId, options?: ReportOptions): MethodReport
+  getAllMethodReports(snapshot: AnalysisSnapshot, options?: ReportOptions): readonly MethodReport[]
+  measureDistanceMm(a: Point2D, b: Point2D, calibration: ResolvedCalibration): number | null
+  getAffectedMetrics(landmark: LandmarkId): readonly string[]
+  registerProtocol(protocol: ProtocolSpec): void
+  registerNormSet(normSet: NormativeSetSpec): void
+  listMethods(): readonly AnalysisMethodMeta[]
+  listNormSets(): readonly NormativeSetSpec[]
+  getLandmarkCatalog(): Readonly<Record<LandmarkId, LandmarkMeta>>
 }
 
-/**
- * Computes ruler calibration factor (mm per pixel) from landmarks `ruler1` and `ruler2`.
- * Uses true Euclidean distance so tilted calibration rulers remain accurate.
- * Returns 0 if either ruler landmark is missing or coincident.
- */
-export function computeRulerScaling(points: readonly LandmarkPoint[], unitLength: number): number {
-  let r1: IPoint | undefined
-  let r2: IPoint | undefined
-  for (const pt of points) {
-    if (pt.name === "ruler1") r1 = { x: pt.gps[0], y: pt.gps[1] }
-    else if (pt.name === "ruler2") r2 = { x: pt.gps[0], y: pt.gps[1] }
-  }
-  if (!r1 || !r2) return 0
-  const pixelDistance = distanceBetweenPoints(r1, r2)
-  if (pixelDistance < EPSILON) return 0
-  return (unitLength * 10) / pixelDistance
-}
-
-function evaluateDirectMetric(
-  metricKey: string,
-  spec: Extract<MetricSpec, { kind: "direct" }>,
-  pointMap: ReadonlyMap<string, IPoint>,
-  rulerScaling: number,
-): MetricValue {
-  const unit = getMetricUnit(metricKey)
-  if (rulerScaling === 0 && (unit === "mm" || spec.dependsOnRuler)) {
-    return "-"
-  }
-
-  const coords: IPoint[] = []
-  for (const landmark of spec.landmarks) {
-    const pt = pointMap.get(landmark)
-    if (!pt) return "-"
-    coords.push(pt)
-  }
-
-  const raw = FORMULAS[spec.formula](coords)
-  if (!Number.isFinite(raw)) return "-"
-  return roundTo(raw, 2)
-}
-
-/**
- * Evaluates all clinical metrics for a single analysis method.
- * Direct metrics are evaluated first, followed by derived metrics (e.g., ANB = SNA - SNB).
- */
-export function evaluateMethod(
-  methodId: MethodId,
-  points: readonly LandmarkPoint[],
-  rulerScaling = 1,
-): MethodEvaluationMap {
-  const method = ANALYSIS_METHOD_REGISTRY[methodId]
-  const pointMap = buildPointMap(points)
-  const results: MethodEvaluationMap = {}
-  const derivedEntries: Array<[string, Extract<MetricSpec, { kind: "derived" }>]> = []
-
-  for (const [metricKey, spec] of Object.entries(method.metrics)) {
-    if (spec.kind === "direct") {
-      results[metricKey] = evaluateDirectMetric(metricKey, spec, pointMap, rulerScaling)
-    } else {
-      derivedEntries.push([metricKey, spec])
-    }
-  }
-
-  for (const [metricKey, spec] of derivedEntries) {
-    if (rulerScaling === 0 && spec.dependsOnRuler) {
-      results[metricKey] = "-"
-    } else {
-      results[metricKey] = spec.compute(results)
-    }
-  }
-
-  return results
-}
-
-/**
- * Evaluates all 13 clinical analysis methods independently (zero cross-school overwrites).
- */
-export function evaluateAllMethods(points: readonly LandmarkPoint[], rulerScaling = 1): AllMethodsEvaluation {
-  const all = {} as AllMethodsEvaluation
-  for (const methodId of ANALYSIS_METHOD_IDS) {
-    all[methodId] = evaluateMethod(methodId, points, rulerScaling)
-  }
-  return all
-}
-
-/**
- * Returns all metric keys in `methodId` affected when `landmarkName` moves,
- * including downstream derived metrics (e.g., moving S, N, A, or B updates ANB&deg).
- */
-export function getAffectedMetrics(methodId: MethodId, landmarkName: string): string[] {
-  const metrics = ANALYSIS_METHOD_REGISTRY[methodId].metrics
-  const affected = new Set<string>()
-
-  for (const [metricKey, spec] of Object.entries(metrics)) {
-    if (spec.kind === "direct" && spec.landmarks.includes(landmarkName)) {
-      affected.add(metricKey)
-    }
-  }
-
-  for (const [metricKey, spec] of Object.entries(metrics)) {
-    if (spec.kind === "derived" && spec.dependencies.some((dep) => affected.has(dep))) {
-      affected.add(metricKey)
-    }
-  }
-
-  return Array.from(affected)
-}
-
-/**
- * Incrementally recomputes metrics affected by dragging `landmarkName` across all 13 methods.
- * If `landmarkName` is a ruler point (`ruler1`/`ruler2`) or no prior results exist, recomputes all methods.
- */
-export function evaluateByLandmark(
-  points: readonly LandmarkPoint[],
-  landmarkName: string,
-  rulerScaling: number,
-  previous?: AllMethodsEvaluation | null,
-): AllMethodsEvaluation {
-  if (!previous || landmarkName === "ruler1" || landmarkName === "ruler2") {
-    return evaluateAllMethods(points, rulerScaling)
-  }
-
-  const pointMap = buildPointMap(points)
-  const next = {} as AllMethodsEvaluation
-
-  for (const methodId of ANALYSIS_METHOD_IDS) {
-    const affected = getAffectedMetrics(methodId, landmarkName)
-    if (affected.length === 0) {
-      next[methodId] = previous[methodId]
-      continue
-    }
-
-    const methodMetrics = ANALYSIS_METHOD_REGISTRY[methodId].metrics
-    const updated: MethodEvaluationMap = { ...previous[methodId] }
-    const derivedToUpdate: Array<[string, Extract<MetricSpec, { kind: "derived" }>]> = []
-
-    for (const metricKey of affected) {
-      const spec = methodMetrics[metricKey]
-      if (!spec) continue
-      if (spec.kind === "direct") {
-        updated[metricKey] = evaluateDirectMetric(metricKey, spec, pointMap, rulerScaling)
-      } else {
-        derivedToUpdate.push([metricKey, spec])
-      }
-    }
-
-    for (const [metricKey, spec] of derivedToUpdate) {
-      if (rulerScaling === 0 && spec.dependsOnRuler) {
-        updated[metricKey] = "-"
-      } else {
-        updated[metricKey] = spec.compute(updated)
-      }
-    }
-
-    next[methodId] = updated
-  }
-
-  return next
-}
-
-/**
- * Formats a raw evaluated metric value for UI display or CSV export.
- * Only linear metrics (&mm) are scaled by `unitLength * rulerScaling`.
- */
-export function formatMetricValue(
-  rawValue: MetricValue | undefined,
-  metricKey: string,
-  rulerScaling: number,
-  unitLength: number,
-): MetricValue {
-  if (rawValue === undefined || rawValue === "-") return "-"
-  const unit = getMetricUnit(metricKey)
-  if (unit === "mm") {
-    if (rulerScaling === 0) return "-"
-    return roundTo(rawValue * unitLength * rulerScaling, 2)
-  }
-  return roundTo(rawValue, 2)
-}
-
-/**
- * Classifies a displayed clinical metric value against its reference mean ± standard deviation.
- */
-export function evaluateMetricStatus(
-  value: MetricValue,
-  standardValue: number | string,
-  standardDeviation: number | string,
-): MetricStatus {
-  if (value === "-") return "normal"
-  const mean = Number(standardValue)
-  const sd = Number(standardDeviation)
-  if (!Number.isFinite(mean) || !Number.isFinite(sd)) return "normal"
-  if (value > mean + sd) return "up"
-  if (value < mean - sd) return "down"
+function classifyStatus(value: MetricDisplayValue, norm: MetricNorm | null): MetricStatus {
+  if (value === "-" || norm === null) return "normal"
+  if (value > norm.mean + norm.sd) return "up"
+  if (value < norm.mean - norm.sd) return "down"
   return "normal"
 }
+
+function formatOutcomeInterpretation(outcome: MetricOutcome, status: MetricStatus, norm: MetricNorm | null): string {
+  switch (outcome.kind) {
+    case "ok":
+      return norm ? norm.tips[status] : ""
+    case "missing-landmarks":
+      return `缺少标志点: ${outcome.missing.join(", ")}`
+    case "uncalibrated":
+      return "请先校准标尺"
+    case "degenerate":
+      return "几何退化，无法计算"
+    case "unimplemented":
+      return outcome.reason
+  }
+}
+
+function buildReportRow(
+  item: ProtocolSpec["items"][number],
+  evaluated: EvaluatedMetric | undefined,
+  norm: MetricNorm | null,
+  precision: number,
+): MethodReportRow {
+  const outcome: MetricOutcome = evaluated?.outcome ?? {
+    kind: "unimplemented",
+    reason: "未注册测量公式",
+    unit: "deg",
+  }
+
+  const exactValue = outcome.kind === "ok" ? outcome.value : null
+  const value: MetricDisplayValue = exactValue !== null ? roundTo(exactValue, precision) : "-"
+  const status = classifyStatus(value, norm)
+  const standardText = norm ? `${norm.mean} ± ${norm.sd}` : "-"
+  const interpretation = formatOutcomeInterpretation(outcome, status, norm)
+
+  return {
+    key: item.key,
+    metricId: item.metricId,
+    label: item.label,
+    category: item.category,
+    unit: outcome.unit,
+    value,
+    exactValue,
+    outcome,
+    status,
+    norm,
+    standardText,
+    interpretation,
+    tips: norm ? norm.tips : null,
+    ...(evaluated?.overlay ? { overlay: evaluated.overlay } : {}),
+  }
+}
+
+/**
+ * Creates a headless, immutable cephalometric analysis engine backed by a precompiled DAG.
+ * Deduplicates shared measurements across clinical protocols and supports O(|affected|) landmark updates
+ * as well as O(N) recalibration without re-running angular or geometric construction formulas.
+ */
+export function createAnalysisEngine(options: CreateEngineOptions = {}): CephAnalysisEngine {
+  const mergedCatalog: Record<string, MeasurementExpr> = {
+    ...CANONICAL_METRICS,
+    ...options.customMetrics,
+  }
+
+  const graph = compileMeasurementGraph(mergedCatalog)
+  const validMetricIds = new Set(Object.keys(mergedCatalog))
+
+  const protocolRegistry = createProtocolRegistry({
+    protocols: [...BUILT_IN_PROTOCOLS, ...(options.customProtocols ?? [])],
+    normSets: options.normSets,
+    validMetricIds,
+  })
+
+  function evaluate(input: AnalysisInput): AnalysisSnapshot {
+    const coordinates = toCoordinateMap(input.points)
+    const orientation = input.orientation ?? "right"
+    const includeOverlays = input.includeOverlays ?? false
+    const calibrationSpec = input.calibration ?? calibrationFromRuler()
+    const calibration = resolveCalibration(coordinates, calibrationSpec)
+
+    const metrics = evaluateGraph(graph, coordinates, calibration, {
+      orientation,
+      includeOverlays,
+    })
+
+    return {
+      coordinates,
+      orientation,
+      calibrationSpec,
+      calibration,
+      includeOverlays,
+      metrics,
+    }
+  }
+
+  function updateLandmark(
+    snapshot: AnalysisSnapshot,
+    landmark: LandmarkId | string,
+    position: Point2D,
+  ): AnalysisSnapshot {
+    if (!isLandmarkId(landmark)) return snapshot
+
+    const nextCoordinates = {
+      ...snapshot.coordinates,
+      [landmark]: { x: position.x, y: position.y },
+    }
+
+    if (landmark === "ruler1" || landmark === "ruler2") {
+      const nextSpec: CalibrationSpec = {
+        mode: "ruler",
+        referenceMm: snapshot.calibrationSpec.referenceMm,
+      }
+      const nextCalibration = resolveCalibration(nextCoordinates, nextSpec)
+      const nextMetrics = recalibrateGraph(graph, snapshot.metrics, nextCalibration)
+      return {
+        ...snapshot,
+        coordinates: nextCoordinates,
+        calibrationSpec: nextSpec,
+        calibration: nextCalibration,
+        metrics: nextMetrics,
+      }
+    }
+
+    const nextMetrics = evaluateGraphIncremental(
+      graph,
+      snapshot.metrics,
+      nextCoordinates,
+      landmark,
+      snapshot.calibration,
+      {
+        orientation: snapshot.orientation,
+        includeOverlays: snapshot.includeOverlays,
+      },
+    )
+
+    return {
+      ...snapshot,
+      coordinates: nextCoordinates,
+      metrics: nextMetrics,
+    }
+  }
+
+  function updateCalibration(snapshot: AnalysisSnapshot, calibrationSpec: CalibrationSpec): AnalysisSnapshot {
+    const nextCalibration = resolveCalibration(snapshot.coordinates, calibrationSpec)
+    const nextMetrics = recalibrateGraph(graph, snapshot.metrics, nextCalibration)
+    return {
+      ...snapshot,
+      calibrationSpec,
+      calibration: nextCalibration,
+      metrics: nextMetrics,
+    }
+  }
+
+  function getMethodReport(
+    snapshot: AnalysisSnapshot,
+    methodId: MethodId,
+    reportOptions: ReportOptions = {},
+  ): MethodReport {
+    const protocol = protocolRegistry.getOrThrow(methodId)
+    const precision = reportOptions.precision ?? 2
+    const normSetId = reportOptions.normSetId ?? null
+
+    const rows = protocol.items.map((item) => {
+      const evaluated = snapshot.metrics[item.metricId]
+      const norm = protocolRegistry.resolveNorm(methodId, item, reportOptions.normSetId)
+      return buildReportRow(item, evaluated, norm, precision)
+    })
+
+    return {
+      methodId: protocol.id,
+      label: protocol.label,
+      exportLabel: protocol.exportLabel,
+      normSetId,
+      calibration: snapshot.calibration,
+      rows,
+    }
+  }
+
+  function getAllMethodReports(snapshot: AnalysisSnapshot, reportOptions: ReportOptions = {}): readonly MethodReport[] {
+    return protocolRegistry.list().map((meta) => getMethodReport(snapshot, meta.id, reportOptions))
+  }
+
+  function getAffectedMetrics(landmark: LandmarkId): readonly string[] {
+    return graph.landmarkDependents.get(landmark) ?? []
+  }
+
+  return {
+    evaluate,
+    updateLandmark,
+    updateCalibration,
+    getMethodReport,
+    getAllMethodReports,
+    measureDistanceMm,
+    getAffectedMetrics,
+    registerProtocol: (protocol) => protocolRegistry.register(protocol),
+    registerNormSet: (normSet) => protocolRegistry.registerNormSet(normSet),
+    listMethods: () => protocolRegistry.list(),
+    listNormSets: () => protocolRegistry.listNormSets(),
+    getLandmarkCatalog: () => LANDMARK_CATALOG,
+  }
+}
+
+/** Default precompiled engine containing all 13 built-in clinical cephalometric analysis protocols. */
+export const defaultCephEngine: CephAnalysisEngine = createAnalysisEngine()
