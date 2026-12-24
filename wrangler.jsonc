@@ -1,8 +1,11 @@
 {
   "name": "konva-ceph",
+  "main": "./apps/web/worker.ts",
   "compatibility_date": "2026-12-24",
   "assets": {
     "directory": "./apps/web/dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/ceph/measure"]
   }
 }
